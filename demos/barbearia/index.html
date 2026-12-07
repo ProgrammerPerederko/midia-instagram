@@ -5,17 +5,17 @@
 <title>Navalha & Co. — Barbearia (projeto demonstrativo)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#121110;--panel:#1B1917;--line:#2E2A26;--brass:#C08A3E;--brass-l:#E2B672;--bone:#EDE6DA;--mute:#9C9388}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--bone);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--bone);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .w{width:min(1100px,100% - 40px);margin:0 auto}
-.disp{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.disp{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;font-weight:900;letter-spacing:.005em;line-height:.88;text-transform:uppercase}
 nav.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;font-size:26px}
+.logo{display:flex;align-items:center;gap:12px}.lt b{display:block;font:900 26px/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.06em}.lt i{display:block;font:600 11px/1.2 Manrope,sans-serif;font-style:normal;letter-spacing:.14em;color:#C08A3E;text-transform:uppercase;margin-top:3px}
 .logo svg{flex:none}
 .book-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;background:var(--brass);color:#16120c;font-weight:700;font-size:15px;transition:transform .15s,background .2s}
 .book-btn:hover{background:var(--brass-l)}.book-btn:active{transform:scale(.97)}
@@ -46,7 +46,7 @@ h2{font-size:clamp(46px,9vw,80px);margin-bottom:26px}
 .book h3:first-child{margin-top:0}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--bone);border-radius:12px;padding:12px 14px;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .18s;min-width:64px;text-align:center}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--bone);border-radius:12px;padding:12px 14px;font:700 14px Manrope,sans-serif;cursor:pointer;transition:all .18s;min-width:64px;text-align:center}
 .chip small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 .chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#16120c}
 .chip[aria-pressed=true] small{color:#3a2a12}
@@ -74,7 +74,7 @@ footer{padding:40px 0 90px;color:var(--mute);font-size:13px;border-top:1px solid
 <body>
 <div class="w">
 <nav class="top">
-  <a href="#" class="logo disp"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C08A3E" stroke-width="2"><path d="M4 22L20 6M15 4l7 7"/><circle cx="7" cy="7" r="3"/></svg>Navalha &amp; Co.</a>
+  <a href="#" class="logo" aria-label="Navalha &amp; Co."><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#C08A3E" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#C08A3E" stroke-width="1" stroke-dasharray="2 3"/><path d="M19 42 L41 20 q4-3 6 1 L27 44 z" fill="#C08A3E"/><path d="M27 44 l-4 4 q-3 2-5-1 l4-5" fill="none" stroke="#EDE6DA" stroke-width="2"/></svg><span class="lt"><b>NAVALHA</b><i>&amp; Co. · Barbearia</i></span></a>
   <a href="#agendar" class="book-btn" style="padding:10px 16px;font-size:14px">Agendar</a>
 </nav>
 </div>

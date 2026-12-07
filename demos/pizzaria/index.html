@@ -5,29 +5,30 @@
 <title>Forno Vivo — Pizzaria (projeto demonstrativo)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--tomato:#D9482B;--tomato-d:#B23A21;--flour:#FFF7EC;--crust:#F1E2CB;--basil:#2F5D3A;--char:#1E1A17;--mute:#6F655B;--line:#EAD9C2}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--flour);color:var(--char);font:400 16px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+body{background:var(--flour);color:var(--char);font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:90px}
 .w{width:min(1080px,100% - 36px);margin:0 auto}
-.f{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.02em}
+.f{font-family:Caprasimo,Georgia,serif;font-weight:400;letter-spacing:-.01em}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-size:24px;color:var(--tomato)}
+.logo{display:flex;align-items:center;gap:10px}.lt b{display:block;font:400 26px/1 Caprasimo,Georgia,serif;color:var(--tomato)}.lt i{display:block;font:600 11px/1.3 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--basil);margin-top:2px}
 .open{font-size:13px;font-weight:700;color:var(--basil);display:flex;align-items:center;gap:6px}
 .open:before{content:"";width:8px;height:8px;border-radius:50%;background:#3BA55C;box-shadow:0 0 0 4px rgba(59,165,92,.2)}
 .hero{padding:20px 0 40px;display:grid;gap:26px;align-items:center}
 .hero h1{font-size:clamp(44px,10vw,88px);line-height:.95}
 .hero h1 span{color:var(--tomato)}
 .hero p{color:var(--mute);font-size:17px;max-width:420px;margin-top:14px}
-.pizza{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;background:radial-gradient(circle at 50% 50%,#E9B25A 0 52%,#D98F3B 53% 60%,#C07A2E 61% 66%,transparent 67%);animation:spin 40s linear infinite}
+.pzwrap{justify-self:center;position:relative;width:min(380px,84vw);aspect-ratio:1}.pzwrap.img .pizza{display:none}.pzimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:spin 60s linear infinite;filter:drop-shadow(0 30px 40px rgba(30,26,23,.25))}.pizza{width:100%;aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;background:radial-gradient(circle at 50% 50%,#E9B25A 0 52%,#D98F3B 53% 60%,#C07A2E 61% 66%,transparent 67%);animation:spin 40s linear infinite}
 .pizza i{position:absolute;border-radius:50%;background:var(--tomato);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
 .pizza b{position:absolute;width:22px;height:12px;border-radius:12px 0;background:var(--basil);transform:rotate(30deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tabs{position:sticky;top:34px;z-index:10;background:var(--flour);padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;border:1.5px solid var(--char);background:transparent;border-radius:30px;padding:10px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s;color:var(--char)}
+.tabs button{flex:none;border:1.5px solid var(--char);background:transparent;border-radius:30px;padding:10px 18px;font:700 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:all .2s;color:var(--char)}
 .tabs button[aria-selected=true]{background:var(--char);color:var(--flour)}
 .menu{display:grid;gap:12px;padding:22px 0}
 .item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;animation:in .35s ease both}
@@ -36,24 +37,24 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0
 .item p{color:var(--mute);font-size:14px;grid-column:1}
 .item .price{font-weight:700;color:var(--tomato-d)}
 .qty{grid-row:1/4;grid-column:2;display:flex;align-items:center;gap:10px}
-.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--char);background:#fff;font:700 18px 'DM Sans';cursor:pointer;color:var(--char);transition:transform .12s}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--char);background:#fff;font:700 18px 'Instrument Sans';cursor:pointer;color:var(--char);transition:transform .12s}
 .qty button.add{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .qty button:active{transform:scale(.9)}
 .qty span{min-width:14px;text-align:center;font-weight:700}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--char);color:#fff;border-radius:20px;padding:14px 14px 14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 18px 40px rgba(30,26,23,.35);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .bar.on{transform:none}
 .bar p{font-size:14px;color:#d9cfc4}.bar p b{color:#fff;font-size:17px;display:block}
-.bar button{border:0;background:var(--tomato);color:#fff;border-radius:14px;padding:14px 18px;font:700 15px 'DM Sans';cursor:pointer}
+.bar button{border:0;background:var(--tomato);color:#fff;border-radius:14px;padding:14px 18px;font:700 15px 'Instrument Sans';cursor:pointer}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(30,26,23,.5);display:grid;align-items:end;opacity:0;pointer-events:none;transition:opacity .25s}
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet .box{background:var(--flour);border-radius:24px 24px 0 0;padding:22px 20px 26px;max-height:85vh;overflow:auto;transform:translateY(30px);transition:transform .3s;width:min(560px,100%);justify-self:center}
 .sheet.on .box{transform:none}
 .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .mode{display:flex;gap:8px;margin:16px 0}
-.mode button{flex:1;border:1.5px solid var(--char);background:transparent;border-radius:14px;padding:12px;font:700 14px 'DM Sans';cursor:pointer;color:var(--char)}
+.mode button{flex:1;border:1.5px solid var(--char);background:transparent;border-radius:14px;padding:12px;font:700 14px 'Instrument Sans';cursor:pointer;color:var(--char)}
 .mode button[aria-pressed=true]{background:var(--char);color:#fff}
 .total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:12px 0 16px}
-.cta{width:100%;border:0;background:var(--tomato);color:#fff;border-radius:16px;padding:16px;font:700 16px 'DM Sans';cursor:pointer}
+.cta{width:100%;border:0;background:var(--tomato);color:#fff;border-radius:16px;padding:16px;font:700 16px 'Instrument Sans';cursor:pointer}
 footer{padding:30px 0;color:var(--mute);font-size:13px}
 @media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;padding:40px 0 60px}.menu{grid-template-columns:1fr 1fr}.bar{left:50%;right:auto;width:560px;transform:translate(-50%,140%)}.bar.on{transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){.pizza{animation:none}*{transition:none!important;animation:none!important}}
@@ -62,11 +63,11 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 </head>
 <body>
 <div class="w">
-<nav><a class="logo f" href="#">Forno Vivo</a><span class="open">Aberto até 23h</span></nav>
+<nav><a class="logo" href="#" aria-label="Forno Vivo"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 a24 24 0 0 1 48 0 v14 H8z" fill="#1E1A17"/><path d="M16 54 v-12 a16 16 0 0 1 32 0 v12z" fill="#D9482B"/><path d="M32 52 c-7 0 -9-6 -5-11 c0 3 2 4 3 4 c-1-5 2-9 6-11 c-1 4 3 6 3 10 c0 5-3 8-7 8z" fill="#FFC857"/></svg><span class="lt"><b>Forno Vivo</b><i>pizza a lenha</i></span></a><span class="open">Aberto até 23h</span></nav>
 <header class="hero">
   <div><h1 class="f">Pizza de forno a lenha, <span>do jeito que você pedir.</span></h1>
   <p>Monte o pedido aqui e mande direto pelo WhatsApp. Entrega na região ou retirada no balcão.</p></div>
-  <div class="pizza" aria-hidden="true" id="pz"></div>
+  <div class="pzwrap"><img class="pzimg" src="pizza.png" alt="Pizza margherita saindo do forno" onload="this.parentElement.classList.add('img')" onerror="this.remove()"><div class="pizza" aria-hidden="true" id="pz"></div></div>
 </header>
 </div>
 <div class="tabs w" role="tablist" id="tabs"></div>

@@ -5,17 +5,17 @@
 <title>Atelier Lumen — Estética (projeto demonstrativo)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#F6F2EC;--paper:#FFFDF9;--sage:#5F7466;--sage-d:#3E4F44;--ink:#26292A;--mute:#6E716C;--line:#E2DBD0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font:400 16px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .w{width:min(1080px,100% - 40px);margin:0 auto}
-.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.serif{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:400;letter-spacing:-.02em}
 nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.logo{font-size:28px}
+.logo{display:flex;align-items:center;gap:12px}.lt b{display:block;font:400 24px/1 'Bodoni Moda',Didot,serif;letter-spacing:-.01em}.lt i{display:block;font:500 11px/1.4 Figtree,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#5F7466;margin-top:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:40px;background:var(--sage-d);color:#fff;font-weight:500;font-size:15px;transition:background .2s,transform .15s;border:0;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--sage)}.btn:active{transform:scale(.97)}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
@@ -43,13 +43,13 @@ h2{font-size:clamp(40px,8vw,64px);line-height:1;margin-bottom:12px}
 .t.open .more{grid-template-rows:1fr}
 .t .more>div{overflow:hidden}
 .t .more p{padding:0 20px 18px;color:var(--mute);font-size:15px}
-.t .tog{background:none;border:0;color:var(--sage-d);font:500 13px Jost,sans-serif;padding:0 20px 16px;cursor:pointer}
+.t .tog{background:none;border:0;color:var(--sage-d);font:500 13px Figtree,sans-serif;padding:0 20px 16px;cursor:pointer}
 .panel{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(38,41,42,.25);transform:translateY(120%);opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1)}
 .panel.on{transform:none;opacity:1}
 .panel p{font-size:14px;color:#cfd2cc}.panel p b{color:#fff;font-weight:500}
 .panel .btn{background:#fff;color:var(--ink);white-space:nowrap}
 .seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:4px;margin-bottom:8px}
-.seg button{border:0;background:none;padding:10px 16px;border-radius:30px;font:500 14px Jost,sans-serif;color:var(--mute);cursor:pointer;transition:all .2s}
+.seg button{border:0;background:none;padding:10px 16px;border-radius:30px;font:500 14px Figtree,sans-serif;color:var(--mute);cursor:pointer;transition:all .2s}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .faq details{border-bottom:1px solid var(--line);padding:20px 0}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:500}
@@ -66,7 +66,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
-<div class="w"><nav><a class="logo serif" href="#"><em>Atelier</em> Lumen</a><a class="btn" style="padding:10px 18px;font-size:14px" href="#tratamentos">Agendar avaliação</a></nav></div>
+<div class="w"><nav><a class="logo" href="#" aria-label="Atelier Lumen"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#3E4F44" stroke-width="1.2"/><text x="32" y="41" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-style="italic" font-size="26" fill="#3E4F44">AL</text><path d="M32 6 v5 M32 53 v5" stroke="#3E4F44" stroke-width="1.2"/></svg><span class="lt"><b>Atelier Lumen</b><i>estética avançada</i></span></a><a class="btn" style="padding:10px 18px;font-size:14px" href="#tratamentos">Agendar</a></nav></div>
 
 <header class="hero"><div class="w grid">
   <div>
