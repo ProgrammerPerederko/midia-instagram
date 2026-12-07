@@ -22,7 +22,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0
 .hero h1{font-size:clamp(44px,10vw,88px);line-height:.95}
 .hero h1 span{color:var(--tomato)}
 .hero p{color:var(--mute);font-size:17px;max-width:420px;margin-top:14px}
-.pzwrap{justify-self:center;position:relative;width:min(380px,84vw);aspect-ratio:1}.pzwrap.img .pizza{display:none}.pzimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:spin 60s linear infinite;filter:drop-shadow(0 30px 40px rgba(30,26,23,.25))}.pizza{width:100%;aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;background:radial-gradient(circle at 50% 50%,#E9B25A 0 52%,#D98F3B 53% 60%,#C07A2E 61% 66%,transparent 67%);animation:spin 40s linear infinite}
+.pzwrap{justify-self:center;position:relative;width:min(380px,84vw);aspect-ratio:1}.pzwrap.img .pizza{display:none}.pzimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;animation:float 5s ease-in-out infinite,pzin 1s cubic-bezier(.2,.8,.2,1) both}.pzshadow{display:none;position:absolute;left:18%;right:18%;bottom:4%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.32),transparent);animation:shadow 5s ease-in-out infinite}.pzwrap.img .pzshadow{display:block}@keyframes float{0%,100%{transform:translateY(-3%) rotate(-2deg)}50%{transform:translateY(3%) rotate(1.5deg)}}@keyframes shadow{0%,100%{transform:scaleX(.82);opacity:.6}50%{transform:scaleX(1);opacity:1}}@keyframes pzin{from{opacity:0;scale:.85}to{opacity:1;scale:1}}.pizza{width:100%;aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;background:radial-gradient(circle at 50% 50%,#E9B25A 0 52%,#D98F3B 53% 60%,#C07A2E 61% 66%,transparent 67%);animation:spin 40s linear infinite}
 .pizza i{position:absolute;border-radius:50%;background:var(--tomato);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
 .pizza b{position:absolute;width:22px;height:12px;border-radius:12px 0;background:var(--basil);transform:rotate(30deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -67,7 +67,7 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 <header class="hero">
   <div><h1 class="f">Pizza de forno a lenha, <span>do jeito que você pedir.</span></h1>
   <p>Monte o pedido aqui e mande direto pelo WhatsApp. Entrega na região ou retirada no balcão.</p></div>
-  <div class="pzwrap"><img class="pzimg" src="pizza.png" alt="Pizza margherita saindo do forno" onload="this.parentElement.classList.add('img')" onerror="this.remove()"><div class="pizza" aria-hidden="true" id="pz"></div></div>
+  <div class="pzwrap"><img class="pzimg" src="pizza.webp" width="820" height="820" alt="Pizza margherita saindo do forno" onload="this.parentElement.classList.add('img')" onerror="this.remove()"><div class="pizza" aria-hidden="true" id="pz"></div><span class="pzshadow" aria-hidden="true"></span></div>
 </header>
 </div>
 <div class="tabs w" role="tablist" id="tabs"></div>
