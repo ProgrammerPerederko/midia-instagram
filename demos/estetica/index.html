@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Lumen — Estética (projeto demonstrativo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F2EC;--paper:#FFFDF9;--sage:#5F7466;--sage-d:#3E4F44;--ink:#26292A;--mute:#6E716C;--line:#E2DBD0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{width:min(1080px,100% - 40px);margin:0 auto}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-size:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:40px;background:var(--sage-d);color:#fff;font-weight:500;font-size:15px;transition:background .2s,transform .15s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--sage)}.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{padding:30px 0 70px}
+.hero .grid{display:grid;gap:34px;align-items:center}
+.hero h1{font-size:clamp(48px,11vw,96px);line-height:.95;margin:12px 0 18px}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero p{color:var(--mute);font-size:17px;max-width:430px}
+.arch{aspect-ratio:4/5;border-radius:240px 240px 24px 24px;background:radial-gradient(120% 80% at 70% 20%,#E8DCCB 0,#CFBFA8 40%,#9AA693 100%);position:relative;overflow:hidden;max-width:420px;width:100%;justify-self:center}
+.arch:after{content:"";position:absolute;inset:18px;border-radius:220px 220px 14px 14px;border:1px solid rgba(255,255,255,.6)}
+.arch span{position:absolute;left:24px;bottom:22px;background:rgba(255,253,249,.9);border-radius:14px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(38,41,42,.12)}
+.arch span b{display:block;font-size:15px}
+section{padding:70px 0}
+h2{font-size:clamp(40px,8vw,64px);line-height:1;margin-bottom:12px}
+.sub{color:var(--mute);max-width:520px;margin-bottom:30px}
+.treat{display:grid;gap:14px}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.t[aria-selected=true]{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset}
+.t .head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 20px;cursor:pointer;width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit}
+.t .head b{font-size:18px;font-weight:500}
+.t .head small{display:block;color:var(--mute);font-size:13px}
+.t .pick{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:all .2s}
+.t[aria-selected=true] .pick{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.t .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.t.open .more{grid-template-rows:1fr}
+.t .more>div{overflow:hidden}
+.t .more p{padding:0 20px 18px;color:var(--mute);font-size:15px}
+.t .tog{background:none;border:0;color:var(--sage-d);font:500 13px Jost,sans-serif;padding:0 20px 16px;cursor:pointer}
+.panel{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(38,41,42,.25);transform:translateY(120%);opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.panel.on{transform:none;opacity:1}
+.panel p{font-size:14px;color:#cfd2cc}.panel p b{color:#fff;font-weight:500}
+.panel .btn{background:#fff;color:var(--ink);white-space:nowrap}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:4px;margin-bottom:8px}
+.seg button{border:0;background:none;padding:10px 16px;border-radius:30px;font:500 14px Jost,sans-serif;color:var(--mute);cursor:pointer;transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:24px;line-height:1;color:var(--sage)}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mute);margin-top:10px}
+.info{display:grid;gap:16px}
+.info .c{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px}
+@media(min-width:820px){.hero .grid{grid-template-columns:1.1fr .9fr}.treat{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr 1fr}.panel{max-width:620px;margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="w"><nav><a class="logo serif" href="#"><em>Atelier</em> Lumen</a><a class="btn" style="padding:10px 18px;font-size:14px" href="#tratamentos">Agendar avaliação</a></nav></div>
+
+<header class="hero"><div class="w grid">
+  <div>
+    <p style="color:var(--sage);font-weight:500;font-size:14px">Estética avançada · São Paulo</p>
+    <h1 class="serif">Cuidado que <em>se percebe.</em></h1>
+    <p>Monte sua avaliação escolhendo os tratamentos que te interessam. A gente confirma o melhor horário com você.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" href="#tratamentos">Escolher tratamentos</a><a class="btn line" href="#duvidas">Dúvidas</a></div>
+  </div>
+  <div class="arch" role="img" aria-label="Ilustração do espaço"><span><b>Avaliação gratuita</b>na primeira visita</span></div>
+</div></header>
+
+<section id="tratamentos" style="padding-top:10px"><div class="w">
+  <h2 class="serif">Tratamentos</h2>
+  <p class="sub">Toque para selecionar. Você pode escolher mais de um.</p>
+  <div class="treat" id="tl"></div>
+  <div class="panel" id="panel" aria-live="polite">
+    <p id="ptxt"></p><button class="btn" id="go" type="button">Pedir avaliação</button>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="w">
+  <h2 class="serif">Melhor período</h2>
+  <div class="seg" role="group" aria-label="Período preferido"><button aria-pressed="true" data-p="manhã">Manhã</button><button aria-pressed="false" data-p="tarde">Tarde</button><button aria-pressed="false" data-p="noite">Noite</button></div>
+</div></section>
+
+<section id="duvidas" style="padding-top:20px"><div class="w">
+  <h2 class="serif">Dúvidas frequentes</h2>
+  <div class="faq">
+    <details><summary>A avaliação tem custo?</summary><p>Não. Na primeira visita você conversa com a profissional e recebe um plano de cuidados sem compromisso.</p></details>
+    <details><summary>Quanto tempo dura cada sessão?</summary><p>Entre 40 minutos e 1h30, dependendo do tratamento escolhido.</p></details>
+    <details><summary>Posso remarcar?</summary><p>Sim, com até 24 horas de antecedência pelo WhatsApp.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="w info">
+  <div class="c"><h3 class="serif" style="font-size:30px">Horários</h3><p style="color:var(--mute)">Segunda a sexta, 9h às 19h<br>Sábado, 9h às 14h</p></div>
+  <div class="c"><h3 class="serif" style="font-size:30px">Endereço</h3><p style="color:var(--mute)">Rua Fictícia, 456 · São Paulo<br>Estacionamento conveniado</p></div>
+</div></section>
+
+<footer><div class="w">Atelier Lumen é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</div></footer>
+
+<script src="../demo.js"></script>
+<script>
+const T=[["Limpeza de pele","60 min","Remove impurezas e células mortas, deixando a pele mais uniforme e preparada para outros cuidados."],
+["Drenagem linfática","50 min","Massagem suave que ajuda a reduzir o inchaço e melhora a sensação de leveza."],
+["Peeling de diamante","40 min","Esfoliação mecânica que suaviza textura e manchas superficiais."],
+["Massagem relaxante","1h","Técnicas manuais para aliviar tensões do dia a dia."],
+["Design de sobrancelhas","30 min","Desenho de acordo com o formato do seu rosto."],
+["Hidratação facial","45 min","Reposição de água e nutrientes para pele seca ou opaca."]];
+const sel=new Set();let per='manhã';
+const tl=document.getElementById('tl');
+tl.innerHTML=T.map((t,i)=>`<div class="t" aria-selected="false" data-i="${i}"><button class="head" type="button" aria-pressed="false"><span><b>${t[0]}</b><small>${t[1]}</small></span><span class="pick" aria-hidden="true">✓</span></button><div class="more"><div><p>${t[2]}</p></div></div><button class="tog" type="button">Saiba mais</button></div>`).join('');
+tl.addEventListener('click',e=>{const card=e.target.closest('.t');if(!card)return;const i=+card.dataset.i;
+ if(e.target.closest('.tog')){card.classList.toggle('open');e.target.textContent=card.classList.contains('open')?'Fechar':'Saiba mais';return}
+ if(e.target.closest('.head')){sel.has(i)?sel.delete(i):sel.add(i);card.setAttribute('aria-selected',sel.has(i));card.querySelector('.head').setAttribute('aria-pressed',sel.has(i));upd()}});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');per=b.dataset.p;upd()}));
+function upd(){const p=document.getElementById('panel');p.classList.toggle('on',sel.size>0);document.getElementById('ptxt').innerHTML=sel.size?`<b>${sel.size} tratamento${sel.size>1?'s':''}</b> · período da ${per}`:''}
+document.getElementById('go').addEventListener('click',()=>demoWhats('Pedido de avaliação pronto',`Olá, Atelier Lumen! Gostaria de agendar uma avaliação para:\n${[...sel].map(i=>'• '+T[i][0]).join('\n')}\nPrefiro o período da ${per}.`));
+</script>
+</body></html>

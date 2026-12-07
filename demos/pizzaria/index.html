@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forno Vivo — Pizzaria (projeto demonstrativo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tomato:#D9482B;--tomato-d:#B23A21;--flour:#FFF7EC;--crust:#F1E2CB;--basil:#2F5D3A;--char:#1E1A17;--mute:#6F655B;--line:#EAD9C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--flour);color:var(--char);font:400 16px/1.55 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+.w{width:min(1080px,100% - 36px);margin:0 auto}
+.f{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.02em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-size:24px;color:var(--tomato)}
+.open{font-size:13px;font-weight:700;color:var(--basil);display:flex;align-items:center;gap:6px}
+.open:before{content:"";width:8px;height:8px;border-radius:50%;background:#3BA55C;box-shadow:0 0 0 4px rgba(59,165,92,.2)}
+.hero{padding:20px 0 40px;display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(44px,10vw,88px);line-height:.95}
+.hero h1 span{color:var(--tomato)}
+.hero p{color:var(--mute);font-size:17px;max-width:420px;margin-top:14px}
+.pizza{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;background:radial-gradient(circle at 50% 50%,#E9B25A 0 52%,#D98F3B 53% 60%,#C07A2E 61% 66%,transparent 67%);animation:spin 40s linear infinite}
+.pizza i{position:absolute;border-radius:50%;background:var(--tomato);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
+.pizza b{position:absolute;width:22px;height:12px;border-radius:12px 0;background:var(--basil);transform:rotate(30deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{position:sticky;top:34px;z-index:10;background:var(--flour);padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--char);background:transparent;border-radius:30px;padding:10px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s;color:var(--char)}
+.tabs button[aria-selected=true]{background:var(--char);color:var(--flour)}
+.menu{display:grid;gap:12px;padding:22px 0}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.item h3{font-size:18px;font-weight:700}
+.item p{color:var(--mute);font-size:14px;grid-column:1}
+.item .price{font-weight:700;color:var(--tomato-d)}
+.qty{grid-row:1/4;grid-column:2;display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--char);background:#fff;font:700 18px 'DM Sans';cursor:pointer;color:var(--char);transition:transform .12s}
+.qty button.add{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.qty button:active{transform:scale(.9)}
+.qty span{min-width:14px;text-align:center;font-weight:700}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--char);color:#fff;border-radius:20px;padding:14px 14px 14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 18px 40px rgba(30,26,23,.35);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bar.on{transform:none}
+.bar p{font-size:14px;color:#d9cfc4}.bar p b{color:#fff;font-size:17px;display:block}
+.bar button{border:0;background:var(--tomato);color:#fff;border-radius:14px;padding:14px 18px;font:700 15px 'DM Sans';cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(30,26,23,.5);display:grid;align-items:end;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .box{background:var(--flour);border-radius:24px 24px 0 0;padding:22px 20px 26px;max-height:85vh;overflow:auto;transform:translateY(30px);transition:transform .3s;width:min(560px,100%);justify-self:center}
+.sheet.on .box{transform:none}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.mode{display:flex;gap:8px;margin:16px 0}
+.mode button{flex:1;border:1.5px solid var(--char);background:transparent;border-radius:14px;padding:12px;font:700 14px 'DM Sans';cursor:pointer;color:var(--char)}
+.mode button[aria-pressed=true]{background:var(--char);color:#fff}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:12px 0 16px}
+.cta{width:100%;border:0;background:var(--tomato);color:#fff;border-radius:16px;padding:16px;font:700 16px 'DM Sans';cursor:pointer}
+footer{padding:30px 0;color:var(--mute);font-size:13px}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;padding:40px 0 60px}.menu{grid-template-columns:1fr 1fr}.bar{left:50%;right:auto;width:560px;transform:translate(-50%,140%)}.bar.on{transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.pizza{animation:none}*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a class="logo f" href="#">Forno Vivo</a><span class="open">Aberto até 23h</span></nav>
+<header class="hero">
+  <div><h1 class="f">Pizza de forno a lenha, <span>do jeito que você pedir.</span></h1>
+  <p>Monte o pedido aqui e mande direto pelo WhatsApp. Entrega na região ou retirada no balcão.</p></div>
+  <div class="pizza" aria-hidden="true" id="pz"></div>
+</header>
+</div>
+<div class="tabs w" role="tablist" id="tabs"></div>
+<div class="w"><div class="menu" id="menu"></div>
+<p style="color:var(--mute);font-size:12px">Cardápio e valores ilustrativos deste projeto demonstrativo.</p></div>
+<footer><div class="w">Forno Vivo é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</div></footer>
+
+<div class="bar" id="bar"><p>Seu pedido<b id="btot">R$ 0</b></p><button type="button" id="see">Ver pedido</button></div>
+<div class="sheet" id="sheet"><div class="box" role="dialog" aria-modal="true" aria-label="Seu pedido">
+  <h2 class="f" style="font-size:30px">Seu pedido</h2><div id="lines" style="margin-top:10px"></div>
+  <div class="mode"><button type="button" aria-pressed="true" data-m="Entrega">Entrega</button><button type="button" aria-pressed="false" data-m="Retirada">Retirada</button></div>
+  <div class="total"><span>Total</span><span id="stot"></span></div>
+  <button class="cta" type="button" id="send">Enviar pedido no WhatsApp</button>
+</div></div>
+
+<script src="../demo.js"></script>
+<script>
+const M={"Pizzas":[["Margherita","Tomate, muçarela de búfala e manjericão",58],["Calabresa","Calabresa artesanal, cebola roxa e azeitona",54],["Quatro queijos","Muçarela, gorgonzola, parmesão e provolone",62],["Portuguesa","Presunto, ovo, cebola, ervilha e azeitona",60]],
+"Doces":[["Chocolate com morango","Chocolate ao leite e morangos frescos",52],["Banana com canela","Banana, açúcar mascavo e canela",46]],
+"Bebidas":[["Refrigerante 2 L","Cola ou guaraná",14],["Suco natural 1 L","Laranja ou limão",16],["Água com gás","500 ml",6]]};
+const cart={};let tab="Pizzas",mode="Entrega";
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+const R=v=>"R$ "+v.toFixed(0);
+function render(){document.getElementById('menu').innerHTML=M[tab].map((it,i)=>{const k=tab+i,q=cart[k]?.q||0;return `<div class="item" style="animation-delay:${i*40}ms"><h3>${it[0]}</h3><p>${it[1]}</p><span class="price">${R(it[2])}</span><div class="qty">${q?`<button aria-label="Remover ${it[0]}" data-k="${k}" data-d="-1">−</button><span>${q}</span>`:''}<button class="add" aria-label="Adicionar ${it[0]}" data-k="${k}" data-d="1">+</button></div></div>`}).join('')}
+document.getElementById('menu').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,[t,i]=[k.replace(/\d+$/,''),+k.match(/\d+$/)[0]];cart[k]=cart[k]||{n:M[t][i][0],p:M[t][i][2],q:0};cart[k].q+=+b.dataset.d;if(cart[k].q<=0)delete cart[k];render();sum()});
+function tot(){return Object.values(cart).reduce((s,c)=>s+c.p*c.q,0)}
+function sum(){const t=tot();document.getElementById('bar').classList.toggle('on',t>0);document.getElementById('btot').textContent=R(t)}
+const sh=document.getElementById('sheet');
+document.getElementById('see').onclick=()=>{document.getElementById('lines').innerHTML=Object.values(cart).map(c=>`<div class="line"><span>${c.q}× ${c.n}</span><span>${R(c.p*c.q)}</span></div>`).join('');document.getElementById('stot').textContent=R(tot());sh.classList.add('on')};
+sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
+sh.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{sh.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mode=b.dataset.m});
+document.getElementById('send').onclick=()=>{sh.classList.remove('on');demoWhats('Pedido pronto para enviar',`Olá, Forno Vivo! Meu pedido:\n${Object.values(cart).map(c=>`• ${c.q}× ${c.n}`).join('\n')}\nTotal: ${R(tot())}\n${mode}`)};
+// pizza toppings
+const pz=document.getElementById('pz');for(let i=0;i<9;i++){const a=i/9*6.28,r=i%3?28:14;const el=document.createElement('i');const s=34+(i%2)*8;el.style.cssText=`width:${s}px;height:${s}px;left:calc(50% + ${Math.cos(a)*r}% - ${s/2}px);top:calc(50% + ${Math.sin(a)*r}% - ${s/2}px)`;pz.appendChild(el)}
+for(let i=0;i<6;i++){const a=i/6*6.28+.4;const el=document.createElement('b');el.style.cssText=`left:calc(50% + ${Math.cos(a)*20}% - 11px);top:calc(50% + ${Math.sin(a)*20}% - 6px);transform:rotate(${i*60}deg)`;pz.appendChild(el)}
+render();
+</script>
+</body></html>

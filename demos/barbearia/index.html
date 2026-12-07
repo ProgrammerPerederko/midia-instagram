@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha & Co. — Barbearia (projeto demonstrativo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--panel:#1B1917;--line:#2E2A26;--brass:#C08A3E;--brass-l:#E2B672;--bone:#EDE6DA;--mute:#9C9388}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--bone);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{width:min(1100px,100% - 40px);margin:0 auto}
+.disp{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+nav.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px}
+.logo svg{flex:none}
+.book-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;background:var(--brass);color:#16120c;font-weight:700;font-size:15px;transition:transform .15s,background .2s}
+.book-btn:hover{background:var(--brass-l)}.book-btn:active{transform:scale(.97)}
+.hero{position:relative;padding:40px 0 70px;overflow:hidden}
+.hero h1{font-size:clamp(64px,15vw,150px);margin:10px 0 20px}
+.hero h1 span{display:block;color:var(--brass)}
+.hero p{max-width:440px;color:var(--mute);font-size:17px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ghost{display:inline-flex;align-items:center;padding:13px 20px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px}
+.pole{position:absolute;right:-60px;top:30px;width:200px;height:520px;border-radius:100px;background:repeating-linear-gradient(-45deg,#1F1C19 0 22px,#2A2420 22px 44px);opacity:.9;mask:linear-gradient(#000 60%,transparent);-webkit-mask:linear-gradient(#000 60%,transparent);animation:pole 6s linear infinite}
+@keyframes pole{to{background-position:0 124px}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:18px 6px;text-align:center;font-size:13px;color:var(--mute)}
+.facts b{display:block;color:var(--bone);font-size:15px}
+section{padding:70px 0}
+h2{font-size:clamp(46px,9vw,80px);margin-bottom:26px}
+.svc{display:grid;gap:0;border-top:1px solid var(--line)}
+.svc button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:20px 4px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.svc button:hover,.svc button:focus-visible{background:var(--panel);padding-left:12px}
+.svc .n{font-weight:600;font-size:18px}
+.svc .d{grid-column:1;color:var(--mute);font-size:14px}
+.svc .p{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-weight:600}
+.svc .p small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.note{margin-top:12px;color:var(--mute);font-size:12px}
+/* booking */
+.book{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 20px}
+.book h3{font-size:15px;font-weight:600;margin:22px 0 10px;color:var(--mute)}
+.book h3:first-child{margin-top:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--bone);border-radius:12px;padding:12px 14px;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .18s;min-width:64px;text-align:center}
+.chip small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#16120c}
+.chip[aria-pressed=true] small{color:#3a2a12}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.sum{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sum p{color:var(--mute);font-size:14px}.sum p b{color:var(--bone)}
+.book-btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+/* team & place */
+.grid2{display:grid;gap:22px}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel)}
+.hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours div:last-child{border:0}
+.map{height:200px;border-radius:16px;background:#1f1d1a;position:relative;overflow:hidden;margin-top:14px}
+.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#2a2622 1.5px,transparent 1.5px),linear-gradient(90deg,#2a2622 1.5px,transparent 1.5px);background-size:44px 44px;transform:rotate(-12deg) scale(1.4)}
+.map:after{content:"";position:absolute;left:50%;top:44%;width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--brass);transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 10px rgba(192,138,62,.18)}
+footer{padding:40px 0 90px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.float{position:fixed;left:16px;right:16px;bottom:14px;z-index:50;display:none}
+.float .book-btn{width:100%;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}.book{padding:34px}.hero{padding:70px 0 100px}.pole{right:40px;width:220px}}
+@media(max-width:819px){.float{display:block}.pole{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}*{transition:none!important}}
+:focus-visible{outline:2px solid var(--brass-l);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="top">
+  <a href="#" class="logo disp"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C08A3E" stroke-width="2"><path d="M4 22L20 6M15 4l7 7"/><circle cx="7" cy="7" r="3"/></svg>Navalha &amp; Co.</a>
+  <a href="#agendar" class="book-btn" style="padding:10px 16px;font-size:14px">Agendar</a>
+</nav>
+</div>
+
+<header class="hero"><div class="pole" aria-hidden="true"></div><div class="w">
+  <p style="color:var(--brass);font-weight:600;font-size:14px">Barbearia na Zona Leste de São Paulo</p>
+  <h1 class="disp">Corte e barba<span>com hora marcada</span></h1>
+  <p>Escolha o serviço, o dia e o horário aqui mesmo. Sem fila e sem esperar resposta no Direct.</p>
+  <div class="row"><a href="#agendar" class="book-btn">Agendar meu horário</a><a href="#servicos" class="ghost">Ver serviços</a></div>
+</div></header>
+
+<div class="w"><div class="facts"><div><b>Ter a sáb</b>9h às 20h</div><div><b>3 cadeiras</b>sem espera</div><div><b>Cartão e Pix</b>na hora</div></div></div>
+
+<section id="servicos"><div class="w">
+  <h2 class="disp">Serviços</h2>
+  <div class="svc" id="svcList"></div>
+  <p class="note">Valores ilustrativos deste projeto demonstrativo.</p>
+</div></section>
+
+<section id="agendar" style="padding-top:20px"><div class="w">
+  <h2 class="disp">Agendar</h2>
+  <div class="book">
+    <h3>1. Serviço</h3><div class="chips" id="cSvc"></div>
+    <h3>2. Dia</h3><div class="chips" id="cDay"></div>
+    <h3>3. Horário</h3><div class="chips" id="cTime"></div>
+    <div class="sum"><p id="sumTxt">Escolha serviço, dia e horário.</p><a href="#" class="book-btn" id="go" aria-disabled="true">Confirmar no WhatsApp</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w grid2">
+  <div class="card"><h2 class="disp" style="font-size:44px;margin-bottom:14px">Horários</h2>
+    <div class="hours"><div><span>Terça a sexta</span><b>9h – 20h</b></div><div><span>Sábado</span><b>8h – 18h</b></div><div><span>Domingo e segunda</span><b>Fechado</b></div></div></div>
+  <div class="card"><h2 class="disp" style="font-size:44px;margin-bottom:6px">Como chegar</h2>
+    <p style="color:var(--mute);font-size:15px">Rua Fictícia, 123 · Zona Leste, São Paulo</p>
+    <div class="map" role="img" aria-label="Mapa ilustrativo"></div></div>
+</div></section>
+
+<footer><div class="w">Navalha &amp; Co. é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</div></footer>
+<div class="float"><a href="#agendar" class="book-btn">Agendar meu horário</a></div>
+
+<script src="../demo.js"></script>
+<script>
+const S=[["Corte","45 min",50],["Barba","30 min",40],["Corte + barba","1h 10",80],["Pezinho e acabamento","15 min",20]];
+const fmt=v=>"R$ "+v;
+document.getElementById('svcList').innerHTML=S.map((s,i)=>`<button data-i="${i}"><span class="n">${s[0]}</span><span class="d">${s[1]}</span><span class="p">${fmt(s[2])}<small>${s[1]}</small></span></button>`).join('');
+const st={svc:null,day:null,time:null};
+const mk=(el,items,key)=>{el.innerHTML=items.map((t,i)=>`<button class="chip" type="button" aria-pressed="false" data-k="${key}" data-v="${i}" ${t.dis?'disabled':''}>${t.h}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')};
+mk(document.getElementById('cSvc'),S.map(s=>({h:s[0],s:s[1]})),'svc');
+const dn=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const days=[];
+for(let i=0,d=new Date();days.length<7;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();days.push({h:i===0?'Hoje':dn[w],s:x.getDate()+'/'+(x.getMonth()+1),dis:(w===0||w===1),label:(i===0?'hoje':dn[w].toLowerCase())+' '+x.getDate()+'/'+(x.getMonth()+1)})}
+mk(document.getElementById('cDay'),days,'day');
+const times=["09:00","10:00","11:30","13:00","14:30","16:00","17:30","19:00"];
+const busy=new Set([1,4]);
+mk(document.getElementById('cTime'),times.map((t,i)=>({h:t,dis:busy.has(i)})),'time');
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.k;document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');st[k]=+c.dataset.v;upd();}
+  const sv=e.target.closest('.svc button');if(sv){st.svc=+sv.dataset.i;document.querySelectorAll('#cSvc .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.svc));upd();document.getElementById('agendar').scrollIntoView({behavior:'smooth'})}
+});
+function upd(){const ok=st.svc!==null&&st.day!==null&&st.time!==null;const g=document.getElementById('go');g.setAttribute('aria-disabled',!ok);
+ document.getElementById('sumTxt').innerHTML=ok?`<b>${S[st.svc][0]}</b> · ${days[st.day].label} às <b>${times[st.time]}</b> · ${fmt(S[st.svc][2])}`:'Escolha serviço, dia e horário.'}
+document.getElementById('go').addEventListener('click',e=>{e.preventDefault();demoWhats('Horário pronto para confirmar',`Olá, Navalha & Co.! Quero agendar:\n• ${S[st.svc][0]} (${S[st.svc][1]})\n• ${days[st.day].label} às ${times[st.time]}\nPode confirmar?`)});
+</script>
+</body></html>
