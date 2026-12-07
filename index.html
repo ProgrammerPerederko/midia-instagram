@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites Profissionais p/ Negócios — sites que trazem clientes</title>
+<meta name="description" content="Sites profissionais para pequenos negócios e prestadores de serviço em São Paulo. Apareça no Google, passe confiança e receba mais contatos. Diagnóstico gratuito.">
+<meta property="og:title" content="Sites Profissionais p/ Negócios">
+<meta property="og:description" content="Sites que fazem o seu negócio ser encontrado e escolhido. Peça um diagnóstico gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1830;--ink:#050C19;--gold:#C9A45C;--gold-l:#EBD3A0;--text:#ECEFF5;--soft:#AEB9CC;--mute:#7C89A1;--hair:rgba(201,164,92,.35);
+--sans:'Inter',system-ui,sans-serif;--serif:'Crimson Text',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 48px);margin:0 auto}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.g{background:linear-gradient(100deg,var(--gold-l),var(--gold) 50%,var(--gold-l));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.kicker::before{content:"";width:32px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn-gold{background:linear-gradient(120deg,var(--gold-l),var(--gold));color:#0A1628;box-shadow:0 10px 40px rgba(201,164,92,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(201,164,92,.35)}
+.btn-line{border:1px solid var(--hair);color:var(--text)}
+.btn-line:hover{border-color:var(--gold)}
+header{position:sticky;top:0;z-index:10;background:rgba(5,12,25,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:var(--serif);font-style:italic;font-size:22px}
+.logo b{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:-.02em}
+nav{display:flex;gap:28px;font-size:14px;color:var(--soft)}
+nav a:hover{color:var(--text)}
+.hero{position:relative;padding:110px 0 90px;overflow:hidden;background:radial-gradient(900px 600px at 15% 0%,rgba(36,74,135,.55),transparent 65%),linear-gradient(180deg,var(--navy),var(--ink))}
+.hero h1{font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.045em;font-weight:600;margin:26px 0 24px;max-width:900px}
+.hero h1 .it{font-size:1.1em}
+.hero p{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:620px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.search{margin-top:70px;max-width:640px;background:#F5F2EC;color:#18202E;border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden}
+.search .q{display:flex;gap:14px;align-items:center;padding:20px 24px;border-bottom:1px solid #E2DCD0;font-weight:500}
+.search .r{padding:24px;font-family:var(--serif);font-style:italic;font-size:24px;color:#8E6E34}
+section{padding:100px 0}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:600;margin:18px 0 18px;max-width:760px}
+h2 .it{font-size:1.1em}
+.lead{color:var(--soft);font-size:18px;max-width:620px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:50px}
+.card{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:22px;padding:30px}
+.card .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1}
+.card h3{font-size:20px;letter-spacing:-.02em;margin:18px 0 8px;font-weight:600}
+.card p{color:var(--soft);font-size:15px}
+.alt{background:linear-gradient(180deg,#071226,var(--ink))}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:50px}
+.plan{border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.plan.rec{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(201,164,92,.02))}
+.plan .tag{font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:600;margin-bottom:14px;min-height:14px}
+.plan h3{font-size:28px;letter-spacing:-.03em;font-weight:600}
+.plan ul{list-style:none;margin:22px 0 30px;display:grid;gap:12px;color:var(--soft);font-size:15px}
+.plan li{display:flex;gap:12px}
+.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.plan .btn{margin-top:auto;justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:50px;border-top:1px solid var(--hair)}
+.step{padding:34px 30px 0 0}
+.step .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold)}
+.step h3{font-size:22px;letter-spacing:-.02em;margin:10px 0 8px;font-weight:600}
+.step p{color:var(--soft);font-size:15px}
+.mock{margin-top:50px;border-radius:20px;overflow:hidden;border:1px solid var(--hair);box-shadow:0 40px 90px rgba(0,0,0,.5);max-width:900px}
+.mock .bar{height:34px;background:#E8E2D5;display:flex;align-items:center;gap:8px;padding:0 16px}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#cfc6b4}
+.mock .page{background:#F5F1E8;color:#0B1B33;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:44px}
+.mock .page h4{font-size:clamp(28px,4vw,46px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.mock .page h4 .it{color:#9a7a3c}
+.mock .page p{color:#556073;font-size:15px;margin:14px 0 20px}
+.mock .page span.b{display:inline-block;padding:12px 20px;border-radius:24px;background:#0B1B33;color:#F3E2BC;font-size:14px}
+.mock .img{border-radius:14px;min-height:200px;background:radial-gradient(circle at 70% 75%,rgba(235,211,160,.9),transparent 42%),linear-gradient(155deg,#0B1B33,#1C3866 60%,#7E6634 130%)}
+.note{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--mute)}
+.cta{text-align:center;padding:120px 0;background:radial-gradient(800px 500px at 50% 100%,rgba(36,74,135,.5),transparent 70%)}
+.cta h2{margin:18px auto}
+.cta .lead{margin:0 auto 40px}
+footer{border-top:1px solid rgba(255,255,255,.06);padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){nav{display:none}.logo{font-size:16px}.logo b{display:block;line-height:1.1}header .btn{padding:9px 14px!important;font-size:13px!important;white-space:nowrap}.hero{padding:70px 0 60px}section{padding:70px 0}.mock .page{grid-template-columns:1fr;padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" class="logo"><b>Sites Profissionais</b> p/ Negócios</a>
+  <nav><a href="#sinais">Por que ter um site</a><a href="#planos">O que eu entrego</a><a href="#como">Como funciona</a></nav>
+  <a class="btn btn-gold" href="https://ig.me/m/sitesprofissionaispnegocios" style="padding:11px 20px;font-size:14px">Diagnóstico grátis</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="kicker">Sites para pequenos negócios · São Paulo</span>
+  <h1>Seu cliente pesquisou você <span class="it g">no Google.</span> O que ele encontrou?</h1>
+  <p>Eu crio sites profissionais que fazem o seu negócio ser encontrado, passar confiança e receber mais contatos, sem você precisar entender nada de tecnologia.</p>
+  <div class="ctas">
+    <a class="btn btn-gold" href="https://ig.me/m/sitesprofissionaispnegocios">Quero um diagnóstico gratuito →</a>
+    <a class="btn btn-line" href="#planos">Ver o que eu entrego</a>
+  </div>
+  <div class="search" aria-hidden="true">
+    <div class="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E6E34" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>nome da sua empresa</div>
+    <div class="r">Nenhum site encontrado.</div>
+  </div>
+</div></section>
+
+<section id="sinais"><div class="wrap">
+  <span class="kicker">4 sinais</span>
+  <h2>Você pode estar perdendo clientes <span class="it g">sem perceber.</span></h2>
+  <p class="lead">Antes de chamar no WhatsApp, muita gente pesquisa. Se algum destes acontece com você, um site resolve.</p>
+  <div class="grid4">
+    <div class="card"><div class="n g">01</div><h3>Seu único endereço é um link</h3><p>Quem não te conhece não tem onde conferir quem você é e por que confiar.</p></div>
+    <div class="card"><div class="n g">02</div><h3>As mesmas perguntas o dia todo</h3><p>Preço, horário e endereço respondidos um por um no Direct.</p></div>
+    <div class="card"><div class="n g">03</div><h3>O concorrente aparece antes</h3><p>Quem busca o seu serviço encontra outra empresa primeiro.</p></div>
+    <div class="card"><div class="n g">04</div><h3>Difícil cobrar o que vale</h3><p>Sem uma imagem profissional, a conversa começa pelo desconto.</p></div>
+  </div>
+</div></section>
+
+<section id="planos" class="alt"><div class="wrap">
+  <span class="kicker">O que eu entrego</span>
+  <h2>Três formatos, <span class="it g">um objetivo:</span> trazer clientes.</h2>
+  <p class="lead">Você escolhe o tamanho certo para o seu momento. O valor é combinado no diagnóstico, depois de entender o seu negócio.</p>
+  <div class="plans">
+    <div class="plan"><div class="tag"></div><h3>Essencial</h3>
+      <ul><li>Página única com apresentação e serviços</li><li>Botão de WhatsApp e mapa</li><li>Pronto para celular</li><li>Entrega em cerca de 7 dias</li></ul>
+      <a class="btn btn-line" href="https://ig.me/m/sitesprofissionaispnegocios">Quero este</a></div>
+    <div class="plan rec"><div class="tag">RECOMENDADO</div><h3>Profissional</h3>
+      <ul><li>Site de 4 a 5 páginas</li><li>Domínio próprio (seunegocio.com.br)</li><li>Google Meu Negócio configurado</li><li>Entrega em cerca de 15 dias</li></ul>
+      <a class="btn btn-gold" href="https://ig.me/m/sitesprofissionaispnegocios">Quero este</a></div>
+    <div class="plan"><div class="tag"></div><h3>Completo</h3>
+      <ul><li>Tudo do Profissional</li><li>Otimização para buscas locais</li><li>Manutenção e atualizações mensais</li></ul>
+      <a class="btn btn-line" href="https://ig.me/m/sitesprofissionaispnegocios">Quero este</a></div>
+  </div>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <span class="kicker">Como funciona</span>
+  <h2>Do diagnóstico ao site <span class="it g">no ar.</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Diagnóstico gratuito</h3><p>Você me chama no Direct e eu te mando 3 pontos do que melhorar na sua presença online.</p></div>
+    <div class="step"><div class="n">02</div><h3>Proposta clara</h3><p>Escopo, prazo e valor por escrito. Você só começa se fizer sentido.</p></div>
+    <div class="step"><div class="n">03</div><h3>Site no ar</h3><p>Eu desenvolvo, você revisa, e o site vai ao ar pronto para receber clientes.</p></div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="page"><div><h4>Cuidado que <span class="it">se percebe.</span></h4><p>Tratamentos, horários e localização em um só lugar. Agende em poucos cliques.</p><span class="b">Agendar pelo WhatsApp</span></div><div class="img"></div></div>
+  </div>
+  <p class="note">Mockup ilustrativo, marca fictícia.</p>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <span class="kicker">Diagnóstico gratuito</span>
+  <h2>Quer saber o que <span class="it g">falta no seu negócio?</span></h2>
+  <p class="lead">Me chama no Direct com o @ ou o nome do seu negócio. Eu te respondo com 3 pontos do que melhorar.</p>
+  <a class="btn btn-gold" href="https://ig.me/m/sitesprofissionaispnegocios">Chamar no Direct →</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Sites Profissionais p/ Negócios · São Paulo, SP</span><a href="https://instagram.com/sitesprofissionaispnegocios">@sitesprofissionaispnegocios</a></div></footer>
+</body></html>
