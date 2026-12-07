@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{
+  --navy:#0A1830; --ink:#050C19; --gold:#C9A45C; --gold-l:#EBD3A0; --gold-d:#8E6E34;
+  --text:#ECEFF5; --soft:#AEB9CC; --mute:#7C89A1; --hair:rgba(201,164,92,.35);
+  --sans:'Inter Display','Inter',sans-serif; --serif:'Crimson Text',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--sans);color:var(--text)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;
+  background:radial-gradient(1100px 800px at var(--gx,20%) var(--gy,10%),rgba(36,74,135,.55),transparent 65%),linear-gradient(180deg,var(--navy),var(--ink))}
+body.reel,html:has(body.reel){background:transparent!important}body.reel .s{background:none!important;margin:0}
+body.reel .grain,body.reel .foot{display:none}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.g{background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold) 50%,var(--gold-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .08em 0;margin-right:-.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.kicker{left:100px;top:100px;font:500 20px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:20px}
+.kicker i{width:40px;height:1px;background:var(--gold)}
+.idx{right:100px;top:70px;font:italic 400 120px/1 var(--serif)}
+.h{left:100px;font:600 88px/1.02 var(--sans);letter-spacing:-.042em}
+.h .it{font-size:1.12em;letter-spacing:-.015em}
+.p{left:100px;font:400 30px/1.45 var(--sans);color:var(--soft)}
+.foot{left:100px;right:100px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font:500 18px/1 var(--sans);letter-spacing:.06em;color:var(--mute)}
+.foot b{color:var(--text);font-weight:600}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:var(--gold);width:34px}
+.sol{left:100px;right:100px;bottom:160px;padding-top:30px;border-top:1px solid var(--hair);display:flex;gap:26px;align-items:flex-start}
+.sol small{flex:none;font:600 16px/1.9 var(--sans);letter-spacing:.28em;color:var(--gold);width:190px}
+.sol span{font:500 30px/1.35 var(--sans);letter-spacing:-.012em;color:var(--text)}
+.card{border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paper{background:#F5F2EC;color:#18202E}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.phone{background:#04070D;border-radius:60px;padding:13px;box-shadow:0 0 0 1.5px rgba(201,164,92,.45),0 50px 100px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;position:relative}
+.phone .isl{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:5}
+.hid{visibility:hidden}
+</style></head><body>
+
+<style>
+.pgn{font:500 18px/1 var(--sans);letter-spacing:.16em;color:var(--mute)} .pgn b{color:var(--gold);font-weight:600}
+.pull{right:100px;bottom:250px;font:italic 400 30px/1 var(--serif);color:var(--gold-l);display:flex;gap:12px;align-items:center}
+.chk{display:flex;gap:28px;align-items:center;padding:40px 0;border-bottom:1px solid rgba(255,255,255,.08);font:500 37px/1.25 var(--sans);letter-spacing:-.02em}
+.chk i{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--gold)}
+</style><section class="s" id="s1" style="--gx:15%;--gy:5%"><div class="grain"></div><div class="a kicker"><i></i>Presença digital</div>
+<div class="a h" style="top:210px;font-size:124px;line-height:.96;width:900px">Seu cliente<br>pesquisou você<br><span class="it g">no Google.</span></div>
+<div class="a card paper" style="left:100px;right:100px;top:720px;overflow:hidden" data-step="2">
+    <div style="display:flex;align-items:center;gap:20px;padding:30px 36px;border-bottom:1px solid #E2DCD0">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E6E34" stroke-width="2.3"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <span style="font:500 31px/1 var(--sans);letter-spacing:-.01em">nome da sua empresa</span><span style="width:3px;height:34px;background:#C9A45C"></span>
+    </div>
+    <div style="padding:46px 36px;display:flex;align-items:center;justify-content:space-between">
+      <span style="font:italic 400 40px/1 var(--serif);color:#8E6E34">Nenhum site encontrado.</span>
+      <span style="font:600 15px/1 var(--sans);letter-spacing:.22em;color:#A79E8C">0 RESULTADOS SEUS</span>
+    </div>
+  </div>
+  
+<div class="a" style="left:100px;right:100px;bottom:160px;padding-top:34px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center">
+<span style="font:600 40px/1.15 var(--sans);letter-spacing:-.03em;width:700px">4 sinais de que você está <span class="it g" style="font-size:1.15em">perdendo clientes</span></span>
+<span style="width:96px;height:96px;border-radius:50%;background:linear-gradient(140deg,var(--gold-l),var(--gold));display:grid;place-items:center"><svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h36M28 2l8 8-8 8" fill="none" stroke="#0A1628" stroke-width="3"/></svg></span></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>01</b> / 07</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" id="s2" style="--gx:85%;--gy:30%"><div class="grain"></div><div class="a kicker"><i></i>Sinal 01</div><div class="a idx g">01</div><div class="a h" style="top:250px;width:440px;font-size:64px" data-step="1">Seu único endereço online é um <span class="it g">link de WhatsApp.</span></div><div class="a phone" style="left:600px;top:250px;width:380px;height:780px" data-step="2"><div class="isl"></div>
+    <div class="scr" style="background:#0F1013;color:#eee">
+      <div style="padding:64px 24px 0;display:flex;justify-content:space-between;font:600 18px/1 var(--sans)"><span>seunegocio</span><span style="opacity:.5">•••</span></div>
+      <div style="display:flex;align-items:center;gap:20px;padding:24px 24px 0"><div style="width:86px;height:86px;border-radius:50%;background:linear-gradient(140deg,#2a3550,#1b2233)"></div>
+        <div style="flex:1;display:flex;justify-content:space-around;font:400 13px/1.3 var(--sans);color:#999;text-align:center"><span><b style="display:block;color:#eee;font-size:17px">—</b>posts</span><span><b style="display:block;color:#eee;font-size:17px">—</b>seguidores</span><span><b style="display:block;color:#eee;font-size:17px">—</b>seguindo</span></div></div>
+      <div style="padding:16px 24px 0;font:600 16px/1 var(--sans)">Seu Negócio</div>
+      <div style="padding:12px 24px 0"><div style="height:9px;width:220px;border-radius:5px;background:#2a2c31;margin-bottom:9px"></div><div style="height:9px;width:160px;border-radius:5px;background:#2a2c31"></div></div>
+      <div style="margin:18px 18px 0;padding:13px 14px;border-radius:12px;font:500 16px/1 var(--sans);color:#9CBBFF;box-shadow:0 0 0 2px #C9A45C,0 0 24px rgba(201,164,92,.35)">wa.me/5511…</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:22px">
+        <div style="aspect-ratio:1;background:#1b2131"></div><div style="aspect-ratio:1;background:#222839"></div><div style="aspect-ratio:1;background:#191e2b"></div><div style="aspect-ratio:1;background:#1f2536"></div><div style="aspect-ratio:1;background:#191e2b"></div><div style="aspect-ratio:1;background:#222839"></div><div style="aspect-ratio:1;background:#191e2b"></div><div style="aspect-ratio:1;background:#222839"></div><div style="aspect-ratio:1;background:#1b2131"></div></div>
+    </div></div>
+  <div class="a sol" data-step="3"><small>O SITE RESOLVE</small><span>Um endereço próprio, que aparece no Google.</span></div><div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>02</b> / 07</span><span class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" id="s3" style="--gx:10%;--gy:40%"><div class="grain"></div><div class="a kicker"><i></i>Sinal 02</div><div class="a idx g">02</div><div class="a h" style="top:240px;width:820px;font-size:80px" data-step="1">Você responde as <span class="it g">mesmas perguntas</span> o dia todo.</div><div class="a" style="left:100px;right:100px;top:560px;display:flex;flex-direction:column;gap:16px;font:400 28px/1.25 var(--sans)">
+    <div data-step="2" style="align-self:flex-start;background:#17284A;padding:20px 28px;border-radius:28px 28px 28px 8px">Oi! Qual o valor?<span style="font-size:16px;color:var(--mute);margin-left:14px">09:12</span></div>
+    <div data-step="2" style="align-self:flex-start;background:#17284A;padding:20px 28px;border-radius:28px 28px 28px 8px">Vocês atendem no sábado?<span style="font-size:16px;color:var(--mute);margin-left:14px">10:47</span></div>
+    <div data-step="2" style="align-self:flex-start;background:#17284A;padding:20px 28px;border-radius:28px 28px 28px 8px">Onde fica? Tem estacionamento?<span style="font-size:16px;color:var(--mute);margin-left:14px">13:05</span></div>
+    <div data-step="2" style="align-self:flex-end;background:linear-gradient(120deg,#E2C68E,#C9A45C);color:#0A1628;font-weight:500;padding:20px 28px;border-radius:28px 28px 8px 28px">Oi! Então, funciona assim…</div>
+  </div>
+  <div class="a sol" data-step="3"><small>O SITE RESOLVE</small><span>Preço, horário e endereço em um só lugar.</span></div><div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>03</b> / 07</span><span class="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" id="s4" style="--gx:90%;--gy:10%"><div class="grain"></div><div class="a kicker"><i></i>Sinal 03</div><div class="a idx g">03</div><div class="a h" style="top:240px;width:820px;font-size:80px" data-step="1">Seu concorrente aparece <span class="it g">antes de você.</span></div><div class="a card paper" style="left:100px;right:100px;top:480px;padding:32px 36px 36px" data-step="2">
+    <div style="display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:40px;background:#fff;border:1px solid #E4DED2;font:500 23px/1 var(--sans);color:#3d4452"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E6E34" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>seu serviço perto de mim</div>
+    <div style="margin-top:30px;display:flex;flex-direction:column;gap:26px">
+      <div><div style="font:400 16px/1 var(--sans);color:#7a7366">concorrente-a.com.br</div><div style="font:600 26px/1.25 var(--sans);color:#1d3a8a;margin-top:8px">Concorrente A · Site oficial</div></div>
+      <div><div style="font:400 16px/1 var(--sans);color:#7a7366">concorrente-b.com.br</div><div style="font:600 26px/1.25 var(--sans);color:#1d3a8a;margin-top:8px">Concorrente B · Agende online</div></div>
+      <div style="border-top:1px solid #E2DCD0;padding-top:24px;display:flex;justify-content:space-between;align-items:flex-end">
+        <div style="opacity:.4"><div style="font:400 16px/1 var(--sans);color:#7a7366">instagram.com › seunegocio</div><div style="font:600 26px/1.25 var(--sans);color:#1d3a8a;margin-top:8px">Seu Negócio</div></div>
+        <span style="font:italic 400 32px/1 var(--serif);color:#8E6E34">você, lá embaixo</span></div>
+    </div>
+  </div>
+  <div class="a sol" data-step="3"><small>O SITE RESOLVE</small><span>Sua marca no Google, na hora da busca.</span></div><div class="a pull" style="bottom:300px">o último dói no bolso <svg width="34" height="12" viewBox="0 0 40 12"><path d="M0 6h38M32 1l6 5-6 5" fill="none" stroke="#C9A45C" stroke-width="1.5"/></svg></div><div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>04</b> / 07</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" id="s5" style="--gx:20%;--gy:0%"><div class="grain"></div><div class="a kicker"><i></i>Sinal 04</div><div class="a idx g">04</div><div class="a h" style="top:240px;width:820px;font-size:80px" data-step="1">Você não consegue cobrar <span class="it g">o que vale.</span></div><div class="a" style="left:100px;right:100px;top:470px;display:grid;grid-template-columns:1fr 1fr;gap:26px" data-step="2">
+    <div class="card glass" style="height:480px;padding:38px 34px;position:relative;box-shadow:none">
+      <div style="font:600 15px/1 var(--sans);letter-spacing:.26em;color:var(--mute)">COMO TE VEEM</div>
+      <div style="font:600 38px/1.1 var(--sans);letter-spacing:-.03em;margin-top:22px">Só perfil<br>e WhatsApp</div>
+      <div style="position:absolute;left:34px;right:34px;bottom:44px">
+        <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08)"><div style="height:100%;width:28%;border-radius:3px;background:#5E6B84"></div></div>
+        <div style="font:italic 400 29px/1.2 var(--serif);color:var(--mute);margin-top:28px">“Faz um desconto?”</div></div>
+    </div>
+    <div class="card" style="height:480px;padding:38px 34px;position:relative;border:1px solid rgba(201,164,92,.55);background:linear-gradient(160deg,rgba(201,164,92,.16),rgba(201,164,92,.02));box-shadow:none">
+      <div style="font:600 15px/1 var(--sans);letter-spacing:.26em;color:var(--gold)">COMO TE VEEM</div>
+      <div style="font:600 38px/1.1 var(--sans);letter-spacing:-.03em;margin-top:22px">Site<br><span class="it g" style="font-size:1.15em">profissional</span></div>
+      <div style="position:absolute;left:34px;right:34px;bottom:44px">
+        <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08)"><div style="height:100%;width:86%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l))"></div></div>
+        <div style="font:italic 400 29px/1.2 var(--serif);color:var(--gold-l);margin-top:28px">“Quando começamos?”</div></div>
+    </div>
+  </div>
+  <div class="a sol" data-step="3"><small>O SITE RESOLVE</small><span>Imagem profissional antes de você dizer o preço.</span></div><div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>05</b> / 07</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" id="s6" style="--gx:50%;--gy:15%"><div class="grain"></div><div class="a kicker"><i></i>Checklist</div>
+<div class="a h" style="top:220px;width:860px;font-size:88px">Seu negócio <span class="it g">passa no teste?</span></div>
+<div class="a" style="left:100px;right:100px;top:470px">
+<div class="chk"><i></i>Tenho um endereço próprio além do Instagram</div>
+<div class="chk"><i></i>Preço, horário e endereço são fáceis de achar</div>
+<div class="chk"><i></i>Apareço no Google quando buscam meu serviço</div>
+<div class="chk" style="border:none"><i></i>Minha imagem online vale o que eu cobro</div></div>
+<div class="a" style="left:100px;right:100px;bottom:160px;padding-top:30px;border-top:1px solid var(--hair);display:flex;gap:18px;align-items:center;font:500 29px/1.3 var(--sans);color:var(--soft)"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="#C9A45C" stroke-width="2"><path d="M3 2h18v24l-9-7-9 7z"/></svg>Faltou algum? <span style="color:var(--text)">Salve para revisar depois.</span></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>06</b> / 07</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></span></div></section>
+<section class="s" id="s7" style="--gx:50%;--gy:95%"><div class="grain"></div><div class="a kicker"><i></i>Diagnóstico gratuito</div>
+<div class="a h" style="top:220px;width:880px;font-size:84px">Falta algo <span class="it g">no seu negócio?</span></div>
+<div class="a" style="left:160px;top:430px;width:760px;transform:scale(.82);transform-origin:top center" data-step="2">
+    <div style="border-radius:22px 22px 0 0;background:#04070D;padding:13px 13px 0;box-shadow:0 0 0 1.5px rgba(201,164,92,.4),0 50px 100px rgba(0,0,0,.55)">
+      <div style="border-radius:10px 10px 0 0;overflow:hidden;background:#F5F1E8;height:420px">
+        <div style="height:32px;background:#E8E2D5;display:flex;align-items:center;gap:7px;padding:0 14px"><i style="width:10px;height:10px;border-radius:50%;background:#cfc6b4"></i><i style="width:10px;height:10px;border-radius:50%;background:#cfc6b4"></i><i style="width:10px;height:10px;border-radius:50%;background:#cfc6b4"></i><div style="margin-left:16px;width:260px;height:19px;border-radius:10px;background:#F7F4EE;font:400 11px/19px var(--sans);color:#8a8273;padding-left:12px">atelierlumen.com.br</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font:500 13px/1 var(--sans);color:#3a4355">
+          <span style="font:italic 400 25px/1 var(--serif);color:#0B1B33">Atelier Lumen</span>
+          <span style="display:flex;gap:22px;align-items:center"><span>Tratamentos</span><span>Sobre</span><span style="padding:9px 16px;border-radius:18px;background:#0B1B33;color:#F3E2BC">Agendar</span></span></div>
+        <div style="display:flex;padding:10px 32px;gap:28px">
+          <div style="flex:1;color:#0B1B33">
+            <div style="font:600 11px/1 var(--sans);letter-spacing:.28em;color:#9a7a3c;margin-top:16px">ESTÉTICA AVANÇADA</div>
+            <div style="font:600 42px/1 var(--sans);letter-spacing:-.04em;margin:16px 0 14px">Cuidado que<br><span style="font:italic 400 50px/1 var(--serif);color:#9a7a3c">se percebe.</span></div>
+            <div style="font:400 14px/1.55 var(--sans);color:#556073;width:280px">Tratamentos, horários e localização em um só lugar.</div>
+            <div style="margin-top:22px;display:inline-block;padding:13px 20px;border-radius:22px;background:#0B1B33;color:#F3E2BC;font:500 13px/1 var(--sans)">Agendar pelo WhatsApp</div>
+          </div>
+          <div style="width:270px;height:290px;border-radius:14px;background:radial-gradient(circle at 70% 75%,rgba(235,211,160,.9),transparent 42%),linear-gradient(155deg,#0B1B33,#1C3866 60%,#7E6634 130%);position:relative"><div style="position:absolute;inset:22px;border:1px solid rgba(255,255,255,.35);border-radius:9px"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="height:18px;margin:0 -36px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#1B2232,#0A0E17)"></div>
+  </div>
+  
+<div class="a" style="left:100px;right:100px;top:880px;display:flex;align-items:center;gap:22px">
+<div style="width:70px;height:70px;border-radius:50%;flex:none;background:linear-gradient(140deg,#2a3a5c,#1a2338);box-shadow:0 0 0 2px var(--gold)"></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-radius:50px;border:1.5px solid var(--gold);background:rgba(10,22,40,.85)">
+<span class="g" style="font:600 68px/1 var(--sans);letter-spacing:.14em">SITE</span><span style="font:600 22px/1 var(--sans);color:var(--gold)">Publicar</span></div></div>
+<div class="a p" style="top:1020px;width:860px;font-size:31px">Comente <span style="color:var(--gold-l);font-weight:600">SITE</span> e eu te mando no Direct 3 pontos do que melhorar.</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>07</b> / 07</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></span></div></section>
+</body></html>

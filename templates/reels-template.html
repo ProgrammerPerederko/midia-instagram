@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+:root{--gold:#C9A45C;--gold-l:#EBD3A0;--text:#ECEFF5;--soft:#AEB9CC;--mute:#7C89A1;--sans:'Inter Display','Inter',sans-serif;--serif:'Crimson Text',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050C19;font-family:var(--sans);color:var(--text)}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 900px at var(--bx,30%) var(--by,20%),rgba(36,74,135,.6),transparent 65%),linear-gradient(180deg,#0A1830,#050C19)}
+.sc{position:absolute;inset:0;opacity:0}
+.e{position:absolute;opacity:0}
+.g{background:linear-gradient(100deg,var(--gold-l),var(--gold) 50%,var(--gold-l));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .08em 0;margin-right:-.14em;-webkit-box-decoration-break:clone}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.h{left:90px;right:120px;font:600 104px/1 var(--sans);letter-spacing:-.045em}
+.h .it{font-size:1.12em}
+.kick{left:90px;top:255px;font:500 28px/1 var(--sans);letter-spacing:.32em;color:var(--mute);display:flex;gap:20px;align-items:center}
+.kick i{width:44px;height:1px;background:var(--gold)}
+.num{right:120px;top:215px;font:italic 400 150px/1 var(--serif)}
+.paper{background:#F5F2EC;color:#18202E;border-radius:34px;box-shadow:0 50px 100px rgba(0,0,0,.5)}
+#cap{position:absolute;left:90px;right:120px;top:1330px;text-align:center;font:700 66px/1.12 var(--sans);letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#cap span{opacity:.0;display:inline-block;margin:0 .12em}
+#cap span.on{opacity:1}
+#cap span.k{color:#F0D49A}
+#bar{position:absolute;left:90px;right:120px;top:170px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+#bar i{display:block;height:100%;border-radius:3px;background:var(--gold);width:0}
+.bub{padding:30px 40px;border-radius:36px 36px 36px 12px;background:#17284A;font:400 48px/1.2 var(--sans);align-self:flex-start}
+.chk{display:flex;gap:30px;align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 42px/1.2 var(--sans);letter-spacing:-.02em}
+.chk b{flex:none;width:54px;height:54px;border-radius:14px;border:3px solid var(--gold);display:grid;place-items:center;font:700 34px/1 var(--sans);color:#0A1628}
+.chk b.x{background:var(--gold)}
+</style></head><body>
+<div id="bg"></div><div id="bar"><i></i></div>
+
+<!-- S0 HOOK 0-3.0 -->
+<div class="sc" data-t0="0" data-t1="3.0" data-bx="20%" data-by="15%">
+  <div class="e h" data-in="0" style="top:330px">Seu cliente<br>te pesquisou<br><span class="it g">no Google.</span></div>
+  <div class="e paper" data-in="0.25" style="left:90px;right:120px;top:780px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:22px;padding:36px 40px;border-bottom:1px solid #E2DCD0">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#8E6E34" stroke-width="2.3"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <span style="font:500 40px/1 var(--sans)" data-type="nome da sua empresa" data-tin="0.4" data-tdur="1.0"></span><span style="width:4px;height:44px;background:#C9A45C"></span></div>
+    <div class="e" data-in="1.6" style="position:relative;padding:50px 40px;font:italic 400 54px/1 var(--serif);color:#8E6E34">Nenhum site encontrado.</div>
+  </div>
+</div>
+
+<!-- S1 NADA 3.0-5.6 -->
+<div class="sc" data-t0="3.0" data-t1="5.6" data-bx="80%" data-by="10%">
+  <div class="e it g" data-in="0" data-pop="1" style="left:70px;top:300px;font-size:420px;line-height:1">Nada.</div>
+  <div class="e h" data-in="0.6" style="top:860px;font-size:88px">Ele fechou com<br><span class="it g">o concorrente.</span></div>
+</div>
+
+<!-- S2 SINAL 1 5.6-8.6 -->
+<div class="sc" data-t0="5.6" data-t1="8.6" data-bx="85%" data-by="35%">
+  <div class="e kick" data-in="0"><i></i>Sinal 1 de 4</div><div class="e num g" data-in="0" data-pop="1">01</div>
+  <div class="e h" data-in="0.1" style="top:420px;font-size:86px">Seu site é um<br><span class="it g">link de WhatsApp.</span></div>
+  <div class="e paper" data-in="0.5" style="left:90px;right:120px;top:780px;padding:44px;background:#0F1013;color:#eee;box-shadow:0 0 0 2px rgba(201,164,92,.5),0 50px 100px rgba(0,0,0,.5)">
+    <div style="display:flex;align-items:center;gap:30px"><div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(140deg,#2a3550,#1b2233)"></div>
+      <div><div style="font:600 34px/1 var(--sans)">seunegocio</div><div style="height:14px;width:300px;border-radius:7px;background:#2a2c31;margin-top:18px"></div><div style="height:14px;width:220px;border-radius:7px;background:#2a2c31;margin-top:12px"></div></div></div>
+    <div style="margin-top:34px;padding:22px 26px;border-radius:18px;font:500 34px/1 var(--sans);color:#9CBBFF;box-shadow:0 0 0 3px #C9A45C,0 0 40px rgba(201,164,92,.35)">wa.me/5511…</div>
+  </div>
+</div>
+
+<!-- S3 SINAL 2 8.6-11.6 -->
+<div class="sc" data-t0="8.6" data-t1="11.6" data-bx="10%" data-by="40%">
+  <div class="e kick" data-in="0"><i></i>Sinal 2 de 4</div><div class="e num g" data-in="0" data-pop="1">02</div>
+  <div class="e h" data-in="0.1" style="top:420px;font-size:86px">As mesmas<br><span class="it g">perguntas</span> todo dia.</div>
+  <div style="position:absolute;left:90px;right:120px;top:740px;display:flex;flex-direction:column;gap:20px">
+    <div class="e bub" data-in="0.4" style="position:relative">Qual o valor?</div>
+    <div class="e bub" data-in="0.8" style="position:relative">Atende sábado?</div>
+    <div class="e bub" data-in="1.2" style="position:relative">Onde fica?</div>
+  </div>
+</div>
+
+<!-- S4 SINAL 3 11.6-14.6 -->
+<div class="sc" data-t0="11.6" data-t1="14.6" data-bx="90%" data-by="10%">
+  <div class="e kick" data-in="0"><i></i>Sinal 3 de 4</div><div class="e num g" data-in="0" data-pop="1">03</div>
+  <div class="e h" data-in="0.1" style="top:420px;font-size:86px">O concorrente<br>aparece <span class="it g">antes.</span></div>
+  <div class="e paper" data-in="0.45" style="left:90px;right:120px;top:740px;padding:40px">
+    <div style="font:400 22px/1 var(--sans);color:#7a7366">concorrente-a.com.br</div><div style="font:600 36px/1.2 var(--sans);color:#1d3a8a;margin:10px 0 30px">Concorrente A · Site oficial</div>
+    <div style="font:400 22px/1 var(--sans);color:#7a7366">concorrente-b.com.br</div><div style="font:600 36px/1.2 var(--sans);color:#1d3a8a;margin:10px 0 30px">Concorrente B · Agende online</div>
+    <div style="border-top:1px solid #E2DCD0;padding-top:26px;display:flex;justify-content:space-between;align-items:flex-end"><span style="font:600 36px/1 var(--sans);color:#1d3a8a;opacity:.35">Seu Negócio</span><span style="font:italic 400 40px/1 var(--serif);color:#8E6E34">você, lá embaixo</span></div>
+  </div>
+</div>
+
+<!-- S5 SINAL 4 14.6-17.4 -->
+<div class="sc" data-t0="14.6" data-t1="17.4" data-bx="20%" data-by="5%">
+  <div class="e kick" data-in="0"><i></i>Sinal 4 de 4</div><div class="e num g" data-in="0" data-pop="1">04</div>
+  <div class="e h" data-in="0.1" style="top:420px;font-size:86px">Pedem <span class="it g">desconto</span><br>antes do “oi”.</div>
+  <div class="e" data-in="0.45" style="left:90px;right:120px;top:780px">
+    <div style="display:flex;justify-content:space-between;font:500 30px/1 var(--sans);color:var(--mute);margin-bottom:22px"><span>como te veem</span></div>
+    <div style="font:600 40px/1 var(--sans);margin-bottom:18px">Só perfil e WhatsApp</div>
+    <div style="height:14px;border-radius:7px;background:rgba(255,255,255,.1);margin-bottom:56px"><div style="height:100%;width:28%;border-radius:7px;background:#5E6B84"></div></div>
+    <div style="font:600 40px/1 var(--sans);margin-bottom:18px">Com site <span class="it g" style="font-size:1.15em">profissional</span></div>
+    <div style="height:14px;border-radius:7px;background:rgba(255,255,255,.1)"><div class="grow" style="height:100%;width:86%;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--gold-l))"></div></div>
+  </div>
+</div>
+
+<!-- S6 CHECK 17.4-20.2 -->
+<div class="sc" data-t0="17.4" data-t1="20.2" data-bx="50%" data-by="20%">
+  <div class="e h" data-in="0" style="top:300px;font-size:92px">Marcou <span class="it g">um?</span></div>
+  <div style="position:absolute;left:90px;right:120px;top:520px">
+    <div class="e chk" data-in="0.25" style="position:relative"><b class="x">✓</b>Só link na bio</div>
+    <div class="e chk" data-in="0.5" style="position:relative"><b class="x">✓</b>Mesmas perguntas</div>
+    <div class="e chk" data-in="0.75" style="position:relative"><b class="x">✓</b>Concorrente na frente</div>
+    <div class="e chk" data-in="1.0" style="position:relative;border:none"><b class="x">✓</b>Desconto antes do oi</div>
+  </div>
+</div>
+
+<!-- S7 CTA 20.2-23.6 -->
+<div class="sc" data-t0="20.2" data-t1="23.6" data-bx="50%" data-by="80%">
+  <div class="e h" data-in="0" style="top:330px;font-size:96px">Comente<br><span class="it g">SITE</span></div>
+  <div class="e" data-in="0.3" style="left:90px;right:120px;top:700px;display:flex;align-items:center;gap:24px">
+    <div style="width:90px;height:90px;border-radius:50%;flex:none;background:linear-gradient(140deg,#2a3a5c,#1a2338);box-shadow:0 0 0 3px var(--gold)"></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:30px 40px;border-radius:60px;border:2px solid var(--gold);background:rgba(201,164,92,.08)">
+      <span class="g" style="font:600 84px/1 var(--sans);letter-spacing:.14em" data-type="SITE" data-tin="0.6" data-tdur="0.7"></span><span style="font:600 28px/1 var(--sans);color:var(--gold)">Publicar</span></div></div>
+  <div class="e" data-in="1.2" style="left:90px;right:120px;top:900px;font:400 40px/1.35 var(--sans);color:var(--soft)">e eu te mando no Direct <span style="color:var(--text)">3 pontos do que melhorar</span> no seu negócio.</div>
+</div>
+
+<div id="cap"></div>
+<script>
+const CAPS=[
+ [0.1,"Seu cliente te pesquisou no *Google*"],
+ [3.1,"e não achou *nada*"],
+ [5.7,"Sinal 1: seu único site é um *link*"],
+ [8.7,"Sinal 2: você repete as *mesmas* respostas"],
+ [11.7,"Sinal 3: o *concorrente* aparece antes"],
+ [14.7,"Sinal 4: pedem *desconto* antes do oi"],
+ [17.5,"Se marcou *um*, você está perdendo cliente"],
+ [20.3,"Comenta *SITE* que eu te mando o diagnóstico"],
+];
+const TOTAL=23.6;
+const ease=x=>{x=Math.min(Math.max(x,0),1);return 1-Math.pow(1-x,3)};
+window.setT=function(T){
+  document.querySelector('#bar i').style.width=(100*T/TOTAL)+'%';
+  document.querySelectorAll('.sc').forEach(sc=>{
+    const t0=+sc.dataset.t0,t1=+sc.dataset.t1,t=T-t0;
+    let o=0; if(T>=t0-0.001&&T<t1){o=Math.min(1,t/0.18); const out=(t1-T); if(out<0.2&&t1<TOTAL-0.01)o=Math.min(o,out/0.2);}
+    sc.style.opacity=o;
+    if(o>0){document.getElementById('bg').style.setProperty('--bx',sc.dataset.bx);document.getElementById('bg').style.setProperty('--by',sc.dataset.by);
+      const z=1+0.03*(t/(t1-t0)); sc.style.transform=`scale(${z})`;}
+    sc.querySelectorAll('.e').forEach(e=>{const p=ease((t-(+e.dataset.in))/0.4);
+      e.style.opacity=p; e.style.transform=e.dataset.pop?`scale(${0.85+0.15*p})`:`translateY(${(1-p)*40}px)`; e.style.transformOrigin='left top';});
+    sc.querySelectorAll('[data-type]').forEach(e=>{const s=e.dataset.type,k=Math.round(s.length*Math.min(Math.max((t-(+e.dataset.tin))/(+e.dataset.tdur),0),1));e.textContent=s.slice(0,k)||'​';});
+    sc.querySelectorAll('.grow').forEach(e=>{e.style.width=(86*ease((t-0.9)/0.8))+'%'});
+  });
+  // captions word-by-word
+  let ci=-1; CAPS.forEach((c,i)=>{if(T>=c[0])ci=i});
+  const cap=document.getElementById('cap');
+  if(ci<0){cap.innerHTML='';return}
+  const [ct,txt]=CAPS[ci]; const words=txt.split(' ');
+  if(cap.dataset.ci!=ci){cap.dataset.ci=ci;cap.innerHTML=words.map(w=>`<span class="${w.startsWith('*')?'k':''}">${w.replace(/\*/g,'')}</span>`).join(' ');}
+  const spans=cap.querySelectorAll('span'); spans.forEach((s,i)=>{ if(T>=ct+i*0.16) s.classList.add('on'); else s.classList.remove('on');});
+};
+setT(0);
+</script></body></html>
