@@ -2,11 +2,55 @@
   "perfil": "@sitesprofissionaispnegocios",
   "regra": "1 carrossel + 1 reels por dia, os dois sobre a mesma dor. Antes de postar: 15 comentários em negócios locais de SP (prioridade Zona Leste).",
   "dias": [
-    {"data": "2026-12-09", "dor": "Pedido perdido no WhatsApp", "reels": "prontos/reels-botao-whatsapp", "carrossel": "prontos/carrossel-antes-depois-pizzaria", "comentar_em": "pizzarias, hamburguerias e lanchonetes"},
-    {"data": "2026-12-10", "dor": "Negócio que não aparece no Google", "reels": "prontos/reels-google-mapa", "carrossel": "prontos/carrossel-checklist-2027", "comentar_em": "lojas e comércios de bairro"},
-    {"data": "2026-12-11", "dor": "Cliente perguntando preço no Direct", "reels": "prontos/reels-serie-2-clinica", "carrossel": "prontos/carrossel-landing-x-site", "comentar_em": "clínicas de estética, estúdios de unhas e sobrancelhas"},
-    {"data": "2026-12-12", "dor": "Depender só do Instagram", "reels": "prontos/reels-instagram-nao-e-site", "carrossel": "prontos/carrossel-dominio", "comentar_em": "barbearias e salões"},
-    {"data": "2026-12-13", "dor": "Site que não responde o básico", "reels": "prontos/reels-5-coisas-no-site", "carrossel": "prontos/carrossel-conta-de-um-site", "comentar_em": "prestadores de serviço e oficinas"},
-    {"data": "2026-12-14", "dor": "Sinais de que o negócio perde cliente online", "reels": "2026-12-09-reels-4-sinais", "carrossel": null, "comentar_em": "mistura dos nichos acima"}
+    {
+      "data": "2026-12-08",
+      "dor": "Só engajamento (hoje já saíram 4 posts)",
+      "reels": null,
+      "carrossel": null,
+      "comentar_em": "pizzarias, barbearias e clínicas de estética",
+      "observacao": "Hoje fazer só os 15 comentários. Não publicar post nem reels."
+    },
+    {
+      "data": "2026-12-09",
+      "dor": "Pedido perdido no WhatsApp",
+      "reels": "prontos/reels-botao-whatsapp",
+      "carrossel": "prontos/carrossel-antes-depois-pizzaria",
+      "comentar_em": "pizzarias, hamburguerias e lanchonetes"
+    },
+    {
+      "data": "2026-12-10",
+      "dor": "Negócio que não aparece no Google",
+      "reels": "prontos/reels-google-mapa",
+      "carrossel": "prontos/carrossel-checklist-2027",
+      "comentar_em": "lojas e comércios de bairro"
+    },
+    {
+      "data": "2026-12-11",
+      "dor": "Cliente perguntando preço no Direct",
+      "reels": "prontos/reels-serie-2-clinica",
+      "carrossel": "prontos/carrossel-landing-x-site",
+      "comentar_em": "clínicas de estética, estúdios de unhas e sobrancelhas"
+    },
+    {
+      "data": "2026-12-12",
+      "dor": "Depender só do Instagram",
+      "reels": "prontos/reels-instagram-nao-e-site",
+      "carrossel": "prontos/carrossel-dominio",
+      "comentar_em": "barbearias e salões"
+    },
+    {
+      "data": "2026-12-13",
+      "dor": "Site que não responde o básico",
+      "reels": "prontos/reels-5-coisas-no-site",
+      "carrossel": "prontos/carrossel-conta-de-um-site",
+      "comentar_em": "prestadores de serviço e oficinas"
+    },
+    {
+      "data": "2026-12-14",
+      "dor": "Sinais de que o negócio perde cliente online",
+      "reels": "2026-12-09-reels-4-sinais",
+      "carrossel": null,
+      "comentar_em": "mistura dos nichos acima"
+    }
   ]
 }
