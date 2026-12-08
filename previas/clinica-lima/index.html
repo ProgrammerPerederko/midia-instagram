@@ -2,326 +2,509 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clínica Lima · Estética avançada na Vila Formosa (prévia)</title>
+<title>Dra. Karla Lima · Estética avançada na Vila Formosa (prévia)</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Prévia de site para a Clínica Lima, estética avançada na Vila Formosa, São Paulo.">
+<meta name="description" content="Harmonização facial, rejuvenescimento e tratamentos corporais com a Dra. Karla Lima, na Vila Formosa, São Paulo. Avaliação inicial gratuita.">
 <meta name="theme-color" content="#F5F1E8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#F5F1E8;--paper:#FFFDF8;--forest:#24392C;--forest-2:#33503E;--lime:#B8C98A;--lime-l:#E6EDD3;--gold:#B59A6A;
-  --ink:#1E2420;--mute:#666D66;--line:#E3DDCF;--ease:cubic-bezier(.2,.8,.2,1)
+  --cream:#F5F1E8;--paper:#FFFDF8;--forest:#22372A;--forest-2:#33503E;--lime:#B9CB8B;--lime-l:#E7EED5;--gold:#B39762;--rose:#E9D9CF;
+  --ink:#1C221E;--mute:#646B64;--line:#E2DCCD;--ease:cubic-bezier(.2,.8,.2,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--cream);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--forest-2);outline-offset:3px;border-radius:8px}
-.w{width:min(1080px,100% - 32px);margin:0 auto}
+.w{width:min(1120px,100% - 32px);margin:0 auto}
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+em{font-style:italic}
 
 /* faixa da prévia */
-.pv{background:var(--forest);color:#E9EEE3;font-size:12.5px;line-height:1.35;padding:9px 0}
+.pv{background:var(--ink);color:#E6EAE2;font-size:12.5px;line-height:1.35;padding:9px 0}
 .pv .w{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.pv b{color:var(--lime);font-weight:600}
+.pv b{color:var(--lime);font-weight:700}
 .pv button{flex:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer}
 
 /* topo */
-.top{position:sticky;top:0;z-index:30;transition:background .3s,box-shadow .3s}
-.top.scrolled{background:rgba(245,241,232,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.top .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+.top{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(245,241,232,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
 .logo{display:flex;align-items:center;gap:11px}
-.logo .lt b{display:block;font:600 25px/1 'Cormorant Garamond',serif;letter-spacing:.01em}
-.logo .lt i{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--forest-2);margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:40px;background:var(--forest);color:#fff;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.logo .lt b{display:block;font:600 24px/1 'Cormorant Garamond',serif}
+.logo .lt i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--forest-2);margin-top:5px}
+.nav{display:none;gap:26px;font-size:14px;font-weight:600}
+.nav a{position:relative;padding:4px 0}
+.nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover:after{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:40px;background:var(--forest);color:#fff;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--forest-2)}.btn:active{transform:scale(.97)}
-.btn.line{background:transparent;color:var(--ink);border:1px solid rgba(30,36,32,.5)}
-.btn.line:hover{background:rgba(30,36,32,.05)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid rgba(28,34,30,.45)}
+.btn.line:hover{background:rgba(28,34,30,.05)}
+.btn.wa{background:#1E7A4C}.btn.wa:hover{background:#25915A}
 .top .btn{min-height:42px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{padding:22px 0 64px}
+.hero{padding:18px 0 40px}
 .hero .grid{display:grid;gap:34px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;color:var(--forest-2);font-weight:600;font-size:13px;letter-spacing:.04em}
+.kick{display:inline-flex;align-items:center;gap:9px;color:var(--forest-2);font-weight:700;font-size:13px;letter-spacing:.04em}
 .kick:before{content:"";width:22px;height:1px;background:var(--gold)}
-.hero h1{font-size:clamp(48px,12vw,98px);line-height:.95;margin:14px 0 18px;font-weight:500}
-.hero h1 em{font-style:italic;color:var(--forest-2)}
+.hero h1{font-size:clamp(50px,13vw,84px);line-height:.93;margin:16px 0 18px;font-weight:500}
+.hero h1 em{color:var(--forest-2)}
 .hero h1 .l{display:block;opacity:0;transform:translateY(22px);animation:in 1s var(--ease) forwards}
 .hero h1 .l+.l{animation-delay:.12s}
 @keyframes in{to{opacity:1;transform:none}}
-.hero .lead{color:var(--mute);font-size:17px;max-width:440px;opacity:0;animation:in .9s .3s var(--ease) forwards}
+.hero .lead{color:var(--mute);font-size:17px;max-width:470px;opacity:0;animation:in .9s .3s var(--ease) forwards}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;opacity:0;animation:in .9s .4s var(--ease) forwards}
-.rating{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 16px 10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:40px;font-size:14px;opacity:0;animation:in .9s .5s var(--ease) forwards}
-.rating .stars{color:var(--gold);letter-spacing:1px;font-size:15px}
-.rating b{font-weight:700}
-.rating small{color:var(--mute)}
-.visual{position:relative;max-width:430px;width:100%;justify-self:center;opacity:0;animation:in 1.2s .2s var(--ease) forwards}
-.oval{aspect-ratio:4/5;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;overflow:hidden;position:relative;background:#D8D2BF}
+.visual{position:relative;max-width:440px;width:100%;justify-self:center;opacity:0;animation:in 1.2s .2s var(--ease) forwards}
+.oval{aspect-ratio:4/5;border-radius:50% 50% 26px 26px/36% 36% 26px 26px;overflow:hidden;position:relative;background:#D9D2BF}
 .oval .glow{position:absolute;inset:-30%;background:
-  radial-gradient(38% 32% at 50% 42%,rgba(255,250,236,.95),transparent 70%),
-  radial-gradient(55% 45% at 25% 85%,#A9BC7E,transparent 70%),
-  radial-gradient(45% 40% at 85% 25%,#E9E1CC,transparent 70%),
-  radial-gradient(40% 35% at 70% 80%,#6F8A5C,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+  radial-gradient(36% 30% at 50% 40%,rgba(255,250,238,.97),transparent 70%),
+  radial-gradient(50% 42% at 22% 86%,#A6BA7B,transparent 70%),
+  radial-gradient(44% 40% at 86% 22%,#EADFCB,transparent 70%),
+  radial-gradient(38% 34% at 74% 82%,#5F7D52,transparent 70%),
+  radial-gradient(30% 26% at 20% 30%,#E7CFC2,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate(-5%,-4%) rotate(0)}100%{transform:translate(6%,5%) rotate(16deg)}}
-.oval:after{content:"";position:absolute;inset:16px;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;border:1px solid rgba(255,255,255,.6)}
-.leaf{position:absolute;right:-6px;top:26px;width:92px;height:92px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 14px 34px rgba(36,57,44,.14);animation:float 6s ease-in-out infinite}
+.oval:after{content:"";position:absolute;inset:16px;border-radius:50% 50% 16px 16px/36% 36% 16px 16px;border:1px solid rgba(255,255,255,.6)}
+.oval .ph{position:absolute;left:0;right:0;top:46%;text-align:center;font:italic 500 20px 'Cormorant Garamond',serif;color:rgba(34,55,42,.55)}
+.float{position:absolute;background:rgba(255,253,248,.96);border-radius:18px;padding:12px 16px;font-size:13px;line-height:1.35;box-shadow:0 14px 36px rgba(28,34,30,.14)}
+.float b{display:block;font-size:15px}
+.f1{left:-8px;bottom:26px;animation:float 6s ease-in-out infinite}
+.f2{right:-8px;top:34px;animation:float 7s 1s ease-in-out infinite}
+.f2 b{font:600 26px/1 'Cormorant Garamond',serif;color:var(--forest)}
 @keyframes float{50%{transform:translateY(-8px)}}
-.leaf span{font:italic 500 15px/1.1 'Cormorant Garamond',serif;text-align:center;color:var(--forest)}
-.badge{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(255,253,248,.94);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(30,36,32,.12)}
-.badge b{display:block;font-size:15px}
 
-section{padding:70px 0}
-h2{font-size:clamp(40px,9vw,64px);line-height:1;margin-bottom:12px;font-weight:500}
-h2 em{font-style:italic;color:var(--forest-2)}
-.sub{color:var(--mute);max-width:540px;margin-bottom:24px}
+/* números */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px}
+.stat b{display:block;font:500 34px/1 'Cormorant Garamond',serif;color:var(--forest)}
+.stat span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.stat .stars{color:var(--gold);font-size:13px;letter-spacing:1px;white-space:nowrap;display:inline!important}
+.stat .stars span{display:inline!important;margin:0}
 
-/* faixa de valores */
-.vals{display:grid;gap:12px}
-.vals div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px}
-.vals b{display:block;font:500 24px/1.1 'Cormorant Garamond',serif;margin:8px 0 4px}
-.vals p{color:var(--mute);font-size:14.5px}
-.ic{width:38px;height:38px;border-radius:50%;background:var(--lime-l);display:grid;place-items:center;color:var(--forest)}
+/* faixa rolante */
+.marq{overflow:hidden;border-block:1px solid var(--line);margin-top:44px;padding:16px 0;background:var(--paper)}
+.marq .tr{display:flex;gap:34px;width:max-content;animation:mq 38s linear infinite}
+.marq span{font:italic 500 22px 'Cormorant Garamond',serif;color:var(--forest-2);white-space:nowrap;display:flex;align-items:center;gap:34px}
+.marq span:after{content:"✦";font:normal 12px Manrope;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:76px 0}
+h2{font-size:clamp(40px,9vw,66px);line-height:1;margin-bottom:12px;font-weight:500}
+h2 em{color:var(--forest-2)}
+.sub{color:var(--mute);max-width:560px;margin-bottom:26px}
+
+/* quiz */
+.quiz{background:var(--forest);color:#EDF1E7;border-radius:30px;padding:28px 22px;position:relative;overflow:hidden}
+.quiz:before{content:"";position:absolute;width:360px;height:360px;right:-130px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(185,203,139,.28),transparent 65%)}
+.quiz h2{color:#fff}.quiz h2 em{color:var(--lime)}
+.quiz .sub{color:#C9D3C2}
+.opts{display:grid;gap:8px;position:relative}
+.opts button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;cursor:pointer;transition:all .2s;font-weight:600}
+.opts button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.7)}
+.opts button[aria-pressed=true]{background:#fff;color:var(--forest);border-color:#fff}
+.opts i{font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:15px}
+.opts button[aria-pressed=true] i{background:var(--lime-l)}
+.res{margin-top:18px;display:none;position:relative}
+.res.on{display:block;animation:pop .45s var(--ease)}
+.res p{font:500 24px/1.2 'Cormorant Garamond',serif;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.tags span{background:var(--lime);color:var(--forest);border-radius:30px;padding:8px 14px;font-weight:700;font-size:14px;animation:pop .45s var(--ease) both}
+.res .btn{background:#fff;color:var(--forest)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
 
 /* procedimentos */
 .filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 18px;padding:0 16px}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s var(--ease)}
+.filters button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:all .25s var(--ease)}
 .filters button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 .treat{display:grid;gap:12px}
-.t{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
 .t.hide{display:none}
 .t.enter{animation:pop .4s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}}
-.t[aria-selected=true]{border-color:var(--forest-2);box-shadow:0 0 0 2px var(--forest-2) inset,0 12px 30px rgba(36,57,44,.12)}
-.t .head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px 10px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
-.t .head b{font-size:17.5px;font-weight:600;display:block}
-.t .head small{color:var(--mute);font-size:13px}
-.t .area{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);background:var(--lime-l);border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:1px}
-.t .pick{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:all .3s var(--ease)}
+.t[aria-selected=true]{border-color:var(--forest-2);box-shadow:0 0 0 2px var(--forest-2) inset,0 14px 32px rgba(34,55,42,.13)}
+.t.flash{animation:fl 1.2s var(--ease)}
+@keyframes fl{30%{box-shadow:0 0 0 7px rgba(185,203,139,.6)}}
+.t .head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 20px 8px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.t .num{font:italic 500 15px 'Cormorant Garamond',serif;color:var(--gold);display:block;margin-bottom:2px}
+.t .head b{font-size:18px;font-weight:700;display:block;line-height:1.3}
+.t .area{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);background:var(--lime-l);border-radius:20px;padding:3px 9px;margin-top:8px}
+.t .pick{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:all .3s var(--ease);margin-top:4px}
 .t .pick svg{opacity:0;transform:scale(.4);transition:all .3s var(--ease)}
 .t[aria-selected=true] .pick{background:var(--forest);border-color:var(--forest)}
 .t[aria-selected=true] .pick svg{opacity:1;transform:none}
-.t p{padding:0 20px 18px;color:var(--mute);font-size:14.5px}
-.panel{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin-top:20px;background:var(--forest);color:#fff;border-radius:22px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(30,36,32,.3);transform:translateY(140%);opacity:0;transition:all .4s var(--ease)}
+.t .d{padding:0 20px;color:var(--mute);font-size:14.5px}
+.t .ind{padding:8px 20px 0;font-size:13.5px;color:var(--ink)}
+.t .ind b{font-weight:700}
+.t .price{margin-top:auto;padding:14px 20px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed var(--line);margin-top:16px}
+.t .price small{color:var(--mute);font-size:12.5px}
+.t .price b{font:600 25px/1 'Cormorant Garamond',serif;color:var(--forest)}
+.t .price b.q{font:700 13.5px Manrope;color:var(--forest-2)}
+.panel{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin-top:20px;background:var(--forest);color:#fff;border-radius:22px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(28,34,30,.3);transform:translateY(140%);opacity:0;transition:all .4s var(--ease)}
 .panel.on{transform:none;opacity:1}
-.panel p{font-size:14px;color:#D5DDCF}.panel p b{color:#fff}
-.count{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--lime);color:var(--forest);font-weight:700;font-size:13px;margin-right:6px}
+.panel p{font-size:14px;color:#D2DACB;line-height:1.35}.panel p b{color:#fff}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--lime);color:var(--forest);font-weight:800;font-size:13px;margin-right:6px}
 .count.bump{animation:bump .35s var(--ease)}
 @keyframes bump{50%{transform:scale(1.35)}}
 .panel .btn{background:#fff;color:var(--forest);min-height:46px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
 
-/* formulário */
-.form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px 20px;display:grid;gap:18px}
-.lbl{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+/* agendamento */
+.form{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;overflow:hidden}
+.form>*{min-width:0}
+.lbl{font-weight:800;font-size:14px;display:block;margin-bottom:9px}
+.lbl small{font-weight:500;color:var(--mute)}
 .sum{display:flex;flex-wrap:wrap;gap:8px}
-.sum span{background:var(--lime-l);color:var(--forest);border-radius:30px;padding:7px 13px;font-weight:600;font-size:13.5px;animation:pop .35s var(--ease) both}
+.sum span{background:var(--lime-l);color:var(--forest);border-radius:30px;padding:7px 8px 7px 13px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;animation:pop .35s var(--ease) both}
+.sum span button{border:0;background:rgba(34,55,42,.1);width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1}
 .sum em{color:var(--mute);font-style:normal;font-size:14px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.chip{border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:12px 8px;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s var(--ease);text-align:center}
+.ref{font-size:13.5px;color:var(--mute);margin-top:8px}
+.ref b{color:var(--forest)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chips.g3{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:11px 12px;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s var(--ease);text-align:center;min-width:66px}
 .chip small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
 .chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 .chip[aria-pressed=true] small{color:var(--lime)}
 .field{width:100%;border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:14px 16px;font-size:16px}
 .field:focus{outline:none;border-color:var(--forest-2)}
-.wa{background:#1F7A4D}.wa:hover{background:#25915B}
-.err{color:#9B3D2F;font-size:14px;display:none}
+.err{color:#9B3D2F;font-size:14px;display:none;margin-top:10px}
+.free{display:flex;align-items:center;gap:10px;background:var(--lime-l);border-radius:14px;padding:12px 14px;font-size:14px}
+.free b{font:600 22px/1 'Cormorant Garamond',serif;color:var(--forest);white-space:nowrap}
 
 /* passos */
 .steps{display:grid;gap:0;margin-top:8px}
-.st{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:24px;position:relative}
-.st:before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:1px;background:var(--line)}
+.st{display:grid;grid-template-columns:46px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.st:before{content:"";position:absolute;left:22px;top:46px;bottom:0;width:1px;background:var(--line)}
 .st:last-child:before{display:none}
-.st .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:italic 500 21px 'Cormorant Garamond',serif;color:var(--forest);background:var(--paper)}
-.st b{font-size:17.5px;display:block;margin-top:8px}
+.st .n{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:italic 500 22px 'Cormorant Garamond',serif;color:var(--forest);background:var(--paper)}
+.st b{font-size:18px;display:block;margin-top:9px}
 .st p{color:var(--mute);font-size:15px}
 
+/* por que */
+.why{display:grid;gap:12px}
+.why div{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.why .ic{width:42px;height:42px;border-radius:50%;background:var(--lime-l);display:grid;place-items:center;color:var(--forest);margin-bottom:12px}
+.why b{display:block;font:500 26px/1.1 'Cormorant Garamond',serif;margin-bottom:6px}
+.why p{color:var(--mute);font-size:15px}
+.todo{display:inline-block;font-size:11.5px;font-weight:800;color:#86662A;background:#F3E7CD;border-radius:20px;padding:2px 9px;margin-top:10px}
+
 /* google */
-.gcard{background:var(--forest);color:#EEF2E8;border-radius:28px;padding:30px 24px;display:grid;gap:18px;position:relative;overflow:hidden}
-.gcard:before{content:"";position:absolute;width:320px;height:320px;right:-110px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(184,201,138,.3),transparent 65%)}
-.gcard .big{font:500 76px/1 'Cormorant Garamond',serif;color:#fff}
+.gcard{background:var(--forest);color:#EDF1E7;border-radius:30px;padding:30px 24px;display:grid;gap:18px;position:relative;overflow:hidden}
+.gcard:before{content:"";position:absolute;width:320px;height:320px;left:-120px;bottom:-160px;border-radius:50%;background:radial-gradient(circle,rgba(185,203,139,.28),transparent 65%)}
+.gcard .big{font:500 80px/1 'Cormorant Garamond',serif;color:#fff}
 .gcard .stars{color:var(--lime);font-size:20px;letter-spacing:2px}
-.gcard p{color:#CFD8C8;max-width:460px}
-.gcard .btn{background:#fff;color:var(--forest);justify-self:start}
+.gcard p{color:#CBD5C4;max-width:470px;position:relative}
+.gcard .btn{background:#fff;color:var(--forest);justify-self:start;position:relative}
 
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17.5px;font-weight:600}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17.5px;font-weight:700}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"";width:11px;height:11px;border-right:1.5px solid var(--forest-2);border-bottom:1.5px solid var(--forest-2);transform:rotate(45deg);transition:transform .3s var(--ease);flex:none;margin-right:6px}
 .faq details[open] summary:after{transform:rotate(225deg)}
-.faq p{color:var(--mute);padding-bottom:20px}
+.faq p{color:var(--mute);padding-bottom:20px;max-width:720px}
+
 .info{display:grid;gap:14px}
-.info .c{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
-.info h3{font-size:30px;font-weight:500;margin-bottom:4px}
+.info .c{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+.info h3{font-size:32px;font-weight:500;margin-bottom:6px}
 .info p{color:var(--mute)}
-.todo{display:inline-block;font-size:11.5px;font-weight:700;color:#8A6A2E;background:#F4E9D2;border-radius:20px;padding:2px 9px;margin-top:8px}
+.info p b{color:var(--ink)}
+.hours{display:grid;gap:6px;margin-top:4px}
+.hours div{display:flex;justify-content:space-between;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.hours .now{color:var(--forest);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;margin-top:12px}
+.open i{width:8px;height:8px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.18)}
+.open.off i{background:#B0574A;box-shadow:0 0 0 4px rgba(176,87,74,.18)}
+
+.cta{text-align:center;padding:70px 0 80px}
+.cta h2{max-width:720px;margin:0 auto 14px}
+.cta p{color:var(--mute);margin:0 auto 26px;max-width:460px}
 
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
-footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{padding:30px 0 100px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer .w{display:grid;gap:10px}
 footer b{color:var(--ink)}
 
+/* whats flutuante */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;width:58px;height:58px;border-radius:50%;background:#1E7A4C;display:grid;place-items:center;box-shadow:0 12px 30px rgba(30,122,76,.4);border:0;cursor:pointer;transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1E7A4C;animation:ring 2.4s ease-out infinite}
+@keyframes ring{to{transform:scale(1.5);opacity:0}}
+body.sel .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+
 /* janela da mensagem */
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:end center;background:rgba(20,28,22,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:end center;background:rgba(18,26,20,.55);opacity:0;pointer-events:none;transition:opacity .25s}
 .modal.on{opacity:1;pointer-events:auto}
-.sheet{width:min(520px,100%);background:#fff;border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .35s var(--ease)}
+.sheet{width:min(520px,100%);background:#fff;border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .35s var(--ease)}
 .modal.on .sheet{transform:none}
-.sheet h3{font:600 30px/1.05 'Cormorant Garamond',serif;margin-bottom:6px}
+.sheet h3{font:600 32px/1.05 'Cormorant Garamond',serif;margin-bottom:6px}
 .sheet p{color:var(--mute);font-size:14.5px;margin-bottom:14px}
-.bubble{background:#E3F6D8;border-radius:16px 16px 16px 4px;padding:14px 16px;white-space:pre-wrap;font-size:14.5px}
+.wa-head{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;border-radius:16px 16px 0 0;padding:10px 14px;font-size:14px;font-weight:700}
+.wa-head i{width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--forest);font-style:normal;font-size:12px}
+.wa-body{background:#ECE5DA;border-radius:0 0 16px 16px;padding:14px}
+.bubble{background:#DCF8C6;border-radius:12px 12px 4px 12px;padding:12px 14px;white-space:pre-wrap;font-size:14.5px;margin-left:24px}
 .sheet .btn{width:100%;margin-top:18px}
 
-@media(min-width:820px){
-  .hero{padding-top:36px}
+@media(min-width:860px){
+  .nav{display:flex}
+  .hero{padding-top:34px}
   .hero .grid{grid-template-columns:1.1fr .9fr}
-  .vals{grid-template-columns:repeat(3,1fr)}
-  .treat{grid-template-columns:1fr 1fr}
-  .info{grid-template-columns:1fr 1fr}
-  .panel{max-width:640px;margin-left:auto;margin-right:auto}
-  .filters{margin:0 0 20px;padding:0;flex-wrap:wrap}
-  .form{padding:32px;grid-template-columns:1fr 1fr;column-gap:28px}
+  .stats{grid-template-columns:repeat(4,1fr);margin-top:40px}
+  .quiz{padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .treat{grid-template-columns:repeat(3,1fr)}
+  .panel{max-width:660px;margin-left:auto;margin-right:auto}
+  .filters{margin:0 0 22px;padding:0;flex-wrap:wrap}
+  .form{padding:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px}
   .form .full{grid-column:1/-1}
+  .chips{margin:0;padding:2px 0 4px;flex-wrap:wrap}
   .steps{grid-template-columns:repeat(3,1fr);gap:24px}
   .st{grid-template-columns:1fr;padding:0}.st:before{display:none}
-  .gcard{grid-template-columns:auto 1fr auto;align-items:center;padding:40px}
-  .modal{place-items:center}.sheet{border-radius:24px}
+  .why{grid-template-columns:repeat(4,1fr)}
+  .gcard{grid-template-columns:auto 1fr auto;align-items:center;padding:44px}
+  .info{grid-template-columns:1fr 1fr 1fr}
+  footer .w{grid-template-columns:1fr auto}
+  .modal{place-items:center}.sheet{border-radius:26px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="pv" id="pv"><div class="w"><span><b>Prévia</b> feita para a Clínica Lima por Sites Profissionais p/ Negócios. Textos, fotos e serviços são de exemplo e ajustamos com vocês.</span><button type="button" onclick="document.getElementById('pv').remove()">Ok</button></div></div>
+<div class="pv" id="pv"><div class="w"><span><b>Prévia</b> feita para a Dra. Karla Lima por Sites Profissionais p/ Negócios. Fotos e alguns dados ainda vão ser confirmados com vocês.</span><button type="button" onclick="document.getElementById('pv').remove()">Ok</button></div></div>
 
 <header class="top" id="top"><div class="w">
-  <a class="logo" href="#" aria-label="Clínica Lima">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#24392C"/><path d="M22 10c-5 4-7.5 8.6-7.5 13.2 0 4.5 3.3 8 7.5 8.8 4.2-.8 7.5-4.3 7.5-8.8C29.5 18.6 27 14 22 10z" fill="#B8C98A"/><path d="M22 14v17.5" stroke="#24392C" stroke-width="1.4" stroke-linecap="round"/><path d="M22 20l-3.5-2.6M22 24.5l4-3" stroke="#24392C" stroke-width="1.2" stroke-linecap="round"/></svg>
-    <span class="lt"><b>Clínica Lima</b><i>estética avançada</i></span>
+  <a class="logo" href="#" aria-label="Dra. Karla Lima, estética avançada">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#22372A"/><circle cx="23" cy="23" r="18.5" fill="none" stroke="#B9CB8B" stroke-width=".8" opacity=".6"/><text x="23" y="29.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="19" fill="#F5F1E8">KL</text></svg>
+    <span class="lt"><b>Dra. Karla Lima</b><i>estética avançada</i></span>
   </a>
+  <nav class="nav" aria-label="Seções"><a href="#procedimentos">Procedimentos</a><a href="#como">Como funciona</a><a href="#onde">Onde estamos</a></nav>
   <a class="btn" href="#agendar">Agendar</a>
 </div></header>
 
-<header class="hero"><div class="w grid">
-  <div>
-    <span class="kick">Vila Formosa · São Paulo</span>
-    <h1 class="serif"><span class="l">Sua pele,</span><span class="l"><em>bem cuidada.</em></span></h1>
-    <p class="lead">Procedimentos estéticos avançados para rosto e corpo, com avaliação personalizada. Escolha o que quer tratar e o seu pedido chega pronto no nosso WhatsApp.</p>
-    <div class="ctas"><a class="btn" href="#procedimentos">Ver procedimentos</a><a class="btn line" href="#agendar">Pedir avaliação</a></div>
-    <div class="rating"><span class="stars" aria-hidden="true">★★★★<span style="opacity:.35">★</span></span><span><b>4,5</b> no Google <small>· 24 avaliações</small></span></div>
+<header class="hero"><div class="w">
+  <div class="grid">
+    <div>
+      <span class="kick">Vila Formosa · São Paulo</span>
+      <h1 class="serif"><span class="l">Beleza natural,</span><span class="l"><em>do seu jeito.</em></span></h1>
+      <p class="lead">Harmonização facial, rejuvenescimento e tratamentos corporais com a Dra. Karla Lima. Você escolhe o que quer melhorar, vê os valores e já pede sua avaliação gratuita.</p>
+      <div class="ctas"><a class="btn" href="#agendar">Agendar avaliação gratuita</a><a class="btn line" href="#descobrir">Qual procedimento é pra mim?</a></div>
+    </div>
+    <div class="visual">
+      <div class="oval" role="img" aria-label="Espaço reservado para a foto da Dra. Karla"><div class="glow"></div><span class="ph">foto da Dra. Karla</span></div>
+      <div class="float f1"><b>Avaliação gratuita</b>sem compromisso</div>
+      <div class="float f2"><b>8h às 20h</b>seg. a sáb.</div>
+    </div>
   </div>
-  <div class="visual">
-    <div class="oval" role="img" aria-label="Espaço para a foto da clínica"><div class="glow"></div><span class="badge"><b>Avaliação personalizada</b>antes de qualquer procedimento</span></div>
-    <div class="leaf"><span>rosto<br>&amp; corpo</span></div>
+  <div class="stats">
+    <div class="stat rv"><b>500+</b><span>pacientes atendidas</span></div>
+    <div class="stat rv"><b>4,5</b><span><span class="stars">★★★★<span style="opacity:.35">★</span></span> 24 avaliações no Google</span></div>
+    <div class="stat rv"><b>Anvisa</b><span>produtos com registro</span></div>
+    <div class="stat rv"><b>R$ 0</b><span>na avaliação inicial</span></div>
   </div>
 </div></header>
 
-<section style="padding-top:0"><div class="w vals">
-  <div class="rv"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Horário marcado</b><p>Você escolhe o melhor período e a equipe confirma pelo WhatsApp.</p></div>
-  <div class="rv"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></span><b>Plano sob medida</b><p>Cada protocolo é definido depois de conversar e avaliar a sua pele.</p></div>
-  <div class="rv"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><b>Perto de você</b><p>Na Vila Formosa, zona leste de São Paulo.</p></div>
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section id="descobrir"><div class="w">
+  <div class="quiz">
+    <div>
+      <h2 class="serif">O que você quer <em>melhorar?</em></h2>
+      <p class="sub">Toque no que mais te incomoda hoje. A gente mostra os procedimentos indicados para conversar na avaliação.</p>
+    </div>
+    <div>
+      <div class="opts" id="opts"></div>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
 </div></section>
 
-<section id="procedimentos" style="padding-top:10px"><div class="w">
-  <h2 class="serif rv">Procedimentos</h2>
-  <p class="sub">Toque para selecionar o que quer avaliar. Pode escolher mais de um.</p>
-  <div class="filters" role="group" aria-label="Filtrar por área" id="filters"></div>
+<section id="procedimentos" style="padding-top:0"><div class="w">
+  <h2 class="serif rv">Procedimentos <em>e valores</em></h2>
+  <p class="sub">Toque nos procedimentos que te interessam para montar sua avaliação. Pode escolher mais de um.</p>
+  <div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div>
   <div class="treat" id="tl"></div>
-  <div class="panel" id="panel" aria-live="polite"><p id="ptxt"></p><a class="btn" href="#agendar">Continuar</a></div>
+  <p class="note">Valores de referência. O plano e o valor final são definidos na avaliação, de acordo com cada caso.</p>
+  <div class="panel" id="panel" aria-live="polite"><p id="ptxt"></p><a class="btn" href="#agendar">Agendar</a></div>
 </div></section>
 
 <section id="agendar" style="padding-top:10px"><div class="w">
-  <h2 class="serif">Peça sua <em>avaliação</em></h2>
-  <p class="sub">Três toques e o pedido sai pronto. A equipe responde pelo WhatsApp para confirmar dia e horário.</p>
+  <h2 class="serif">Agende sua avaliação <em>gratuita</em></h2>
+  <p class="sub">Escolha o dia e o período. O pedido chega pronto no WhatsApp da clínica, e a equipe confirma o horário com você.</p>
   <div class="form" id="form">
-    <div class="full"><span class="lbl">O que você quer avaliar</span><div class="sum" id="sum"></div></div>
-    <div><span class="lbl">Melhor período</span><div class="chips" id="per">
-      <button class="chip" type="button" aria-pressed="false" data-v="manhã">Manhã<small>9h às 12h</small></button>
-      <button class="chip" type="button" aria-pressed="false" data-v="tarde">Tarde<small>12h às 18h</small></button>
-      <button class="chip" type="button" aria-pressed="false" data-v="noite">Noite<small>após 18h</small></button>
+    <div class="full"><span class="lbl">Procedimentos de interesse <small>(opcional)</small></span><div class="sum" id="sum"></div><p class="ref" id="ref"></p></div>
+    <div class="full"><span class="lbl">Dia</span><div class="chips" id="days"></div></div>
+    <div><span class="lbl">Período</span><div class="chips g3" id="per">
+      <button class="chip" type="button" aria-pressed="false" data-v="manhã">Manhã<small>8h às 12h</small></button>
+      <button class="chip" type="button" aria-pressed="false" data-v="tarde">Tarde<small>12h às 17h</small></button>
+      <button class="chip" type="button" aria-pressed="false" data-v="noite">Noite<small>17h às 20h</small></button>
     </div></div>
     <div><label class="lbl" for="nm">Seu nome</label><input class="field" id="nm" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
-    <div class="full"><button class="btn wa" id="go" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pedido pelo WhatsApp</button>
+    <div class="full free"><b>R$ 0</b><span>A avaliação inicial é gratuita e sem compromisso.</span></div>
+    <div class="full"><button class="btn wa" id="go" type="button" style="width:100%"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pedido pelo WhatsApp</button>
     <p class="err" id="err" role="alert"></p></div>
   </div>
 </div></section>
 
-<section style="padding-top:10px"><div class="w">
-  <h2 class="serif rv">Sua primeira <em>visita</em></h2>
+<section id="como" style="padding-top:10px"><div class="w">
+  <h2 class="serif rv">Como <em>funciona</em></h2>
   <div class="steps rv">
-    <div class="st"><span class="n">i</span><div><b>Conversa e avaliação</b><p>A profissional entende a sua rotina, a sua pele e o que você quer melhorar.</p></div></div>
-    <div class="st"><span class="n">ii</span><div><b>Plano de cuidados</b><p>Você recebe os procedimentos indicados, o número de sessões e os valores.</p></div></div>
-    <div class="st"><span class="n">iii</span><div><b>Início do tratamento</b><p>Combinamos as datas das sessões no horário que for melhor para você.</p></div></div>
+    <div class="st"><span class="n">i</span><div><b>Avaliação gratuita</b><p>A Dra. Karla conversa com você, entende o que te incomoda e avalia o seu rosto ou corpo.</p></div></div>
+    <div class="st"><span class="n">ii</span><div><b>Plano personalizado</b><p>Você recebe a indicação dos procedimentos, quantas sessões são necessárias e o valor de cada uma.</p></div></div>
+    <div class="st"><span class="n">iii</span><div><b>Procedimento e acompanhamento</b><p>Com tudo combinado, o procedimento é feito com produtos registrados na Anvisa e você recebe as orientações de cuidado.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="w">
+  <h2 class="serif rv">Por que a <em>Dra. Karla</em></h2>
+  <div class="why">
+    <div class="rv"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Profissional habilitada</b><p>Todos os procedimentos são feitos pela própria Dra. Karla.</p><span class="todo">inserir registro profissional</span></div>
+    <div class="rv"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Produtos certificados</b><p>Só produtos com registro na Anvisa.</p></div>
+    <div class="rv"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><b>Atendimento humanizado</b><p>Cada plano é pensado para você, com resultado natural.</p></div>
+    <div class="rv"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></span><b>500+ pacientes</b><p>Atendidas na Vila Formosa e região.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:10px"><div class="w">
   <div class="gcard rv">
     <div><div class="big">4,5</div><div class="stars" aria-label="Nota 4,5 de 5">★★★★<span style="opacity:.35">★</span></div></div>
-    <p>É a nota da Clínica Lima no Google, com 24 avaliações de clientes. No site, as avaliações reais aparecem aqui, com link para o perfil.</p>
-    <a class="btn" href="https://www.google.com/maps/search/Cl%C3%ADnica+de+Est%C3%A9tica+Lima+Vila+Formosa" target="_blank" rel="noopener">Ver no Google</a>
+    <p>É a nota da clínica no Google, com 24 avaliações de pacientes. No site no ar, os comentários reais aparecem aqui, puxados do perfil do Google.</p>
+    <a class="btn" href="https://www.google.com/maps/search/Cl%C3%ADnica+Est%C3%A9tica+Dra+Karla+Lima+Vila+Formosa" target="_blank" rel="noopener">Ver no Google</a>
   </div>
 </div></section>
 
 <section style="padding-top:10px"><div class="w">
-  <h2 class="serif rv">Dúvidas</h2>
+  <h2 class="serif rv">Dúvidas <em>frequentes</em></h2>
   <div class="faq">
-    <details><summary>Como funciona o pedido de avaliação?</summary><p>Você escolhe os procedimentos, o melhor período e envia. A mensagem chega pronta no WhatsApp da clínica, e a equipe responde para confirmar o horário.</p></details>
-    <details><summary>Preciso saber qual procedimento fazer?</summary><p>Não. Se tiver dúvida, escolha o que mais se aproxima do que você quer melhorar. Na avaliação a profissional indica o protocolo certo.</p></details>
-    <details><summary>Posso remarcar?</summary><p>Sim, é só avisar pelo WhatsApp com antecedência.</p></details>
+    <details><summary>A avaliação é paga?</summary><p>Não. A avaliação inicial é gratuita e sem compromisso. Você só decide fazer algum procedimento depois de entender o plano e os valores.</p></details>
+    <details><summary>Não sei qual procedimento fazer. E agora?</summary><p>Sem problema. Use o “O que você quer melhorar?” aqui no site ou só peça a avaliação. A Dra. Karla indica o que faz sentido para o seu caso.</p></details>
+    <details><summary>Os valores do site são finais?</summary><p>São valores de referência. A quantidade de produto e o número de sessões mudam de pessoa para pessoa, e o valor final é passado na avaliação.</p></details>
+    <details><summary>Quanto tempo dura o resultado?</summary><p>Depende do procedimento e do organismo de cada pessoa. Na avaliação você recebe essa informação para o seu caso, junto com as orientações de manutenção.</p></details>
+    <details><summary>Os produtos são seguros?</summary><p>A clínica trabalha apenas com produtos com registro na Anvisa, e todo procedimento é feito depois da avaliação.</p></details>
   </div>
 </div></section>
 
-<section style="padding-top:10px"><div class="w info">
-  <div class="c"><h3 class="serif">Onde estamos</h3><p>Vila Formosa, São Paulo · SP</p><span class="todo">endereço completo a confirmar</span></div>
-  <div class="c"><h3 class="serif">Atendimento</h3><p>Com horário marcado</p><span class="todo">dias e horários a confirmar</span></div>
+<section id="onde" style="padding-top:10px"><div class="w info">
+  <div class="c rv"><h3 class="serif">Onde estamos</h3><p>Vila Formosa, São Paulo · SP</p><span class="todo">inserir rua, número e mapa</span></div>
+  <div class="c rv"><h3 class="serif">Horários</h3><div class="hours" id="hours"></div><span class="open" id="open"><i></i><span></span></span></div>
+  <div class="c rv"><h3 class="serif">Contato</h3><p><b>WhatsApp</b><br>(11) 97701-5787</p><button class="btn wa" type="button" style="margin-top:14px" data-wa>Chamar no WhatsApp</button></div>
 </div></section>
 
-<footer><div class="w"><span><b>Clínica Lima</b> · Estética avançada na Vila Formosa</span><span>Prévia por Sites Profissionais p/ Negócios</span></div></footer>
+<section class="cta"><div class="w">
+  <h2 class="serif rv">Sua avaliação é <em>por nossa conta.</em></h2>
+  <p>Conte o que você quer melhorar e a Dra. Karla monta um plano só seu.</p>
+  <a class="btn" href="#agendar">Agendar avaliação gratuita</a>
+</div></section>
+
+<footer><div class="w"><span><b>Dra. Karla Lima</b> · Estética avançada na Vila Formosa, São Paulo</span><span>Os resultados variam de pessoa para pessoa. Todo procedimento é feito após avaliação.</span></div></footer>
+
+<button class="fab" type="button" aria-label="Falar no WhatsApp" data-wa><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></button>
 
 <div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
   <h3 id="mt">Pedido pronto</h3>
-  <p>No site no ar, este botão abre o WhatsApp da clínica já com a mensagem abaixo. É só a cliente tocar em enviar.</p>
-  <div class="bubble" id="msg"></div>
+  <p>No site no ar, este botão abre o WhatsApp da clínica com a mensagem abaixo já escrita. A paciente só toca em enviar.</p>
+  <div class="wa-head"><i>KL</i>Dra. Karla Lima</div>
+  <div class="wa-body"><div class="bubble" id="msg"></div></div>
   <button class="btn" type="button" id="close">Entendi</button>
 </div></div>
 
 <script>
+/* [nome, categoria, descrição, indicado para, valor (número, ou null = na avaliação), "a partir de"?] */
 const T=[
-  ['Limpeza de pele profunda','60 min','Rosto','Remove impurezas, cravos e células mortas. A pele fica mais uniforme e pronta para outros cuidados.'],
-  ['Peeling','40 min','Rosto','Renovação da pele para suavizar manchas, textura e marcas superficiais.'],
-  ['Microagulhamento','50 min','Rosto','Estimula a produção de colágeno, ajudando em poros, marcas de acne e firmeza.'],
-  ['Radiofrequência facial','40 min','Rosto','Aquecimento controlado que ajuda na firmeza e no contorno do rosto.'],
-  ['Drenagem linfática','50 min','Corpo','Massagem suave que reduz o inchaço e traz sensação de leveza.'],
-  ['Massagem modeladora','50 min','Corpo','Movimentos firmes que ativam a circulação e ajudam a modelar o corpo.'],
-  ['Tratamento para celulite','50 min','Corpo','Protocolo combinado para melhorar a aparência da pele nas regiões tratadas.'],
-  ['Massagem relaxante','1h','Bem-estar','Técnicas manuais para aliviar as tensões do dia a dia.']
+  ['Harmonização facial','Harmonização','Equilibra as proporções do rosto com ajustes sutis em pontos como malar, mento, olheiras, lábios e bigode chinês.','quem quer um rosto mais harmônico, sem perder a naturalidade',599,true],
+  ['Preenchimento labial','Harmonização','Devolve volume, contorno e simetria aos lábios, com resultado proporcional ao seu rosto.','lábios finos, assimétricos ou sem contorno',599,true],
+  ['Rinomodelação','Harmonização','Ajusta o formato do nariz sem cirurgia, com plasma gel.','pequenas irregularidades e ponta caída',499.99,false],
+  ['Contorno de mandíbula','Harmonização','Define a linha da mandíbula e deixa o perfil mais marcado.','quem quer um contorno de rosto mais definido',599.99,false],
+  ['Lipo de papada','Harmonização','Reduz a gordura localizada abaixo do queixo com aplicação de enzimas, sem cortes.','papada que não sai com dieta e exercício',null],
+  ['Tratamento de rugas','Rejuvenescimento','Suaviza as linhas de expressão da testa, dos pés de galinha e entre as sobrancelhas.','rugas de expressão',699.99,false],
+  ['Rejuvenescimento de olheiras','Rejuvenescimento','Tratamento com jato de plasma para uma região dos olhos com aspecto mais descansado.','olheiras e pele fina ao redor dos olhos',149.99,true],
+  ['Skinbooster','Rejuvenescimento','Hidratação profunda que melhora a textura e o viço da pele.','pele opaca, desidratada ou com textura irregular',null],
+  ['Bioestimulador de colágeno','Rejuvenescimento','Estimula o próprio organismo a produzir colágeno, no rosto ou no corpo.','flacidez e perda de firmeza',null],
+  ['Fios de PDO','Rejuvenescimento','Lifting facial com fios, que reposiciona e sustenta a pele.','flacidez no rosto e contorno caído',null],
+  ['Emagrecimento assistido','Corpo e bem-estar','Protocolo personalizado de acompanhamento para emagrecer com saúde.','quem quer perder medidas com acompanhamento',null],
+  ['Soroterapia','Corpo e bem-estar','Reposição de vitaminas e nutrientes de acordo com a sua necessidade.','cansaço, baixa imunidade e reposição de vitaminas',null]
 ];
-const A=['Todos','Rosto','Corpo','Bem-estar'];
+const CATS=['Todos','Harmonização','Rejuvenescimento','Corpo e bem-estar'];
+const Q=[
+  ['Linhas e rugas','〰',[5,7,8]],
+  ['Olheiras e cansaço no olhar','◐',[6,7]],
+  ['Flacidez e perda de firmeza','↑',[8,9,3]],
+  ['Contorno do rosto e papada','◇',[3,4,0]],
+  ['Lábios ou nariz','♡',[1,2]],
+  ['Corpo, peso e disposição','✦',[10,11,8]]
+];
 const $=id=>document.getElementById(id);
-const sel=new Set();let per=null;
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const sel=new Set();let per=null,day=null;
 const chk='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-$('filters').innerHTML=A.map(a=>`<button type="button" aria-pressed="${a==='Todos'}" data-a="${a}">${a}</button>`).join('');
-$('tl').innerHTML=T.map((t,i)=>`<div class="t" aria-selected="false" data-i="${i}" data-a="${t[2]}"><button class="head" type="button" aria-pressed="false"><span><b>${t[0]}</b><small>${t[1]}</small><span class="area">${t[2]}</span></span><span class="pick" aria-hidden="true">${chk}</span></button><p>${t[3]}</p></div>`).join('');
+
+/* faixa rolante */
+const mq=T.map(t=>`<span>${t[0]}</span>`).join('');$('mq').innerHTML=mq+mq;
+
+/* procedimentos */
+$('filters').innerHTML=CATS.map(a=>`<button type="button" aria-pressed="${a==='Todos'}" data-a="${a}">${a}</button>`).join('');
+$('tl').innerHTML=T.map((t,i)=>`<div class="t" aria-selected="false" data-i="${i}" data-a="${t[1]}">
+  <button class="head" type="button" aria-pressed="false"><span><span class="num">${String(i+1).padStart(2,'0')}</span><b>${t[0]}</b><span class="area">${t[1]}</span></span><span class="pick" aria-hidden="true">${chk}</span></button>
+  <p class="d">${t[2]}</p><p class="ind"><b>Indicado para:</b> ${t[3]}</p>
+  <div class="price">${t[4]?`<small>${t[5]?'a partir de':'valor'}</small><b>${brl(t[4])}</b>`:`<small>valor</small><b class="q">definido na avaliação</b>`}</div></div>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   document.querySelectorAll('.t').forEach(c=>{const s=a==='Todos'||c.dataset.a===a;c.classList.toggle('hide',!s);c.classList.remove('enter');if(s){void c.offsetWidth;c.classList.add('enter')}})});
-$('tl').addEventListener('click',e=>{const card=e.target.closest('.t');if(!card)return;const i=+card.dataset.i,on=!sel.has(i);
-  on?sel.add(i):sel.delete(i);card.setAttribute('aria-selected',on);card.querySelector('.head').setAttribute('aria-pressed',on);upd(true)});
-function upd(bump){$('panel').classList.toggle('on',sel.size>0);
+function setSel(i,on){on?sel.add(i):sel.delete(i);const c=document.querySelector(`.t[data-i="${i}"]`);c.setAttribute('aria-selected',on);c.querySelector('.head').setAttribute('aria-pressed',on)}
+$('tl').addEventListener('click',e=>{if(!e.target.closest('.head'))return;const i=+e.target.closest('.t').dataset.i;setSel(i,!sel.has(i));upd(true)});
+function upd(bump){
+  $('panel').classList.toggle('on',sel.size>0);document.body.classList.toggle('sel',sel.size>0);
   $('ptxt').innerHTML=sel.size?`<span class="count${bump?' bump':''}">${sel.size}</span><b>${sel.size>1?'procedimentos':'procedimento'}</b> na sua avaliação`:'';
-  $('sum').innerHTML=sel.size?[...sel].map(i=>`<span>${T[i][0]}</span>`).join(''):'<em>Nenhum ainda. Escolha acima, em Procedimentos.</em>';$('err').style.display='none'}
+  $('sum').innerHTML=sel.size?[...sel].map(i=>`<span>${T[i][0]}<button type="button" aria-label="Tirar ${T[i][0]}" data-rm="${i}">×</button></span>`).join(''):'<em>Nenhum escolhido. Pode pedir a avaliação assim mesmo ou escolher em <a href="#procedimentos" style="color:var(--forest);font-weight:700">Procedimentos</a>.</em>';
+  const known=[...sel].filter(i=>T[i][4]);const tot=known.reduce((s,i)=>s+T[i][4],0);
+  $('ref').innerHTML=known.length?`Valor de referência ${known.some(i=>T[i][5])?'a partir de ':''}<b>${brl(Math.round(tot*100)/100)}</b>${known.length<sel.size?' + itens com valor definido na avaliação':''}.`:'';
+  $('err').style.display='none'}
+$('sum').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;setSel(+b.dataset.rm,false);upd()});
 upd(false);
-$('per').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#per .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));per=c.dataset.v});
+
+/* quiz */
+$('opts').innerHTML=Q.map((q,k)=>`<button type="button" aria-pressed="false" data-k="${k}"><i>${q[1]}</i>${q[0]}</button>`).join('');
+let rec=[];
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  rec=Q[+b.dataset.k][2];const r=$('res');r.classList.remove('on');void r.offsetWidth;
+  r.innerHTML=`<p>Para isso, a Dra. Karla costuma avaliar:</p><div class="tags">${rec.map((i,n)=>`<span style="animation-delay:${n*.1}s">${T[i][0]}</span>`).join('')}</div><button class="btn" type="button" id="qa">Adicionar à minha avaliação</button>`;r.classList.add('on')});
+$('res').addEventListener('click',e=>{if(e.target.id!=='qa')return;rec.forEach(i=>setSel(i,true));upd(true);
+  document.querySelector('#filters button').click();$('procedimentos').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>rec.forEach(i=>{const c=document.querySelector(`.t[data-i="${i}"]`);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}),700)});
+
+/* dias (seg a sáb) */
+const dn=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],full=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const now=new Date(),days=[];
+for(let i=0;days.length<7&&i<10;i++){const x=new Date(now);x.setDate(now.getDate()+i);if(x.getDay()===0)continue;
+  if(i===0&&now.getHours()>=19)continue;
+  days.push({h:i===0?'Hoje':i===1?'Amanhã':dn[x.getDay()],s:x.getDate()+'/'+(x.getMonth()+1),label:(i===0?'hoje':i===1?'amanhã':full[x.getDay()])+', '+x.getDate()+'/'+(x.getMonth()+1)})}
+$('days').innerHTML=days.map((d,i)=>`<button class="chip" type="button" aria-pressed="false" data-d="${i}">${d.h}<small>${d.s}</small></button>`).join('');
+$('days').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#days .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));day=+c.dataset.d;$('err').style.display='none'});
+$('per').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#per .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));per=c.dataset.v;$('err').style.display='none'});
+
+/* envio */
+function show(title,msg){$('mt').textContent=title;$('msg').textContent=msg;$('modal').classList.add('on');$('close').focus()}
 $('go').addEventListener('click',()=>{const nm=$('nm').value.trim(),er=$('err');
-  const miss=!sel.size?'Escolha pelo menos um procedimento.':!per?'Escolha o melhor período.':nm.length<2?'Conte como podemos te chamar.':'';
-  if(miss){er.textContent=miss;er.style.display='block';if(!sel.size)$('procedimentos').scrollIntoView({behavior:'smooth'});return}
-  $('msg').textContent=`Olá, Clínica Lima! Sou ${nm} e vim pelo site.\nGostaria de agendar uma avaliação para:\n${[...sel].map(i=>'• '+T[i][0]).join('\n')}\nMelhor período: ${per}.`;
-  $('modal').classList.add('on');$('close').focus()});
+  const miss=day===null?'Escolha o dia.':!per?'Escolha o período.':nm.length<2?'Conte como podemos te chamar.':'';
+  if(miss){er.textContent=miss;er.style.display='block';return}
+  const proc=sel.size?`\nTenho interesse em:\n${[...sel].map(i=>'• '+T[i][0]).join('\n')}`:'';
+  show('Pedido pronto',`Olá, Dra. Karla! Sou ${nm} e vim pelo site.\nGostaria de agendar minha avaliação gratuita para ${days[day].label}, no período da ${per}.${proc}`)});
+document.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',()=>show('Conversa aberta','Olá, Dra. Karla! Vim pelo site e gostaria de tirar uma dúvida.')));
 const close=()=>$('modal').classList.remove('on');
 $('close').onclick=close;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+
+/* horários */
+const H=[['Segunda a sexta','8h às 20h'],['Sábado','8h às 20h'],['Domingo','fechado']];
+const wd=now.getDay(),hr=now.getHours(),row=wd===0?2:wd===6?1:0,isOpen=wd!==0&&hr>=8&&hr<20;
+$('hours').innerHTML=H.map((h,i)=>`<div class="${i===row?'now':''}"><span>${h[0]}</span><span>${h[1]}</span></div>`).join('');
+$('open').classList.toggle('off',!isOpen);$('open').querySelector('span').textContent=isOpen?'Aberto agora':'Fechado agora';
+
+/* animações */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const hdr=$('top');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20),{passive:true});
 </script>
