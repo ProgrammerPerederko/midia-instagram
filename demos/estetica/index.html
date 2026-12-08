@@ -1,102 +1,159 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atelier Lumen — Estética (projeto demonstrativo)</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F2EC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#F6F2EC;--paper:#FFFDF9;--sage:#5F7466;--sage-d:#3E4F44;--ink:#26292A;--mute:#6E716C;--line:#E2DBD0}
+:root{--ivory:#F6F2EC;--paper:#FFFDF9;--sage:#5F7466;--sage-d:#3E4F44;--sage-l:#DCE3DA;--ink:#26292A;--mute:#6E716C;--line:#E4DDD2;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:8px}
 .w{width:min(1080px,100% - 40px);margin:0 auto}
 .serif{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:400;letter-spacing:-.02em}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.logo{display:flex;align-items:center;gap:12px}.lt b{display:block;font:400 24px/1 'Bodoni Moda',Didot,serif;letter-spacing:-.01em}.lt i{display:block;font:500 11px/1.4 Figtree,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#5F7466;margin-top:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:40px;background:var(--sage-d);color:#fff;font-weight:500;font-size:15px;transition:background .2s,transform .15s;border:0;cursor:pointer;font-family:inherit}
+.top{position:sticky;top:30px;z-index:30;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(246,242,236,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.lt b{display:block;font:400 23px/1 'Bodoni Moda',Didot,serif;letter-spacing:-.01em}
+.lt i{display:block;font:500 11px/1.4 Figtree,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:40px;background:var(--sage-d);color:#fff;font-weight:500;font-size:15px;transition:background .2s,transform .15s;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--sage)}.btn:active{transform:scale(.97)}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.hero{padding:30px 0 70px}
-.hero .grid{display:grid;gap:34px;align-items:center}
-.hero h1{font-size:clamp(48px,11vw,96px);line-height:.95;margin:12px 0 18px}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+.hero{padding:24px 0 70px}
+.hero .grid{display:grid;gap:36px;align-items:center}
+.hero h1{font-size:clamp(50px,12vw,104px);line-height:.95;margin:14px 0 18px}
 .hero h1 em{font-style:italic;color:var(--sage)}
-.hero p{color:var(--mute);font-size:17px;max-width:430px}
-.arch{aspect-ratio:4/5;border-radius:240px 240px 24px 24px;background:radial-gradient(120% 80% at 70% 20%,#E8DCCB 0,#CFBFA8 40%,#9AA693 100%);position:relative;overflow:hidden;max-width:420px;width:100%;justify-self:center}
-.arch:after{content:"";position:absolute;inset:18px;border-radius:220px 220px 14px 14px;border:1px solid rgba(255,255,255,.6)}
-.arch span{position:absolute;left:24px;bottom:22px;background:rgba(255,253,249,.9);border-radius:14px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(38,41,42,.12)}
-.arch span b{display:block;font-size:15px}
-section{padding:70px 0}
-h2{font-size:clamp(40px,8vw,64px);line-height:1;margin-bottom:12px}
-.sub{color:var(--mute);max-width:520px;margin-bottom:30px}
-.treat{display:grid;gap:14px}
-.t{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.t[aria-selected=true]{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset}
-.t .head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 20px;cursor:pointer;width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit}
-.t .head b{font-size:18px;font-weight:500}
-.t .head small{display:block;color:var(--mute);font-size:13px}
-.t .pick{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:all .2s}
-.t[aria-selected=true] .pick{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
-.t .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.hero h1 .l{display:block;opacity:0;transform:translateY(24px);animation:in 1s var(--ease) forwards}
+.hero h1 .l+.l{animation-delay:.12s}
+@keyframes in{to{opacity:1;transform:none}}
+.hero p{color:var(--mute);font-size:17px;max-width:430px;opacity:0;animation:in .9s .3s var(--ease) forwards}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;opacity:0;animation:in .9s .4s var(--ease) forwards}
+.arch{aspect-ratio:4/5;border-radius:260px 260px 26px 26px;position:relative;overflow:hidden;max-width:420px;width:100%;justify-self:center;background:#CFC3B1;opacity:0;animation:in 1.2s .2s var(--ease) forwards}
+.arch .glow{position:absolute;inset:-30%;background:radial-gradient(40% 35% at 50% 50%,rgba(255,246,228,.95),transparent 70%),radial-gradient(60% 50% at 30% 80%,#9AA693,transparent 70%),radial-gradient(50% 40% at 80% 30%,#E8DCCB,transparent 70%);animation:lumen 14s ease-in-out infinite alternate}
+@keyframes lumen{0%{transform:translate(-6%,-4%) rotate(0)}100%{transform:translate(6%,5%) rotate(18deg)}}
+.arch:after{content:"";position:absolute;inset:18px;border-radius:240px 240px 14px 14px;border:1px solid rgba(255,255,255,.65)}
+.arch .badge{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(255,253,249,.92);backdrop-filter:blur(6px);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(38,41,42,.12)}
+.arch .badge b{display:block;font-size:15px;font-weight:600}
+section{padding:72px 0}
+h2{font-size:clamp(42px,9vw,68px);line-height:1;margin-bottom:12px}
+.sub{color:var(--mute);max-width:520px;margin-bottom:24px}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 20px;padding:0 20px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:10px 18px;font-weight:500;font-size:14px;cursor:pointer;transition:all .25s var(--ease)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.treat{display:grid;gap:12px}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .25s,box-shadow .25s,opacity .3s,transform .3s var(--ease)}
+.t.hide{display:none}
+.t.enter{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.t[aria-selected=true]{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset,0 12px 30px rgba(62,79,68,.12)}
+.t .head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.t .head b{font-size:18px;font-weight:500;display:block}
+.t .head small{color:var(--mute);font-size:13px}
+.t .area{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--sage-d);background:var(--sage-l);border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:1px}
+.t .pick{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:all .3s var(--ease)}
+.t .pick svg{opacity:0;transform:scale(.4);transition:all .3s var(--ease)}
+.t[aria-selected=true] .pick{background:var(--sage-d);border-color:var(--sage-d)}
+.t[aria-selected=true] .pick svg{opacity:1;transform:none}
+.t .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .t.open .more{grid-template-rows:1fr}
 .t .more>div{overflow:hidden}
-.t .more p{padding:0 20px 18px;color:var(--mute);font-size:15px}
-.t .tog{background:none;border:0;color:var(--sage-d);font:500 13px Figtree,sans-serif;padding:0 20px 16px;cursor:pointer}
-.panel{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(38,41,42,.25);transform:translateY(120%);opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.t .more p{padding:0 20px 14px;color:var(--mute);font-size:15px}
+.t .tog{background:none;border:0;color:var(--sage-d);font-weight:600;font-size:13px;padding:0 20px 16px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.t .tog svg{transition:transform .3s var(--ease)}
+.t.open .tog svg{transform:rotate(180deg)}
+.panel{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin-top:20px;background:var(--ink);color:#fff;border-radius:22px;padding:14px 14px 14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 50px rgba(38,41,42,.28);transform:translateY(140%);opacity:0;transition:all .4s var(--ease)}
 .panel.on{transform:none;opacity:1}
-.panel p{font-size:14px;color:#cfd2cc}.panel p b{color:#fff;font-weight:500}
-.panel .btn{background:#fff;color:var(--ink);white-space:nowrap}
-.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:4px;margin-bottom:8px}
-.seg button{border:0;background:none;padding:10px 16px;border-radius:30px;font:500 14px Figtree,sans-serif;color:var(--mute);cursor:pointer;transition:all .2s}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.faq details{border-bottom:1px solid var(--line);padding:20px 0}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:500}
+.panel p{font-size:14px;color:#cfd2cc}.panel p b{color:#fff;font-weight:600}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;margin-right:6px}
+.count.bump{animation:bump .35s var(--ease)}
+@keyframes bump{50%{transform:scale(1.35)}}
+.panel .btn{background:#fff;color:var(--ink);white-space:nowrap;min-height:46px}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px;display:grid;gap:16px}
+.form label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ivory);border:1px solid var(--line);border-radius:30px;padding:4px;position:relative}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:26px;background:var(--ink);transition:transform .4s var(--ease)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:11px 4px;border-radius:26px;font-weight:500;font-size:14px;color:var(--mute);cursor:pointer;transition:color .3s}
+.seg button[aria-pressed=true]{color:#fff}
+.field{width:100%;border:1px solid var(--line);background:var(--ivory);border-radius:14px;padding:14px 16px;font-size:16px;transition:border-color .2s}
+.field:focus{outline:none;border-color:var(--sage)}
+.timeline{display:grid;gap:0;position:relative;margin-top:10px}
+.tl{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.tl:before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:1px;background:var(--line)}
+.tl:last-child:before{display:none}
+.tl .dot{width:44px;height:44px;border-radius:50%;border:1px solid var(--sage);display:grid;place-items:center;font:italic 400 20px 'Bodoni Moda',serif;color:var(--sage-d);background:var(--paper)}
+.tl b{font-size:18px;font-weight:600;display:block;margin-top:8px}
+.tl p{color:var(--mute);font-size:15px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:500}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-size:24px;line-height:1;color:var(--sage)}
-.faq details[open] summary:after{content:"–"}
-.faq p{color:var(--mute);margin-top:10px}
-.info{display:grid;gap:16px}
+.faq summary:after{content:"";width:12px;height:12px;border-right:1.5px solid var(--sage);border-bottom:1.5px solid var(--sage);transform:rotate(45deg);transition:transform .3s var(--ease);flex:none;margin-right:6px}
+.faq details[open] summary:after{transform:rotate(225deg)}
+.faq p{color:var(--mute);padding-bottom:20px}
+.info{display:grid;gap:14px}
 .info .c{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
-footer{padding:30px 0 50px;color:var(--mute);font-size:13px}
-@media(min-width:820px){.hero .grid{grid-template-columns:1.1fr .9fr}.treat{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr 1fr}.panel{max-width:620px;margin-left:auto;margin-right:auto}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+footer{padding:30px 0 60px;color:var(--mute);font-size:13px}
+@media(min-width:820px){.hero .grid{grid-template-columns:1.1fr .9fr}.treat{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr 1fr}.panel{max-width:640px;margin-left:auto;margin-right:auto}.filters{margin:0 0 20px;padding:0}.timeline{grid-template-columns:repeat(3,1fr);gap:24px}.tl{grid-template-columns:1fr;padding:0}.tl:before{display:none}.form{grid-template-columns:1fr 1fr;align-items:end;padding:30px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w"><nav><a class="logo" href="#" aria-label="Atelier Lumen"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#3E4F44" stroke-width="1.2"/><text x="32" y="41" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-style="italic" font-size="26" fill="#3E4F44">AL</text><path d="M32 6 v5 M32 53 v5" stroke="#3E4F44" stroke-width="1.2"/></svg><span class="lt"><b>Atelier Lumen</b><i>estética avançada</i></span></a><a class="btn" style="padding:10px 18px;font-size:14px" href="#tratamentos">Agendar</a></nav></div>
+<header class="top" id="top"><div class="w">
+  <a class="logo" href="#" aria-label="Atelier Lumen"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#3E4F44" stroke-width="1.2"/><text x="32" y="41" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-style="italic" font-size="26" fill="#3E4F44">AL</text><path d="M32 6 v5 M32 53 v5" stroke="#3E4F44" stroke-width="1.2"/></svg><span class="lt"><b>Atelier Lumen</b><i>estética avançada</i></span></a>
+  <a class="btn" href="#tratamentos">Agendar</a>
+</div></header>
 
 <header class="hero"><div class="w grid">
   <div>
-    <p style="color:var(--sage);font-weight:500;font-size:14px">Estética avançada · São Paulo</p>
-    <h1 class="serif">Cuidado que <em>se percebe.</em></h1>
-    <p>Monte sua avaliação escolhendo os tratamentos que te interessam. A gente confirma o melhor horário com você.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" href="#tratamentos">Escolher tratamentos</a><a class="btn line" href="#duvidas">Dúvidas</a></div>
+    <p style="color:var(--sage);font-weight:600;font-size:14px;opacity:1;animation:none">Estética avançada em São Paulo</p>
+    <h1 class="serif"><span class="l">Cuidado que</span><span class="l"><em>se percebe.</em></span></h1>
+    <p>Escolha os tratamentos que te interessam e o melhor período. A gente monta sua avaliação e confirma o horário com você.</p>
+    <div class="ctas"><a class="btn" href="#tratamentos">Montar minha avaliação</a><a class="btn line" href="#visita">Como funciona</a></div>
   </div>
-  <div class="arch" role="img" aria-label="Ilustração do espaço"><span><b>Avaliação gratuita</b>na primeira visita</span></div>
+  <div class="arch" role="img" aria-label="Ilustração do espaço"><div class="glow"></div><span class="badge"><b>Avaliação gratuita</b>na primeira visita</span></div>
 </div></header>
 
 <section id="tratamentos" style="padding-top:10px"><div class="w">
   <h2 class="serif">Tratamentos</h2>
   <p class="sub">Toque para selecionar. Você pode escolher mais de um.</p>
+  <div class="filters" role="group" aria-label="Filtrar por área" id="filters"></div>
   <div class="treat" id="tl"></div>
-  <div class="panel" id="panel" aria-live="polite">
-    <p id="ptxt"></p><button class="btn" id="go" type="button">Pedir avaliação</button>
+  <div class="panel" id="panel" aria-live="polite"><p id="ptxt"></p><a class="btn" href="#finalizar">Continuar</a></div>
+</div></section>
+
+<section id="finalizar" style="padding-top:10px"><div class="w">
+  <h2 class="serif">Quase lá</h2>
+  <p class="sub">Conte o melhor período e como podemos te chamar.</p>
+  <div class="form">
+    <div><label id="lp">Melhor período</label><div class="seg" role="group" aria-labelledby="lp"><span class="pill" aria-hidden="true"></span><button type="button" aria-pressed="true" data-p="manhã" data-i="0">Manhã</button><button type="button" aria-pressed="false" data-p="tarde" data-i="1">Tarde</button><button type="button" aria-pressed="false" data-p="noite" data-i="2">Noite</button></div></div>
+    <div><label for="nm">Seu nome</label><input class="field" id="nm" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
+    <button class="btn" id="go" type="button" style="grid-column:1/-1">Pedir avaliação pelo WhatsApp</button>
+    <p id="err" style="grid-column:1/-1;color:#A3473A;font-size:14px;display:none">Selecione pelo menos um tratamento acima.</p>
+  </div>
+</div></section>
+
+<section id="visita" style="padding-top:10px"><div class="w">
+  <h2 class="serif">Sua primeira visita</h2>
+  <div class="timeline">
+    <div class="tl"><span class="dot">i</span><div><b>Conversa e avaliação</b><p>A profissional entende sua rotina, sua pele e o que você quer melhorar.</p></div></div>
+    <div class="tl"><span class="dot">ii</span><div><b>Plano de cuidados</b><p>Você recebe as sessões indicadas, a frequência e o valor de cada uma.</p></div></div>
+    <div class="tl"><span class="dot">iii</span><div><b>Primeira sessão</b><p>Se quiser, já começa no mesmo dia, sem compromisso de pacote.</p></div></div>
   </div>
 </div></section>
 
 <section style="padding-top:10px"><div class="w">
-  <h2 class="serif">Melhor período</h2>
-  <div class="seg" role="group" aria-label="Período preferido"><button aria-pressed="true" data-p="manhã">Manhã</button><button aria-pressed="false" data-p="tarde">Tarde</button><button aria-pressed="false" data-p="noite">Noite</button></div>
-</div></section>
-
-<section id="duvidas" style="padding-top:20px"><div class="w">
-  <h2 class="serif">Dúvidas frequentes</h2>
+  <h2 class="serif">Dúvidas</h2>
   <div class="faq">
     <details><summary>A avaliação tem custo?</summary><p>Não. Na primeira visita você conversa com a profissional e recebe um plano de cuidados sem compromisso.</p></details>
-    <details><summary>Quanto tempo dura cada sessão?</summary><p>Entre 40 minutos e 1h30, dependendo do tratamento escolhido.</p></details>
+    <details><summary>Quanto tempo dura cada sessão?</summary><p>Entre 30 minutos e 1h, dependendo do tratamento escolhido.</p></details>
     <details><summary>Posso remarcar?</summary><p>Sim, com até 24 horas de antecedência pelo WhatsApp.</p></details>
   </div>
 </div></section>
@@ -110,20 +167,33 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px}
 
 <script src="../demo.js"></script>
 <script>
-const T=[["Limpeza de pele","60 min","Remove impurezas e células mortas, deixando a pele mais uniforme e preparada para outros cuidados."],
-["Drenagem linfática","50 min","Massagem suave que ajuda a reduzir o inchaço e melhora a sensação de leveza."],
-["Peeling de diamante","40 min","Esfoliação mecânica que suaviza textura e manchas superficiais."],
-["Massagem relaxante","1h","Técnicas manuais para aliviar tensões do dia a dia."],
-["Design de sobrancelhas","30 min","Desenho de acordo com o formato do seu rosto."],
-["Hidratação facial","45 min","Reposição de água e nutrientes para pele seca ou opaca."]];
-const sel=new Set();let per='manhã';
+const T=[["Limpeza de pele","60 min","Rosto","Remove impurezas e células mortas, deixando a pele mais uniforme e pronta para outros cuidados."],
+["Peeling de diamante","40 min","Rosto","Esfoliação mecânica que suaviza textura e manchas superficiais."],
+["Hidratação facial","45 min","Rosto","Repõe água e nutrientes para pele seca ou sem brilho."],
+["Design de sobrancelhas","30 min","Rosto","Desenho de acordo com o formato do seu rosto."],
+["Drenagem linfática","50 min","Corpo","Massagem suave que ajuda a reduzir o inchaço e traz sensação de leveza."],
+["Massagem modeladora","50 min","Corpo","Movimentos firmes que estimulam a circulação."],
+["Massagem relaxante","1h","Bem-estar","Técnicas manuais para aliviar as tensões do dia a dia."],
+["Pedras quentes","1h","Bem-estar","Calor das pedras com massagem para relaxamento profundo."]];
+const A=["Todos","Rosto","Corpo","Bem-estar"];
+const sel=new Set();let per='manhã',area='Todos';
+const chk='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const arr='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>';
+document.getElementById('filters').innerHTML=A.map(a=>`<button type="button" aria-pressed="${a==='Todos'}" data-a="${a}">${a}</button>`).join('');
 const tl=document.getElementById('tl');
-tl.innerHTML=T.map((t,i)=>`<div class="t" aria-selected="false" data-i="${i}"><button class="head" type="button" aria-pressed="false"><span><b>${t[0]}</b><small>${t[1]}</small></span><span class="pick" aria-hidden="true">✓</span></button><div class="more"><div><p>${t[2]}</p></div></div><button class="tog" type="button">Saiba mais</button></div>`).join('');
+tl.innerHTML=T.map((t,i)=>`<div class="t" aria-selected="false" data-i="${i}" data-a="${t[2]}"><button class="head" type="button" aria-pressed="false"><span><b>${t[0]}</b><small>${t[1]}</small><span class="area">${t[2]}</span></span><span class="pick" aria-hidden="true">${chk}</span></button><div class="more"><div><p>${t[3]}</p></div></div><button class="tog" type="button" aria-expanded="false">Saiba mais ${arr}</button></div>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.t').forEach(c=>{const show=area==='Todos'||c.dataset.a===area;c.classList.toggle('hide',!show);c.classList.remove('enter');if(show){void c.offsetWidth;c.classList.add('enter')}})});
 tl.addEventListener('click',e=>{const card=e.target.closest('.t');if(!card)return;const i=+card.dataset.i;
- if(e.target.closest('.tog')){card.classList.toggle('open');e.target.textContent=card.classList.contains('open')?'Fechar':'Saiba mais';return}
- if(e.target.closest('.head')){sel.has(i)?sel.delete(i):sel.add(i);card.setAttribute('aria-selected',sel.has(i));card.querySelector('.head').setAttribute('aria-pressed',sel.has(i));upd()}});
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');per=b.dataset.p;upd()}));
-function upd(){const p=document.getElementById('panel');p.classList.toggle('on',sel.size>0);document.getElementById('ptxt').innerHTML=sel.size?`<b>${sel.size} tratamento${sel.size>1?'s':''}</b> · período da ${per}`:''}
-document.getElementById('go').addEventListener('click',()=>demoWhats('Pedido de avaliação pronto',`Olá, Atelier Lumen! Gostaria de agendar uma avaliação para:\n${[...sel].map(i=>'• '+T[i][0]).join('\n')}\nPrefiro o período da ${per}.`));
+ const tg=e.target.closest('.tog');if(tg){card.classList.toggle('open');const o=card.classList.contains('open');tg.setAttribute('aria-expanded',o);tg.firstChild.textContent=o?'Fechar ':'Saiba mais ';return}
+ if(e.target.closest('.head')){sel.has(i)?sel.delete(i):sel.add(i);card.setAttribute('aria-selected',sel.has(i));card.querySelector('.head').setAttribute('aria-pressed',sel.has(i));upd(true)}});
+const seg=document.querySelector('.seg'),pill=seg.querySelector('.pill');
+seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');per=b.dataset.p;pill.style.transform=`translateX(${b.dataset.i*100}%)`}));
+function upd(bump){const p=document.getElementById('panel');p.classList.toggle('on',sel.size>0);
+  document.getElementById('ptxt').innerHTML=sel.size?`<span class="count${bump?' bump':''}">${sel.size}</span><b>${sel.size>1?'tratamentos':'tratamento'}</b> na sua avaliação`:'';document.getElementById('err').style.display='none'}
+document.getElementById('go').addEventListener('click',()=>{if(!sel.size){document.getElementById('err').style.display='block';document.getElementById('tratamentos').scrollIntoView({behavior:'smooth'});return}
+  const nm=document.getElementById('nm').value.trim();
+  demoWhats('Pedido de avaliação pronto',`Olá, Atelier Lumen!${nm?' Aqui é '+nm+'.':''} Gostaria de agendar uma avaliação para:\n${[...sel].map(i=>'• '+T[i][0]).join('\n')}\nPrefiro o período da ${per}.`)});
+const hdr=document.getElementById("top");addEventListener("scroll",()=>hdr.classList.toggle('scrolled',scrollY>20),{passive:true});
 </script>
 </body></html>
