@@ -6,51 +6,54 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121110">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#121110;--panel:#1A1816;--panel2:#221F1C;--line:#2F2B27;--brass:#C08A3E;--brass-l:#E2B672;--bone:#EDE6DA;--mute:#9C9388;--ok:#7FB77E;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--bone);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass-l);outline-offset:3px;border-radius:6px}
 .w{width:min(1100px,100% - 40px);margin:0 auto}
 .disp{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;font-weight:900;letter-spacing:.005em;line-height:.88;text-transform:uppercase}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em}
 
-/* header */
-.top{position:sticky;top:30px;z-index:40;transition:background .3s,backdrop-filter .3s,box-shadow .3s}
-.top.scrolled{background:rgba(18,17,16,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.top .w{display:flex;justify-content:space-between;align-items:center;height:72px;transition:height .3s}
+/* header + logo */
+.top{position:sticky;top:30px;z-index:40;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(18,17,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:74px;transition:height .3s}
 .top.scrolled .w{height:60px}
 .logo{display:flex;align-items:center;gap:12px}
-.logo svg{transition:transform .5s var(--ease)}
-.logo:hover svg{transform:rotate(-20deg)}
-.lt b{display:block;font:900 26px/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.06em}
-.lt i{display:block;font:600 11px/1.2 Manrope,sans-serif;font-style:normal;letter-spacing:.14em;color:var(--brass);text-transform:uppercase;margin-top:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .15s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.logo .blade{transform-origin:32px 32px;transition:transform .6s var(--ease)}
+.logo:hover .blade{transform:rotate(180deg)}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm b{font:900 27px/.85 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.09em}
+.wm i{font:500 italic 16px/1 Fraunces,Georgia,serif;color:var(--brass-l);margin-top:2px;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .15s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.96)}
 .btn-b{background:var(--brass);color:#16120c}.btn-b:hover{background:var(--brass-l)}
 .btn-g{background:transparent;border:1px solid var(--line);color:var(--bone)}.btn-g:hover{border-color:var(--brass)}
 .top .btn{min-height:42px;padding:0 16px;font-size:14px}
 
 /* hero */
-.hero{position:relative;padding:30px 0 60px;overflow:hidden}
+.hero{position:relative;padding:28px 0 56px;overflow:hidden}
 .hero .w{position:relative;z-index:1}
 .live{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:30px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;opacity:0;animation:fade .6s .1s var(--ease) forwards}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(127,183,126,.6);animation:ping 2s infinite}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
 .live b{color:var(--brass-l)}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(127,183,126,0)}100%{box-shadow:0 0 0 0 rgba(127,183,126,0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(127,183,126,.6)}70%,100%{box-shadow:0 0 0 9px rgba(127,183,126,0)}}
 .hero h1{font-size:clamp(60px,15.5vw,124px);margin:20px 0 22px}
-.hero h1 span{display:block;overflow:hidden}
-.hero h1 span>em{display:block;font-style:normal;transform:translateY(100%);animation:up .9s var(--ease) forwards}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1 span>em{display:block;font-style:normal;transform:translateY(105%);animation:up .9s var(--ease) forwards}
 .hero h1 span:nth-child(2)>em{animation-delay:.08s}
 .hero h1 span:nth-child(3)>em{animation-delay:.16s;color:var(--brass)}
+.hero h1 .serif{font-size:.62em;color:var(--brass-l);margin-right:.08em}
 @keyframes up{to{transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .hero p{max-width:440px;color:var(--mute);font-size:17px;opacity:0;animation:fade .7s .35s var(--ease) forwards}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;animation:fade .7s .45s var(--ease) forwards}
-.pole{position:absolute;right:-70px;top:20px;width:150px;height:560px;border-radius:80px;overflow:hidden;opacity:.35;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.pole{position:absolute;right:-70px;top:20px;width:150px;height:560px;border-radius:80px;overflow:hidden;opacity:.32;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
 .pole:before{content:"";position:absolute;inset:-100% 0 0;background:repeating-linear-gradient(-45deg,#8f2f2a 0 26px,#EDE6DA 26px 52px,#2b4b7c 52px 78px,#EDE6DA 78px 104px);animation:pole 8s linear infinite}
 .pole:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%,rgba(0,0,0,.55))}
 @keyframes pole{to{transform:translateY(147px)}}
@@ -61,7 +64,16 @@ button{font:inherit;color:inherit}
 
 section{padding:76px 0}
 h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
+h2 .serif{font-size:.55em;color:var(--brass-l);display:block;margin-bottom:.1em}
 .sub{color:var(--mute);margin-bottom:28px;max-width:520px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* how it works */
+.how{display:grid;gap:12px;counter-reset:s}
+.how li{list-style:none;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.how li:before{counter-increment:s;content:counter(s);font:900 40px/1 'Big Shoulders Display',sans-serif;color:var(--brass);text-align:center}
+.how b{display:block;font-size:17px}.how span{color:var(--mute);font-size:14px}
 
 /* services */
 .svc{display:grid;gap:12px}
@@ -78,9 +90,8 @@ h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
 .team{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:4px 20px}
 .team::-webkit-scrollbar{display:none}
 .tm{flex:0 0 72%;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 26px 'Big Shoulders Display',sans-serif;color:#16120c;background:linear-gradient(135deg,var(--brass-l),var(--brass));margin-bottom:14px}
-.tm b{font-size:19px;display:block}
-.tm span{color:var(--mute);font-size:14px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 28px 'Big Shoulders Display',sans-serif;color:#16120c;background:var(--brass);margin-bottom:14px}
+.tm b{font-size:19px;display:block}.tm span{color:var(--mute);font-size:14px}
 
 /* booking */
 .book{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 18px;position:relative;overflow:hidden}
@@ -89,12 +100,11 @@ h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
 .prog i:after{content:"";position:absolute;inset:0;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .prog i.on:after{transform:scaleX(1)}
 .stp{padding:16px 0;border-bottom:1px solid var(--line)}
-.stp:last-of-type{border:0}
-.stp h3{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;margin-bottom:12px}
-.stp h3 span{color:var(--mute);font-weight:500;font-size:13px}
+.stp h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:700;margin-bottom:12px}
+.stp h3 span{color:var(--mute);font-weight:500;font-size:13px;margin-right:auto}
 .stp h3 em{font-style:normal;color:var(--brass-l);font-weight:600;font-size:13px;opacity:0;transition:opacity .3s}
 .stp.done h3 em{opacity:1}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px 4px;margin:0 -18px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:11px 14px;font:700 14px Manrope,sans-serif;cursor:pointer;transition:all .2s var(--ease);min-width:66px;text-align:center}
 .chip small{display:block;font-weight:500;color:var(--mute);font-size:11px;margin-top:1px}
@@ -102,6 +112,7 @@ h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
 .chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#16120c;transform:translateY(-2px);box-shadow:0 8px 20px rgba(192,138,62,.3)}
 .chip[aria-pressed=true] small{color:#3a2a12}
 .chip:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through;transform:none}
+.two{display:grid;gap:10px}
 .field{display:block;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--bone);font:500 16px Manrope,sans-serif;transition:border-color .2s}
 .field:focus{outline:none;border-color:var(--brass)}
 .sum{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -114,12 +125,37 @@ h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
 .done-card.on svg circle{animation:draw .6s .1s var(--ease) forwards}
 .done-card.on svg path{animation:draw .4s .6s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.done-card h3{font:900 40px/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:18px 0 10px}
-.done-card p{color:var(--mute);max-width:320px}
+.done-card h3{font:900 42px/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:18px 0 10px}
+.done-card p{color:var(--mute);max-width:340px}
+.done-card .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+
+/* my bookings */
+.mine{display:none;margin-top:16px;border:1px dashed var(--brass);border-radius:20px;padding:18px}
+.mine.on{display:block;animation:fade .5s var(--ease)}
+.mine h3{font-size:15px;margin-bottom:10px}
+.mb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.mb small{display:block;color:var(--mute)}
+.mb button{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
+.mb button:hover{border-color:#a5564d;color:#e7a097}
+
+/* club + loyalty */
+.plans{display:grid;gap:14px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel);position:relative}
+.plan.hl{border-color:var(--brass);background:linear-gradient(180deg,rgba(192,138,62,.12),transparent 60%),var(--panel)}
+.plan h3{font:900 34px/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.plan .pr{font:900 52px/1 'Big Shoulders Display',sans-serif;margin:14px 0 4px}
+.plan .pr small{font:600 14px Manrope,sans-serif;color:var(--mute)}
+.plan ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px;font-size:15px}
+.plan li{display:flex;gap:10px}.plan li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--brass);transform:rotate(45deg)}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 10px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #4a4239;display:grid;place-items:center;font:900 14px 'Big Shoulders Display',sans-serif;color:#4a4239;position:relative}
+.stamps i.on{border:2px solid var(--brass);color:#16120c;background:var(--brass);animation:stamp .45s var(--ease) both}
+.stamps i.free{border-color:var(--brass-l);color:var(--brass-l)}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
 
 /* place */
 .grid2{display:grid;gap:16px}
-.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--panel)}
 .hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .hours div:last-child{border:0}
 .hours div.today{color:var(--brass-l)}
@@ -128,121 +164,198 @@ h2{font-size:clamp(52px,11vw,88px);margin-bottom:10px}
 .pin{position:absolute;left:50%;top:46%;width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--brass);transform:translate(-50%,-50%) rotate(-45deg);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,-70%) rotate(-45deg)}}
 .pin-sh{position:absolute;left:50%;top:56%;width:20px;height:6px;border-radius:50%;background:rgba(0,0,0,.5);transform:translateX(-50%)}
-footer{padding:40px 0 100px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+/* admin teaser */
+.adm{display:grid;gap:22px;align-items:center;border:1px solid var(--line);border-radius:26px;padding:26px;background:radial-gradient(120% 120% at 100% 0,rgba(192,138,62,.16),transparent 55%),var(--panel)}
+.adm .mini{background:#0f0e0d;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.mini .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini .k div{background:var(--panel2);border-radius:12px;padding:10px}
+.mini .k b{white-space:nowrap;display:block;font:900 18px/1 'Big Shoulders Display',sans-serif}
+.mini .k small{color:var(--mute);font-size:11px}
+.mini .bars{display:flex;align-items:flex-end;gap:6px;height:70px}
+.mini .bars i{flex:1;background:var(--brass);border-radius:4px 4px 0 0;opacity:.85;transform:scaleY(0);transform-origin:bottom;transition:transform .8s var(--ease)}
+.adm.in .mini .bars i{transform:scaleY(1)}
+footer{padding:40px 0 110px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--brass-l);font-weight:600}
 .float{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translateY(150%);transition:transform .4s var(--ease)}
 .float.on{transform:none}
 .float .btn{width:100%;min-height:56px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
-@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}.book{padding:34px}.chips{margin:0;padding-left:0;padding-right:0;flex-wrap:wrap}.hero{padding:60px 0 100px}.pole{right:60px;width:170px;opacity:.9}.svc{grid-template-columns:1fr 1fr}.team{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}.float{display:none}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+.hero h1{max-width:100%}@media(min-width:820px){.hero h1{font-size:clamp(60px,7vw,92px)}.grid2,.plans,.two{grid-template-columns:1fr 1fr}.book{padding:34px}.chips{margin:0;padding:0 0 4px;flex-wrap:wrap}.hero{padding:60px 0 100px}.pole{right:60px;width:170px;opacity:.9}.svc{grid-template-columns:1fr 1fr}.how{grid-template-columns:repeat(3,1fr)}.team{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}.adm{grid-template-columns:1fr 1fr;padding:40px}.float{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="w">
-  <a href="#" class="logo" aria-label="Navalha &amp; Co."><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#C08A3E" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#C08A3E" stroke-width="1" stroke-dasharray="2 3"/><path d="M19 42 L41 20 q4-3 6 1 L27 44 z" fill="#C08A3E"/><path d="M27 44 l-4 4 q-3 2-5-1 l4-5" fill="none" stroke="#EDE6DA" stroke-width="2"/></svg><span class="lt"><b>NAVALHA</b><i>&amp; Co. · Barbearia</i></span></a>
+  <a href="#" class="logo" aria-label="Navalha &amp; Co.">
+    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30.5" fill="none" stroke="#C08A3E" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="26" fill="#1A1816" stroke="#C08A3E" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
+      <rect x="19" y="18" width="6" height="28" rx="1" fill="#EDE6DA"/>
+      <rect x="39" y="18" width="6" height="28" rx="1" fill="#EDE6DA"/>
+      <g class="blade"><path d="M19 18h6.5L45 46h-6.5z" fill="#C08A3E"/><path d="M25.5 18 45 46" stroke="#E2B672" stroke-width="1"/></g>
+    </svg>
+    <span class="wm"><b>NAVALHA</b><i>&amp; Co. barbearia</i></span>
+  </a>
   <a href="#agendar" class="btn btn-b">Agendar</a>
 </div></header>
 
-<section class="hero" style="padding-top:30px"><div class="pole" aria-hidden="true"></div><div class="w">
-  <span class="live" id="live"><i></i><span>Próximo horário livre: <b id="nextFree">hoje</b></span></span>
+<section class="hero"><div class="pole" aria-hidden="true"></div><div class="w">
+  <span class="live"><i></i><span>Próximo horário livre: <b id="nextFree">hoje</b></span></span>
   <h1 class="disp"><span><em>Corte e</em></span><span><em>barba com</em></span><span><em>hora marcada</em></span></h1>
-  <p>Escolha o serviço, o barbeiro e o horário aqui mesmo. Sem fila e sem esperar resposta no Direct.</p>
+  <p>Escolha o serviço, o barbeiro e o horário aqui mesmo. O horário fica reservado na hora e aparece na agenda da barbearia.</p>
   <div class="row"><a href="#agendar" class="btn btn-b">Agendar meu horário</a><a href="#servicos" class="btn btn-g">Ver serviços</a></div>
 </div></section>
 
 <div class="w"><div class="facts"><div><b>Ter a sáb</b>9h às 20h</div><div><b>3 barbeiros</b>sem espera</div><div><b>Cartão e Pix</b>na hora</div></div></div>
 
-<section id="servicos"><div class="w">
-  <h2 class="disp">Serviços</h2>
+<section><div class="w">
+  <h2 class="disp rv"><span class="serif">sem fila, sem Direct</span>Como funciona</h2>
+  <ol class="how rv">
+    <li><div><b>Escolha o serviço</b><span>Corte, barba ou os dois.</span></div></li>
+    <li><div><b>Pegue um horário livre</b><span>Os ocupados já aparecem riscados.</span></div></li>
+    <li><div><b>Pronto, está na agenda</b><span>Você recebe a confirmação no WhatsApp.</span></div></li>
+  </ol>
+</div></section>
+
+<section id="servicos" style="padding-top:10px"><div class="w">
+  <h2 class="disp rv">Serviços</h2>
   <p class="sub">Toque em um serviço para já começar o agendamento.</p>
   <div class="svc" id="svcList"></div>
   <p class="note">Valores ilustrativos deste projeto demonstrativo.</p>
 </div></section>
 
 <section style="padding-top:10px"><div class="w">
-  <h2 class="disp">Equipe</h2>
-  <p class="sub">Você pode escolher com quem cortar ou deixar com o primeiro disponível.</p>
+  <h2 class="disp rv">Equipe</h2>
+  <p class="sub">Escolha com quem cortar ou deixe com o primeiro disponível.</p>
   <div class="team" id="team"></div>
 </div></section>
 
 <section id="agendar" style="padding-top:10px"><div class="w">
-  <h2 class="disp">Agendar</h2>
+  <h2 class="disp"><span class="serif">em quatro toques</span>Agendar</h2>
   <div class="book" id="book">
     <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="stp" data-s="svc"><h3>Serviço <em></em></h3><div class="chips" id="cSvc"></div></div>
     <div class="stp" data-s="pro"><h3>Barbeiro <em></em></h3><div class="chips" id="cPro"></div></div>
     <div class="stp" data-s="day"><h3>Dia <em></em></h3><div class="chips" id="cDay"></div></div>
     <div class="stp" data-s="time"><h3>Horário <span id="tInfo"></span><em></em></h3><div class="chips" id="cTime"></div></div>
-    <div class="stp"><h3>Seu nome</h3><input class="field" id="nm" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
-    <div class="sum"><p id="sumTxt">Escolha serviço, barbeiro, dia e horário.</p><a href="#" class="btn btn-b" id="go" aria-disabled="true">Confirmar no WhatsApp</a></div>
+    <div class="stp" style="border:0"><h3>Seus dados</h3><div class="two"><input class="field" id="nm" autocomplete="given-name" placeholder="Seu nome"><input class="field" id="ph" inputmode="tel" autocomplete="tel" placeholder="WhatsApp (opcional)"></div></div>
+    <div class="sum"><p id="sumTxt">Escolha serviço, barbeiro, dia e horário.</p><a href="#" class="btn btn-b" id="go" aria-disabled="true">Reservar horário</a></div>
     <div class="done-card" id="done" aria-live="polite">
       <svg width="76" height="76" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="#C08A3E" stroke-width="3"/><path d="M19 31l7 7 15-16" fill="none" stroke="#E2B672" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h3>Horário reservado</h3><p id="doneTxt"></p>
-      <button class="btn btn-g" style="margin-top:20px" id="again" type="button">Fazer outro agendamento</button>
+      <div class="acts"><a class="btn btn-b" href="painel.html" id="seePanel">Ver na agenda do barbeiro</a><button class="btn btn-g" id="again" type="button">Novo agendamento</button></div>
     </div>
+  </div>
+  <div class="mine" id="mine"><h3>Seus agendamentos</h3><div id="mineList"></div></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="w">
+  <h2 class="disp rv"><span class="serif">para quem corta todo mês</span>Clube Navalha</h2>
+  <p class="sub">Assinatura mensal com horário garantido. Cancele quando quiser.</p>
+  <div class="plans">
+    <div class="plan rv"><h3>Corte</h3><div class="pr">R$ 89<small> / mês</small></div><ul><li>2 cortes por mês</li><li>Prioridade na agenda</li><li>10% em produtos</li></ul><button class="btn btn-g" type="button" data-plan="Clube Corte (R$ 89/mês)">Quero assinar</button></div>
+    <div class="plan hl rv"><h3>Corte + barba</h3><div class="pr">R$ 149<small> / mês</small></div><ul><li>2 cortes e 4 barbas por mês</li><li>Prioridade na agenda</li><li>15% em produtos</li></ul><button class="btn btn-b" type="button" data-plan="Clube Corte + barba (R$ 149/mês)">Quero assinar</button></div>
+  </div>
+  <div class="card rv" style="margin-top:14px" id="loyal">
+    <h3 style="font-size:17px">Cartão fidelidade digital</h3>
+    <p style="color:var(--mute);font-size:14px">A cada corte você ganha um selo. No décimo, o corte é por conta da casa.</p>
+    <div class="stamps" id="stamps"></div>
+    <p style="color:var(--mute);font-size:12px">Exemplo de um cliente com 7 selos.</p>
   </div>
 </div></section>
 
 <section style="padding-top:10px"><div class="w grid2">
-  <div class="card"><h2 class="disp" style="font-size:46px;margin-bottom:12px">Horários</h2>
-    <div class="hours" id="hours"></div></div>
+  <div class="card"><h2 class="disp" style="font-size:46px;margin-bottom:12px">Horários</h2><div class="hours" id="hours"></div></div>
   <div class="card"><h2 class="disp" style="font-size:46px;margin-bottom:6px">Como chegar</h2>
     <p style="color:var(--mute);font-size:15px">Rua Fictícia, 123 · Zona Leste, São Paulo</p>
     <div class="map" role="img" aria-label="Mapa ilustrativo"><span class="pin-sh"></span><span class="pin"></span></div></div>
 </div></section>
 
-<footer><div class="w">Navalha &amp; Co. é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</div></footer>
+<section style="padding-top:10px"><div class="w">
+  <div class="adm rv" id="adm">
+    <div>
+      <h2 class="disp" style="font-size:clamp(44px,8vw,70px)"><span class="serif">por trás do site</span>Painel do barbeiro</h2>
+      <p class="sub" style="margin-bottom:20px">Cada agendamento feito aqui cai direto na agenda da barbearia, com faturamento do dia, clientes e caixa. Faça um agendamento de teste e abra o painel para ver.</p>
+      <a class="btn btn-b" href="painel.html">Abrir o painel</a>
+    </div>
+    <div class="mini" aria-hidden="true">
+      <div class="k"><div><b id="mk1">0</b><small>hoje</small></div><div><b id="mk2">R$ 0</b><small>previsto</small></div><div><b id="mk3">0%</b><small>ocupação</small></div></div>
+      <div class="bars" id="mbars"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>Navalha &amp; Co. é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</span><a href="painel.html">Área do barbeiro</a></div></footer>
 <div class="float" id="float"><a href="#agendar" class="btn btn-b">Agendar meu horário</a></div>
 
 <script src="../demo.js"></script>
+<script src="data.js"></script>
 <script>
+const {S,P,SLOTS,iso,fromIso,isOpen,toMin,money}=NAV;
 const ICON={cut:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C08A3E" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg>',
 beard:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C08A3E" stroke-width="1.8"><path d="M5 8c0 7 3 12 7 12s7-5 7-12"/><path d="M9 14c1 1 5 1 6 0"/></svg>',
 combo:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C08A3E" stroke-width="1.8"><path d="M4 20L18 6q2-2 3 0L8 21z"/><path d="M6 4v5M3.5 6.5h5"/></svg>',
 fine:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C08A3E" stroke-width="1.8"><path d="M4 18h16M7 18V9M12 18V6M17 18v-6"/></svg>'};
-const S=[{n:"Corte",d:"45 min",p:50,i:"cut",m:45},{n:"Barba",d:"30 min",p:40,i:"beard",m:30},{n:"Corte + barba",d:"1h 10",p:80,i:"combo",m:70,top:1},{n:"Pezinho e acabamento",d:"15 min",p:20,i:"fine",m:15}];
-const P=[{n:"Qualquer um",s:"o primeiro livre",x:"?"},{n:"Rafa",s:"degradê e navalhado",x:"R"},{n:"Téo",s:"barba e tesoura",x:"T"},{n:"Caio",s:"cortes clássicos",x:"C"}];
-const R=v=>"R$ "+v;
-document.getElementById('svcList').innerHTML=S.map((s,i)=>`<button class="sv" type="button" data-i="${i}">${s.top?'<span class="tag">Mais pedido</span>':''}<span class="ic">${ICON[s.i]}</span><b>${s.n}</b><small>${s.d}</small><span class="pr">${R(s.p)}</span></button>`).join('');
-document.getElementById('team').innerHTML=P.slice(1).map(p=>`<div class="tm"><div class="av">${p.x}</div><b>${p.n}</b><span>${p.s}</span></div>`).join('');
+const $=id=>document.getElementById(id);
+$('svcList').innerHTML=S.map((s,i)=>`<button class="sv rv" type="button" data-i="${i}">${s.top?'<span class="tag">Mais pedido</span>':''}<span class="ic">${ICON[s.i]}</span><b>${s.n}</b><small>${s.d}</small><span class="pr">${money(s.p)}</span></button>`).join('');
+$('team').innerHTML=P.slice(1).map(p=>`<div class="tm rv"><div class="av">${p.x}</div><b>${p.n}</b><span>${p.s}</span></div>`).join('');
 const st={svc:null,pro:null,day:null,time:null};
-const mk=(id,items,key)=>{document.getElementById(id).innerHTML=items.map((t,i)=>`<button class="chip" type="button" aria-pressed="false" data-k="${key}" data-v="${i}" ${t.dis?'disabled':''}>${t.h}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')};
+const mk=(id,items,key)=>{$(id).innerHTML=items.map((t,i)=>`<button class="chip" type="button" aria-pressed="false" data-k="${key}" data-v="${i}" ${t.dis?'disabled':''}>${t.h}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')};
 mk('cSvc',S.map(s=>({h:s.n,s:s.d})),'svc');
 mk('cPro',P.map(p=>({h:p.n,s:p.s.split(' ')[0]})),'pro');
-// days: open Tue-Sat
 const dn=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],full=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const now=new Date(),days=[];
-for(let i=0;days.length<8;i++){const x=new Date(now);x.setDate(now.getDate()+i);const w=x.getDay();days.push({h:i===0?'Hoje':i===1?'Amanhã':dn[w],s:x.getDate()+'/'+(x.getMonth()+1),dis:(w===0||w===1),w,i,label:(i===0?'hoje':i===1?'amanhã':full[w])+', '+x.getDate()+'/'+(x.getMonth()+1)})}
+for(let i=0;days.length<8;i++){const x=new Date(now);x.setDate(now.getDate()+i);const w=x.getDay();days.push({h:i===0?'Hoje':i===1?'Amanhã':dn[w],s:x.getDate()+'/'+(x.getMonth()+1),dis:!isOpen(x),w,i,iso:iso(x),label:(i===0?'hoje':i===1?'amanhã':full[w])+', '+x.getDate()+'/'+(x.getMonth()+1)})}
 mk('cDay',days,'day');
-const slots=["09:00","09:45","10:30","11:15","13:00","13:45","14:30","15:15","16:00","16:45","17:30","18:15","19:00"];
-const seed=n=>{let x=Math.sin(n*99.7)*1e4;return x-Math.floor(x)};
-function busyFor(d,pro){return slots.map((t,j)=>{const [h,m]=t.split(':').map(Number);const past=d.i===0&&(h*60+m)<=now.getHours()*60+now.getMinutes()+20;return past||seed(d.i*31+j*7+(pro||0)*13)<.32})}
-function drawTimes(){const el=document.getElementById('cTime');if(st.day===null){el.innerHTML='<p style="color:var(--mute);font-size:14px">Escolha um dia para ver os horários.</p>';document.getElementById('tInfo').textContent='';return}
- const b=busyFor(days[st.day],st.pro);mk('cTime',slots.map((t,i)=>({h:t,dis:b[i]})),'time');const free=b.filter(x=>!x).length;document.getElementById('tInfo').textContent=free+' livres';st.time=null}
+function taken(d,t,pro){const past=d.i===0&&toMin(t)<=now.getHours()*60+now.getMinutes()+20;if(past)return true;return pro? NAV.busy(d.iso,t,pro) : !NAV.freePro(d.iso,t)}
+function drawTimes(){if(st.day===null){$('cTime').innerHTML='<p style="color:var(--mute);font-size:14px">Escolha um dia para ver os horários.</p>';$('tInfo').textContent='';return}
+  const d=days[st.day],b=SLOTS.map(t=>taken(d,t,st.pro));mk('cTime',SLOTS.map((t,i)=>({h:t,dis:b[i]})),'time');const free=b.filter(x=>!x).length;$('tInfo').textContent=free?free+' livres':'dia lotado';st.time=null}
 drawTimes();
-// next free badge
-(function(){for(const d of days){if(d.dis)continue;const b=busyFor(d,0);const j=b.findIndex(x=>!x);if(j>=0){document.getElementById('nextFree').textContent=(d.i===0?'hoje':d.i===1?'amanhã':full[d.w])+' às '+slots[j];return}}})();
-// hours table
-const H=[['Terça a sexta','9h – 20h',[2,3,4,5]],['Sábado','8h – 18h',[6]],['Domingo e segunda','Fechado',[0,1]]];
-document.getElementById('hours').innerHTML=H.map(h=>`<div class="${h[2].includes(now.getDay())?'today':''}"><span>${h[0]}${h[2].includes(now.getDay())?' · hoje':''}</span><b>${h[1]}</b></div>`).join('');
+function nextFree(){for(const d of days){if(d.dis)continue;const j=SLOTS.findIndex(t=>!taken(d,t,0));if(j>=0)return (d.i===0?'hoje':d.i===1?'amanhã':full[d.w])+' às '+SLOTS[j]}return 'em breve'}
+$('nextFree').textContent=nextFree();
+const H=[['Terça a sexta','9h – 20h',[2,3,4,5]],['Sábado','9h – 20h',[6]],['Domingo e segunda','Fechado',[0,1]]];
+$('hours').innerHTML=H.map(h=>`<div class="${h[2].includes(now.getDay())?'today':''}"><span>${h[0]}${h[2].includes(now.getDay())?' · hoje':''}</span><b>${h[1]}</b></div>`).join('');
 const steps=['svc','pro','day','time'];
 function upd(){
   steps.forEach((k,i)=>{const done=st[k]!==null;document.querySelectorAll('.prog i')[i].classList.toggle('on',done);const s=document.querySelector(`.stp[data-s="${k}"]`);s.classList.toggle('done',done);
-    s.querySelector('em').textContent=done?(k==='svc'?S[st.svc].n:k==='pro'?P[st.pro].n:k==='day'?days[st.day].h+' '+days[st.day].s:slots[st.time]):''});
-  const ok=steps.every(k=>st[k]!==null);document.getElementById('go').setAttribute('aria-disabled',!ok);
-  document.getElementById('sumTxt').innerHTML=ok?`<b>${S[st.svc].n}</b> com ${P[st.pro].n.toLowerCase()==='qualquer um'?'o primeiro livre':P[st.pro].n} · ${days[st.day].label} às <b>${slots[st.time]}</b> · ${R(S[st.svc].p)}`:'Escolha serviço, barbeiro, dia e horário.';
+    s.querySelector('em').textContent=done?(k==='svc'?S[st.svc].n:k==='pro'?P[st.pro].n:k==='day'?days[st.day].h+' '+days[st.day].s:SLOTS[st.time]):''});
+  const ok=steps.every(k=>st[k]!==null)&&$('nm').value.trim().length>1;$('go').setAttribute('aria-disabled',!ok);
+  $('sumTxt').innerHTML=steps.every(k=>st[k]!==null)?`<b>${S[st.svc].n}</b> com ${st.pro?P[st.pro].n:'o primeiro livre'} · ${days[st.day].label} às <b>${SLOTS[st.time]}</b> · ${money(S[st.svc].p)}${ok?'':' · <b>falta seu nome</b>'}`:'Escolha serviço, barbeiro, dia e horário.';
 }
-function next(k){const i=steps.indexOf(k);const nk=steps[i+1];if(!nk)return;const el=document.querySelector(`.stp[data-s="${nk}"]`);if(st[nk]===null&&innerWidth<820){const y=el.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}}
+function next(k){const nk=steps[steps.indexOf(k)+1];if(!nk||st[nk]!==null||innerWidth>=820)return;const el=document.querySelector(`.stp[data-s="${nk}"]`);scrollTo({top:el.getBoundingClientRect().top+scrollY-140,behavior:'smooth'})}
 document.addEventListener('click',e=>{
-  const c=e.target.closest('.chip');if(c){const k=c.dataset.k;document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');st[k]=+c.dataset.v;if(k==='day'||k==='pro'){const keep=st.time;drawTimes();}upd();next(k);return}
-  const sv=e.target.closest('.sv');if(sv){st.svc=+sv.dataset.i;document.querySelectorAll('#cSvc .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.svc));upd();document.getElementById('agendar').scrollIntoView({behavior:'smooth'})}
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.k;document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');st[k]=+c.dataset.v;if(k==='day'||k==='pro')drawTimes();upd();next(k);return}
+  const sv=e.target.closest('.sv');if(sv){st.svc=+sv.dataset.i;document.querySelectorAll('#cSvc .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.svc));upd();$('agendar').scrollIntoView({behavior:'smooth'});return}
+  const pl=e.target.closest('[data-plan]');if(pl){demoWhats('Pedido de assinatura',`Olá, Navalha & Co.! Quero assinar o ${pl.dataset.plan}. Como faço?`);return}
+  const cx=e.target.closest('[data-cancel]');if(cx){NAV.setStatus(cx.dataset.cancel,'cancelado');drawMine();drawTimes();$('nextFree').textContent=nextFree();return}
 });
-document.getElementById('go').addEventListener('click',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();
-  const msg=`Olá, Navalha & Co.!${nm?' Aqui é '+nm+'.':''} Quero agendar:\n• ${S[st.svc].n} (${S[st.svc].d})\n• Barbeiro: ${P[st.pro].n}\n• ${days[st.day].label} às ${slots[st.time]}\nPode confirmar?`;
-  document.getElementById('doneTxt').textContent=`${S[st.svc].n} · ${days[st.day].label} às ${slots[st.time]}. A barbearia confirma pelo WhatsApp.`;
-  document.getElementById('done').classList.add('on');setTimeout(()=>demoWhats('Agendamento pronto',msg),900)});
-document.getElementById('again').onclick=()=>{document.getElementById('done').classList.remove('on');Object.keys(st).forEach(k=>st[k]=null);document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));drawTimes();upd()};
+$('nm').addEventListener('input',upd);
+$('go').addEventListener('click',e=>{e.preventDefault();if($('go').getAttribute('aria-disabled')==='true')return;
+  const d=days[st.day],t=SLOTS[st.time],pro=st.pro||NAV.freePro(d.iso,t);if(!pro||taken(d,t,st.pro)){drawTimes();upd();return}
+  const nm=$('nm').value.trim(),ph=$('ph').value.trim();
+  NAV.add({date:d.iso,time:t,pro,svc:st.svc,name:nm,phone:ph,pay:'Pix'});
+  $('doneTxt').textContent=`${S[st.svc].n} com ${P[pro].n} · ${d.label} às ${t}. Você recebe a confirmação no WhatsApp.`;
+  $('done').classList.add('on');drawMine();$('nextFree').textContent=nextFree()});
+$('again').onclick=()=>{$('done').classList.remove('on');Object.keys(st).forEach(k=>st[k]=null);document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));drawTimes();upd()};
+function drawMine(){const m=NAV.mine().filter(b=>b.status==='agendado').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('mine').classList.toggle('on',m.length>0);
+  $('mineList').innerHTML=m.map(b=>{const d=fromIso(b.date);return `<div class="mb"><div><b>${S[b.svc].n} com ${P[b.pro].n}</b><small>${full[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1} às ${b.time}</small></div><button type="button" data-cancel="${b.id}">Cancelar</button></div>`}).join('')}
+drawMine();
+// loyalty stamps
+$('stamps').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i===9?'free':''}" style="animation-delay:${i*.12}s">${i===9?'GRÁTIS':i+1}</i>`).join('');
+// mini dashboard preview with today's real numbers
+(function(){const t=NAV.bookingsOn(iso(now)),open=isOpen(now);const rev=t.reduce((s,b)=>s+S[b.svc].p,0);
+  window._mini=()=>{count('mk1',t.length,v=>v);count('mk2',rev,v=>money(v));count('mk3',open?Math.round(t.length/(SLOTS.length*3)*100):0,v=>v+'%')};
+  const h=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);h.push(NAV.bookingsOn(iso(d)).reduce((s,b)=>s+S[b.svc].p,0))}
+  const mx=Math.max(...h,1);$('mbars').innerHTML=h.map((v,i)=>`<i style="height:${Math.max(6,v/mx*100)}%;transition-delay:${i*.07}s"></i>`).join('')})();
+function count(id,to,fmt){const el=$(id),t0=performance.now(),dur=900;(function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f)})(t0)}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);
+  if(en.target.id==='loyal')document.querySelectorAll('#stamps i').forEach((s,i)=>{if(i<7)s.classList.add('on')});
+  if(en.target.id==='adm')window._mini()}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // header + floating button
-const hdr=document.getElementById('top'),fl=document.getElementById('float'),ag=document.getElementById('agendar');let inAg=false;
+const hdr=$('top'),fl=$('float'),ag=$('agendar');let inAg=false;
 addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);fl.classList.toggle('on',scrollY>500&&!inAg)},{passive:true});
 new IntersectionObserver(([en])=>{inAg=en.isIntersecting;fl.classList.toggle('on',scrollY>500&&!inAg)},{threshold:.15}).observe(ag);
 </script>
