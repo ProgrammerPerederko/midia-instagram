@@ -1,12 +1,12 @@
-Seu cliente clicou no botão do WhatsApp do seu site… e nada aconteceu.
+Botão do WhatsApp que não funciona: o cliente clicou no seu site e nada aconteceu. Ele não tenta de novo, ele chama o concorrente.
 
-3 erros que fazem isso:
-1. Número sem o 55 (o código do Brasil) no link
+3 erros que causam isso:
+1. Número sem o 55 (código do Brasil) no link
 2. Número antigo, de quando você trocou de chip
 3. Botão escondido lá no rodapé
 
-Teste agora: abra o seu site no celular e clique no botão.
+Teste agora: abra o seu site no celular e toque no botão.
 
-Deu erro? Comenta SITE que eu te ajudo a arrumar.
+Deu erro? Comenta SITE que eu te mostro como arrumar.
 
-#whatsappbusiness #sitesprofissionais #pequenosnegocios #dicasdenegocio #empreendedorismo
+#whatsappbusiness #pequenosnegocios #zonaleste #saopaulo #sitesprofissionais

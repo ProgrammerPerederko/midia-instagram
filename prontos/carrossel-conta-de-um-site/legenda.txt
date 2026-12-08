@@ -1,4 +1,4 @@
-O que entra na conta de um site, item por item, para comparar orçamentos sem cair em pegadinha.
+Quanto custa manter um site? O que entra na conta, item por item, para comparar orçamentos sem cair em pegadinha:
 
 → Domínio (renovação anual)
 → Hospedagem (mensal ou anual)
@@ -6,8 +6,8 @@ O que entra na conta de um site, item por item, para comparar orçamentos sem ca
 → Criação (paga uma vez)
 → Manutenção (mensal)
 
-Antes de fechar, pergunte: o domínio fica no meu nome? Hospedagem e https estão inclusos? Quantas revisões eu tenho? Quem atualiza depois? Se eu sair, o site continua meu?
+Antes de fechar, pergunte: o domínio fica no meu nome? Hospedagem e https estão inclusos? Quantas revisões eu tenho? Se eu sair, o site continua meu?
 
-Salve para usar no próximo orçamento. E se quiser um orçamento claro, comente SITE.
+Salva para usar no próximo orçamento. E se quiser um orçamento claro, comenta SITE.
 
-#criacaodesites #orcamento #pequenosnegocios #sitesprofissionais #empreendedorismo
+#criacaodesites #orcamento #pequenosnegocios #zonaleste #sitesprofissionais
