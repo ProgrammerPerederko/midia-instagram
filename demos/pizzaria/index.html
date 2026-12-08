@@ -106,13 +106,28 @@ textarea:focus,.field:focus{outline:none;border-color:var(--char)}
 .cep{display:none;margin-bottom:12px}.cep.on{display:block}
 .err{color:var(--tomato-d);font-size:13px;margin-top:6px;display:none}
 .total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:14px 0 16px}
-@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;padding:30px 0 50px}.menu{grid-template-columns:1fr 1fr}.bar{left:50%;right:auto;width:560px;transform:translate(-50%,150%)}.bar.on{transform:translate(-50%,0)}.info{grid-template-columns:repeat(3,1fr)}.sheet{align-items:center}.box{border-radius:26px}}
+.steps{list-style:none;margin:18px 0 8px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px;position:relative;padding-bottom:22px;color:var(--mute)}
+.steps li:last-child{padding-bottom:4px}
+.steps li:before{content:"";position:absolute;left:16px;top:30px;bottom:-2px;width:2px;background:var(--line)}
+.steps li:last-child:before{display:none}
+.steps li i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;background:#fff;font-style:normal;font-size:16px;transition:all .4s var(--ease);z-index:1}
+.steps li b{display:block;color:var(--char);font-size:16px}
+.steps li.done i{background:var(--basil);border-color:var(--basil);color:#fff}
+.steps li.done:before{background:var(--basil)}
+.steps li.now i{background:var(--tomato);border-color:var(--tomato);color:#fff;animation:pulse 1.4s infinite}
+.steps li.now b{color:var(--tomato)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,72,43,.45)}70%{box-shadow:0 0 0 12px rgba(217,72,43,0)}}
+.trackpill{position:fixed;top:44px;left:50%;transform:translate(-50%,-80px);z-index:35;border:0;background:var(--basil);color:#fff;font-weight:700;font-size:13px;padding:9px 16px 9px 12px;border-radius:30px;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 30px rgba(47,93,58,.35);transition:transform .4s var(--ease)}
+.trackpill.on{transform:translate(-50%,0)}
+.trackpill i{width:8px;height:8px;border-radius:50%;background:#9FE3A8;animation:pulse 1.6s infinite}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;padding:30px 0 50px}.menu{grid-template-columns:1fr 1fr}.bar{left:50%;right:auto;width:560px;transform:translate(-50%,150%)}.bar.on{transform:translate(-50%,0)}.info{grid-template-columns:repeat(2,1fr)}.sheet{align-items:center}.box{border-radius:26px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="w">
-<nav><a class="logo" href="#" aria-label="Forno Vivo"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 a24 24 0 0 1 48 0 v14 H8z" fill="#1E1A17"/><path d="M16 54 v-12 a16 16 0 0 1 32 0 v12z" fill="#D9482B"/><path d="M32 52 c-7 0 -9-6 -5-11 c0 3 2 4 3 4 c-1-5 2-9 6-11 c-1 4 3 6 3 10 c0 5-3 8-7 8z" fill="#FFC857"/></svg><span class="lt"><b>Forno Vivo</b><i>pizza a lenha</i></span></a><span class="open" id="open"><i></i><span id="openTxt">Aberto agora</span></span></nav>
+<nav><a class="logo" href="#" aria-label="Forno Vivo"><img src="simbolo.webp" width="54" height="54" alt=""><span class="lt"><b>Forno Vivo</b><i>pizza a lenha</i></span></a><span class="open" id="open"><i></i><span id="openTxt">Aberto agora</span></span></nav>
 <header class="hero">
   <div><h1 class="f">Pizza de forno a lenha, <span>do jeito que você pedir.</span></h1>
   <p>Escolha o tamanho, monte o pedido e mande direto pelo WhatsApp. Entrega na região ou retirada no balcão.</p>
@@ -128,6 +143,7 @@ textarea:focus,.field:focus{outline:none;border-color:var(--char)}
     <div><b>Horário</b><p>Terça a domingo, das 18h às 23h</p></div>
     <div><b>Entrega</b><p>Até 5 km. Taxa informada na confirmação.</p></div>
     <div><b>Retirada</b><p>Rua Fictícia, 789 · São Paulo</p></div>
+    <div><b>Painel da cozinha</b><p>Veja como a pizzaria recebe os pedidos. <a href="painel.html" style="color:var(--tomato);font-weight:700">Abrir painel</a></p></div>
   </div>
 </div>
 <footer><div class="w">Forno Vivo é uma marca fictícia criada para demonstração por Sites Profissionais p/ Negócios.</div></footer>
@@ -146,6 +162,7 @@ textarea:focus,.field:focus{outline:none;border-color:var(--char)}
 
 <div class="sheet" id="cart"><div class="box" role="dialog" aria-modal="true" aria-labelledby="cartT">
   <div class="grab"></div><h2 class="f" id="cartT">Seu pedido</h2><div id="lines" style="margin-top:6px"></div>
+  <label class="lbl" for="cname" style="margin-top:14px">Seu nome</label><input class="field" id="cname" autocomplete="given-name" placeholder="Para chamarmos você"><p class="err" id="nameErr">Conte como podemos te chamar.</p>
   <div class="mode"><button type="button" aria-pressed="true" data-m="Entrega">Entrega</button><button type="button" aria-pressed="false" data-m="Retirada">Retirada</button></div>
   <div class="cep on" id="cepBox"><label class="lbl" for="cep">CEP para entrega</label><input class="field" id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><p class="err" id="cepErr">Digite um CEP com 8 números.</p></div>
   <span class="lbl">Pagamento</span>
@@ -154,13 +171,18 @@ textarea:focus,.field:focus{outline:none;border-color:var(--char)}
   <button class="cta" type="button" id="send" style="width:100%">Enviar pedido no WhatsApp</button>
 </div></div>
 
+<div class="sheet" id="track"><div class="box" role="dialog" aria-modal="true" aria-labelledby="trT">
+  <div class="grab"></div><p class="desc" id="trNum" style="margin:0"></p><h2 class="f" id="trT">Pedido recebido!</h2>
+  <p class="desc" id="trEta"></p>
+  <ol class="steps" id="steps"></ol>
+  <p class="desc" style="font-size:12px">Nesta demonstração o status avança sozinho a cada 40 segundos. No painel da cozinha dá para mudar na hora.</p>
+  <div class="qrow"><a class="cta" href="painel.html" style="display:grid;place-items:center">Ver no painel da cozinha</a></div>
+</div></div>
+<button class="trackpill" id="pill" type="button"><i></i><span id="pillTxt"></span></button>
 <script src="../demo.js"></script>
+<script src="data.js"></script>
 <script>
-const M=[
- {c:"Pizzas",items:[{n:"Margherita",d:"Tomate, muçarela de búfala e manjericão",p:58,pz:1,tag:"Mais pedida"},{n:"Calabresa",d:"Calabresa artesanal, cebola roxa e azeitona",p:54,pz:1},{n:"Quatro queijos",d:"Muçarela, gorgonzola, parmesão e provolone",p:62,pz:1},{n:"Portuguesa",d:"Presunto, ovo, cebola, ervilha e azeitona",p:60,pz:1},{n:"Frango com catupiry",d:"Frango desfiado temperado e catupiry",p:59,pz:1}]},
- {c:"Doces",items:[{n:"Chocolate com morango",d:"Chocolate ao leite e morangos frescos",p:52,pz:1},{n:"Banana com canela",d:"Banana, açúcar mascavo e canela",p:46,pz:1}]},
- {c:"Bebidas",items:[{n:"Refrigerante 2 L",d:"Cola ou guaraná",p:14},{n:"Suco natural 1 L",d:"Laranja ou limão",p:16},{n:"Água com gás",d:"500 ml",p:6}]}];
-const SZ=[["Broto","4 pedaços",.6],["Média","6 pedaços",.85],["Grande","8 pedaços",1]];
+const {M,SZ}=FORNO;
 const R=v=>"R$ "+v.toFixed(2).replace('.',',').replace(',00','');
 const cart=[];let mode="Entrega",pay="Pix";
 // open status
@@ -175,9 +197,9 @@ const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cons
 document.querySelectorAll('.cat').forEach(s=>spy.observe(s));
 // sheets
 const open=id=>{const s=document.getElementById(id);s.classList.add('on');setTimeout(()=>s.querySelector('button,input,textarea')?.focus(),300)};
-const close=id=>document.getElementById(id).classList.remove('on');
-['opt','cart'].forEach(id=>{const s=document.getElementById(id);s.addEventListener('click',e=>{if(e.target===s)close(id)})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){close('opt');close('cart')}});
+const close=id=>{document.getElementById(id).classList.remove('on');if(id==='track'&&typeof drawTrack==='function')setTimeout(drawTrack,50)};
+['opt','cart','track'].forEach(id=>{const s=document.getElementById(id);s.addEventListener('click',e=>{if(e.target===s)close(id)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close('opt');close('cart');close('track')}});
 let cur=null,qty=1,lastBtn=null;
 function price(){return cur.pz?cur.p*SZ[+document.querySelector('input[name=sz]:checked').value][2]:cur.p}
 function updAdd(){document.getElementById('qv').textContent=qty;document.getElementById('addBtn').textContent='Adicionar · '+R(price()*qty)}
@@ -208,7 +230,24 @@ document.getElementById('lines').addEventListener('click',e=>{const b=e.target.c
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mode=b.dataset.m;document.getElementById('cepBox').classList.toggle('on',mode==='Entrega')});
 document.querySelectorAll('.pay button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pay button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pay=b.dataset.p});
 const cep=document.getElementById('cep');cep.addEventListener('input',()=>{let v=cep.value.replace(/\D/g,'').slice(0,8);cep.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;document.getElementById('cepErr').style.display='none'});
-document.getElementById('send').onclick=()=>{if(mode==='Entrega'&&cep.value.replace(/\D/g,'').length!==8){document.getElementById('cepErr').style.display='block';cep.focus();return}
-  close('cart');demoWhats('Pedido pronto para enviar',`Olá, Forno Vivo! Meu pedido:\n${cart.map(c=>`• ${c.q}× ${c.n}${c.size?' ('+c.size+')':''}${c.obs?' — '+c.obs:''}`).join('\n')}\nTotal: ${R(tot())}\n${mode}${mode==='Entrega'?' · CEP '+cep.value:''}\nPagamento: ${pay}`)};
+document.getElementById('send').onclick=()=>{const nm=document.getElementById('cname').value.trim();
+  if(nm.length<2){document.getElementById('nameErr').style.display='block';document.getElementById('cname').focus();return}
+  if(mode==='Entrega'&&cep.value.replace(/\D/g,'').length!==8){document.getElementById('cepErr').style.display='block';cep.focus();return}
+  const o=FORNO.add({name:nm,items:cart.map(c=>Object.assign({},c)),mode,pay,cep:cep.value});
+  close('cart');cart.length=0;sum();badges();openTrack(o.id)};
+document.getElementById('cname').addEventListener('input',()=>document.getElementById('nameErr').style.display='none');
+const SICON=['✓','🔥','🛵','🏠'];
+let trackId=null,ti;
+function stepNames(o){return ['Pedido recebido','No forno a lenha',o.mode==='Entrega'?'Saiu para entrega':'Pronto para retirar',o.mode==='Entrega'?'Entregue':'Retirado']}
+function drawTrack(){const o=FORNO.get(trackId);if(!o)return;const n=stepNames(o);
+  document.getElementById('trNum').textContent='Pedido #'+o.num+' · '+FORNO.money(FORNO.total(o));
+  document.getElementById('trT').textContent=n[o.st]+(o.st<3?'':' 🎉');
+  document.getElementById('trEta').textContent=o.st<3?(o.mode==='Entrega'?'Previsão de chegada: ':'Pronto em cerca de ')+['40 min','30 min','15 min'][o.st]:'Bom apetite, '+o.name+'!';
+  document.getElementById('steps').innerHTML=n.map((x,i)=>`<li class="${i<o.st?'done':i===o.st?'now':''}"><i>${i<o.st?'✓':SICON[i]}</i><div><b>${x}</b>${['Recebemos e já está na fila','A pizza está assando','',''][i]||''}</div></li>`).join('');
+  const p=document.getElementById('pill');p.classList.toggle('on',o.st<3&&!document.getElementById('track').classList.contains('on'));document.getElementById('pillTxt').textContent='Pedido #'+o.num+' · '+n[o.st].toLowerCase()}
+function openTrack(id){trackId=id;sessionStorage.setItem('forno_track',id);open('track');drawTrack();clearInterval(ti);ti=setInterval(drawTrack,2000)}
+document.getElementById('track').addEventListener('click',e=>{if(e.target.id==='track'){close('track');drawTrack()}});
+document.getElementById('pill').onclick=()=>{open('track');drawTrack()};
+(function(){const id=sessionStorage.getItem('forno_track');if(id&&FORNO.get(id)){trackId=id;drawTrack();ti=setInterval(drawTrack,2000)}})();
 </script>
 </body></html>

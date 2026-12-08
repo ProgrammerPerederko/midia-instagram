@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel — Atelier Lumen (projeto demonstrativo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F2EC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F2EC;--paper:#FFFDF9;--sage:#5F7466;--sage-d:#3E4F44;--sage-l:#DCE3DA;--ink:#26292A;--mute:#6E716C;--line:#E4DDD2;--gold:#C9A86A;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.login{position:fixed;inset:30px 0 0;z-index:80;background:var(--ivory);display:grid;place-items:center;padding:24px;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.login.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.lg{width:min(320px,100%);text-align:center}
+.lg h1{font-size:44px;margin:12px 0 2px}
+.dots{display:flex;justify-content:center;gap:14px;margin:22px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--sage-d);transition:background .2s}
+.dots i.on{background:var(--sage-d)}
+.dots.err{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:60px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:500 22px 'Bodoni Moda',serif;cursor:pointer;width:60px;justify-self:center}
+.pad button:active{background:var(--sage-l)}
+.hint{margin-top:18px;font-size:13px;color:var(--mute)}.hint b{color:var(--sage-d);letter-spacing:.2em}
+.hd{position:sticky;top:30px;z-index:20;background:rgba(246,242,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font:400 20px/1 'Bodoni Moda',serif;display:block}.brand i{font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+.lnk{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:7px 12px;background:var(--paper)}
+main{padding:18px;max-width:1100px;margin:0 auto}
+.view{display:none;animation:in .4s var(--ease)}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ttl h2{font-size:40px;line-height:1}.ttl h2 em{font-style:italic;color:var(--sage)}
+.demo{font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:20px;padding:3px 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi small{color:var(--mute);font-size:12px;font-weight:600}.kpi b{display:block;font:400 32px/1.1 'Bodoni Moda',serif;margin-top:2px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 10px;scrollbar-width:none}
+.board::-webkit-scrollbar{display:none}
+.col{scroll-snap-align:start;background:var(--sage-l);border-radius:20px;padding:12px;min-height:240px}
+.col h3{display:flex;justify-content:space-between;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sage-d);padding:4px 6px 10px}
+.col h3 span{background:var(--paper);border-radius:20px;padding:0 9px;letter-spacing:0}
+.card{background:var(--paper);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 0 rgba(62,79,68,.06);transition:transform .3s var(--ease),opacity .3s}
+.card b{display:block}.card small{display:block;color:var(--mute);font-size:13px}
+.card .src{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:var(--ivory);color:var(--sage-d);margin-left:6px;vertical-align:2px}
+.card .src.site{background:var(--sage-d);color:#fff}
+.card .acts{display:flex;gap:6px;margin-top:10px}
+.b{border:0;border-radius:10px;padding:8px 11px;font-weight:600;font-size:13px;cursor:pointer}
+.b.p{background:var(--sage-d);color:#fff}.b.g{background:var(--ivory);border:1px solid var(--line)}
+.card.move{animation:mv .5s var(--ease)}@keyframes mv{from{transform:translateX(-24px);opacity:0}}
+.card.new{box-shadow:0 0 0 2px var(--gold)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.box h3{font-size:15px;margin-bottom:12px}
+.hb{display:grid;gap:12px}.hb div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.hb span{grid-column:1/-1;height:8px;background:var(--ivory);border-radius:6px;overflow:hidden}
+.hb span i{display:block;height:100%;width:0;background:var(--sage);border-radius:6px;transition:width 1s var(--ease)}
+.fun{display:grid;gap:8px}
+.fun div{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:12px 16px;color:#fff;background:var(--sage-d);margin:0 auto;width:0;transition:width 1s var(--ease);white-space:nowrap;overflow:hidden}
+.fun b{font:400 24px 'Bodoni Moda',serif}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:0 18px}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;min-width:60px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:8px;text-align:center;font-weight:600;cursor:pointer}
+.days button small{display:block;font-size:11px;color:var(--mute)}
+.days button[aria-pressed=true]{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}.days button[aria-pressed=true] small{color:#D6E2D2}
+.slot{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot .t{font:400 22px 'Bodoni Moda',serif}
+.slot .free{color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.slot .bk{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:12px;padding:10px 12px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;padding:6px 0;position:relative}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=page]{color:var(--sage-d)}
+.nav button[aria-current=page]:before{content:"";position:absolute;top:-9px;left:32%;right:32%;height:3px;border-radius:3px;background:var(--sage-d)}
+.toast{position:fixed;left:50%;bottom:96px;z-index:90;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:30px;transition:all .3s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}.board{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.days{margin:0 0 14px;padding:0}.nav{left:50%;right:auto;bottom:16px;width:420px;transform:translateX(-50%);border:1px solid var(--line);border-radius:20px}body{padding-bottom:100px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 64 64"><path d="M14 56V30a18 18 0 0 1 36 0v26" fill="none" stroke="#3E4F44" stroke-width="1.6"/><path d="M20 56V31a12 12 0 0 1 24 0v25" fill="none" stroke="#3E4F44" stroke-width=".8"/><circle cx="32" cy="40" r="5" fill="#C9A86A"/><path d="M8 56h48" stroke="#3E4F44" stroke-width="1.6"/></symbol>
+<symbol id="i1" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></g></symbol>
+<symbol id="i2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+<symbol id="i3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 20V10M12 20V5M17 20v-7"/></g></symbol>
+</svg>
+<div class="login" id="login"><div class="lg">
+  <img src="logo.webp" width="220" alt="Atelier Lumen" style="height:auto">
+  <p class="mute" style="margin-top:6px">Painel da clínica</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+  <p class="hint">PIN da demonstração: <b>1234</b></p>
+</div></div>
+
+<header class="hd"><div class="brand"><img src="simbolo.webp" width="34" height="34" alt=""><div><b>Atelier Lumen</b><i>painel</i></div></div><a class="lnk" href="index.html">Ver site</a></header>
+<main>
+  <section class="view on" id="v-funil">
+    <div class="ttl"><h2 class="serif">Funil de <em>clientes</em></h2><span class="demo">dados de demonstração</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Pedidos (30 dias)</small><b id="k1">0</b></div>
+      <div class="kpi"><small>Compareceram</small><b id="k2">0%</b></div>
+      <div class="kpi"><small>Fecharam pacote</small><b id="k3">0%</b></div>
+      <div class="kpi"><small>Pacotes vendidos (estimativa)</small><b id="k4">R$ 0</b></div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+  <section class="view" id="v-agenda">
+    <div class="ttl"><h2 class="serif">Agenda de <em>avaliações</em></h2></div>
+    <div class="days" id="days"></div>
+    <div id="slots"></div>
+  </section>
+  <section class="view" id="v-dados">
+    <div class="ttl"><h2 class="serif">O que mais <em>procuram</em></h2><span class="demo">últimos 30 dias</span></div>
+    <div class="two">
+      <div class="box"><h3>Conversão do funil</h3><div class="fun" id="fun"></div></div>
+      <div class="box"><h3>Tratamentos mais pedidos</h3><div class="hb" id="rank"></div></div>
+    </div>
+    <div class="box"><h3>De onde vêm os pedidos</h3><div class="hb" id="src"></div></div>
+  </section>
+</main>
+<nav class="nav" id="nav"></nav>
+<div class="toast" id="toast"></div>
+
+<script src="../demo.js"></script>
+<script src="data.js"></script>
+<script>
+const {T,SLOTS,STAGES,iso,fromIso,isOpen,money}=LUM;const $=id=>document.getElementById(id);
+const now=new Date(),WD=['dom','seg','ter','qua','qui','sex','sáb'];let view='funil',day=iso(now);
+let pin='';$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-k="${k}">${k}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<pin.length));
+  if(pin.length===4){if(pin==='1234'){sessionStorage.setItem('lum_in',1);setTimeout(()=>{$('login').classList.add('out');render()},200)}else{$('dots').classList.add('err');setTimeout(()=>{$('dots').classList.remove('err');pin='';document.querySelectorAll('#dots i').forEach(x=>x.classList.remove('on'))},450)}}});
+if(sessionStorage.getItem('lum_in'))$('login').style.display='none';
+const TABS=[['funil','Funil','i1'],['agenda','Agenda','i2'],['dados','Relatórios','i3']];
+function nav(){$('nav').innerHTML=TABS.map(t=>`<button type="button" data-v="${t[0]}" ${view===t[0]?'aria-current="page"':''}><svg><use href="#${t[2]}"/></svg>${t[1]}</button>`).join('')}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));scrollTo({top:0});render()});
+function count(id,to,fmt){const el=$(id),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f)})(t0)}
+const pkg=x=>x.tr.reduce((s,i)=>s+T[i][4]*4,0);
+const fmtD=s=>{if(!s)return '';const d=fromIso(s);return WD[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+let moved=null;
+function renderFunil(){const a=LUM.all();
+  count('k1',a.length,v=>v);const past=a.filter(x=>x.stage>=1&&x.date&&fromIso(x.date)<=now);
+  count('k2',past.length?Math.round(past.filter(x=>x.stage>=2).length/past.length*100):0,v=>v+'%');
+  const came=a.filter(x=>x.stage>=2);count('k3',came.length?Math.round(a.filter(x=>x.stage===3).length/came.length*100):0,v=>v+'%');
+  count('k4',a.filter(x=>x.stage===3).reduce((s,x)=>s+pkg(x),0),money);
+  const lbl=['Novos pedidos','Avaliação marcada','Compareceu','Fechou pacote'];
+  $('board').innerHTML=lbl.map((l,s)=>{let c=a.filter(x=>x.stage===s);if(s===3||s===2)c=c.sort((p,q)=>(q.date||'').localeCompare(p.date||'')).slice(0,8);else c=c.sort((p,q)=>(q.created||0)-(p.created||0)||(p.date||'').localeCompare(q.date||''));
+    return `<div class="col"><h3>${l}<span>${a.filter(x=>x.stage===s).length}</span></h3>${c.map(x=>`<div class="card ${x.id===moved?'move':''} ${x.created?'new':''}"><b>${x.name}<span class="src ${x.src==='site'?'site':''}">${x.src}</span></b><small>${x.tr.map(i=>T[i][0]).join(' + ')}</small><small>${x.date?fmtD(x.date)+' às '+x.time:'prefere '+(x.period||'qualquer horário')}</small>
+      <div class="acts">${s<3?`<button class="b p" type="button" data-mv="${x.id}" data-to="${s+1}">${['Marcar avaliação','Compareceu','Fechou pacote'][s]}</button>`:`<small style="margin:0">${money(pkg(x))} · 4 sessões</small>`}${s<2?`<button class="b g" type="button" data-wa="${x.id}">WhatsApp</button>`:''}</div></div>`).join('')}</div>`}).join('');moved=null}
+function renderAgenda(){const ds=[];for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);ds.push(d)}
+  if(!isOpen(fromIso(day)))day=iso(ds.find(isOpen));
+  $('days').innerHTML=ds.map((d,i)=>`<button type="button" data-d="${iso(d)}" aria-pressed="${iso(d)===day}" ${isOpen(d)?'':'disabled style="opacity:.35"'}>${i?WD[d.getDay()]:'hoje'}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`).join('');
+  const a=LUM.all().filter(x=>x.date===day&&x.stage>=1);
+  $('slots').innerHTML=SLOTS.map(t=>{const x=a.find(y=>y.time===t);return `<div class="slot"><span class="t">${t}</span>${x?`<div class="bk"><b>${x.name}</b> <small class="mute">${x.tr.map(i=>T[i][0]).join(' + ')} · ${STAGES[x.stage]}</small></div>`:'<div class="free">horário livre</div>'}</div>`}).join('')}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=b.dataset.d;renderAgenda()});
+function renderDados(){const a=LUM.all();const c=[0,1,2,3].map(s=>a.filter(x=>x.stage>=s).length);
+  $('fun').innerHTML=['Pedidos','Avaliação marcada','Compareceu','Fechou pacote'].map((l,i)=>`<div data-w="${Math.max(58,c[i]/c[0]*100)}" style="opacity:${1-i*.15}"><span>${l}</span><b>${c[i]}</b></div>`).join('');
+  const r=T.map((t,i)=>({n:t[0],q:a.filter(x=>x.tr.includes(i)).length})).sort((p,q)=>q.q-p.q);const mx=r[0].q||1;
+  $('rank').innerHTML=r.map(x=>`<div><b>${x.n}</b><small class="mute">${x.q} pedidos</small><span><i data-p="${x.q/mx*100}"></i></span></div>`).join('');
+  const s={site:0,Instagram:0};a.forEach(x=>s[x.src]=(s[x.src]||0)+1);const tot=a.length||1;
+  $('src').innerHTML=Object.entries(s).map(([k,v])=>`<div><b>${k==='site'?'Site':'Instagram'}</b><small class="mute">${Math.round(v/tot*100)}%</small><span><i data-p="${v/tot*100}"></i></span></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-p]').forEach(i=>i.style.width=i.dataset.p+'%');document.querySelectorAll('.fun [data-w]').forEach(i=>i.style.width=i.dataset.w+'%')}))}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m){const to=+m.dataset.to;LUM.setStage(m.dataset.mv,to);moved=m.dataset.mv;toast(['','Avaliação marcada','Presença confirmada','Pacote fechado'][to]);renderFunil();return}
+  const w=e.target.closest('[data-wa]');if(w){const x=LUM.all().find(y=>y.id===w.dataset.wa);demoWhats('Mensagem para a cliente',x.date?`Oi, ${x.name.split(' ')[0]}! Passando para confirmar sua avaliação no Atelier Lumen ${fmtD(x.date)} às ${x.time}. Te esperamos!`:`Oi, ${x.name.split(' ')[0]}! Recebemos seu pedido de avaliação para ${x.tr.map(i=>T[i][0]).join(' e ')}. Qual o melhor dia para você vir?`)}});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+function render(){nav();if(view==='funil')renderFunil();if(view==='agenda')renderAgenda();if(view==='dados')renderDados()}
+if(sessionStorage.getItem('lum_in'))render();else nav();
+</script>
+</body></html>

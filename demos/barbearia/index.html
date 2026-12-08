@@ -25,8 +25,8 @@ button,input{font:inherit;color:inherit}
 .top .w{display:flex;justify-content:space-between;align-items:center;height:74px;transition:height .3s}
 .top.scrolled .w{height:60px}
 .logo{display:flex;align-items:center;gap:12px}
-.logo .blade{transform-origin:32px 32px;transition:transform .6s var(--ease)}
-.logo:hover .blade{transform:rotate(180deg)}
+.logo .mark{transition:transform .6s var(--ease)}
+.logo:hover .mark{transform:rotate(-12deg) scale(1.05)}
 .wm{display:flex;flex-direction:column;line-height:1}
 .wm b{font:900 27px/.85 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.09em}
 .wm i{font:500 italic 16px/1 Fraunces,Georgia,serif;color:var(--brass-l);margin-top:2px;letter-spacing:0}
@@ -188,13 +188,7 @@ footer a{color:var(--brass-l);font-weight:600}
 <body>
 <header class="top" id="top"><div class="w">
   <a href="#" class="logo" aria-label="Navalha &amp; Co.">
-    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30.5" fill="none" stroke="#C08A3E" stroke-width="1.5"/>
-      <circle cx="32" cy="32" r="26" fill="#1A1816" stroke="#C08A3E" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
-      <rect x="19" y="18" width="6" height="28" rx="1" fill="#EDE6DA"/>
-      <rect x="39" y="18" width="6" height="28" rx="1" fill="#EDE6DA"/>
-      <g class="blade"><path d="M19 18h6.5L45 46h-6.5z" fill="#C08A3E"/><path d="M25.5 18 45 46" stroke="#E2B672" stroke-width="1"/></g>
-    </svg>
+    <img class="mark" src="simbolo.webp" width="50" height="50" alt="">
     <span class="wm"><b>NAVALHA</b><i>&amp; Co. barbearia</i></span>
   </a>
   <a href="#agendar" class="btn btn-b">Agendar</a>
