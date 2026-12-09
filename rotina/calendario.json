@@ -1,6 +1,6 @@
 {
   "perfil": "@sitesprofissionaispnegocios",
-  "regra": "Só 1 post por dia (sai às 17h40 pela tarefa 'Post diário Instagram', seguindo o calendário no Claude Sheet). Antes, às 17h08, 15 comentários em negócios locais de SP (prioridade Zona Leste).",
+  "regra": "Todo dia: 17h08 15 comentários em negócios locais de SP (prioridade Zona Leste, com aprovação do Daniel); 17h40 1 carrossel no feed (tarefa 'Post diário Instagram (carrossel do feed)'); 19h37 1 Reels (tarefa 'Reels diário Instagram'). Ordem e pastas no Claude Sheet.",
   "calendario_de_posts": "https://claude.ai/artifact/2mfMLXjKrZ6JNHzZKv9F4S",
   "nicho_por_dia_da_semana": {
     "segunda": "prestadores de serviço e oficinas",
