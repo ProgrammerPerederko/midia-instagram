@@ -1,0 +1,15 @@
+Seu site não precisa de uma fonte nova. Precisa usar melhor a que já tem.
+
+Muito site de negócio parece amador por 3 detalhes de tipografia que quase ninguém repara, mas todo mundo sente:
+
+1. Linha curta: entre 45 e 75 caracteres por linha. Linha muito longa faz o olho se perder na volta.
+2. Respiro: altura da linha perto de 1,5 vez o tamanho da letra. Texto colado parece amontoado.
+3. Contraste: no mínimo 4,5:1 entre o texto e o fundo (é o padrão de acessibilidade WCAG). Cinza clarinho no branco some na tela do celular.
+
+No vídeo é a mesma fonte do começo ao fim. Só mudaram essas 3 coisas.
+
+Salva pra revisar o seu site, e manda pra quem está montando o dele.
+
+Exemplo com marca fictícia.
+
+#webdesign #tipografia #sitesparanegocios #designdesites #dicasdedesign #empreendedorismo #zonalestesp #pequenosnegocios

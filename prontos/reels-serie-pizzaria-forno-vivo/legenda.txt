@@ -1,0 +1,11 @@
+Pizzaria que recebe pedido só pelo Direct e pelo telefone perde pedido no meio da correria. Fiz o site que essa pizzaria deveria ter (marca fictícia).
+
+→ o cliente escolhe o sabor e o tamanho no cardápio do site
+→ vê o total antes de pedir, sem taxa de aplicativo
+→ o pedido chega pronto no WhatsApp da pizzaria e no painel da cozinha
+
+O projeto Forno Vivo está no link da bio, em Projetos. Dá para testar tudo.
+
+Tem pizzaria, hamburgueria ou delivery? Comenta CARDÁPIO que eu te mostro como ficaria o seu.
+
+#pizzaria #delivery #cardapiodigital #zonaleste #sitesprofissionais

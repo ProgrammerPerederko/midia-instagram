@@ -1,0 +1,11 @@
+Barbearia que marca horário pelo Direct perde cliente esperando resposta. Fiz o site que essa barbearia deveria ter (marca fictícia).
+
+→ o cliente escolhe serviço, barbeiro, dia e horário em 4 toques
+→ o barbeiro vê a agenda do dia num painel
+→ o cartão fidelidade digital faz o cliente voltar (o 10º corte é por conta da casa)
+
+O projeto Navalha & Co. está no link da bio, em Projetos. Dá para testar tudo.
+
+Tem barbearia ou salão? Comenta AGENDA que eu te mostro como ficaria o seu.
+
+#barbearia #barbeiro #agendamentoonline #zonaleste #sitesprofissionais
