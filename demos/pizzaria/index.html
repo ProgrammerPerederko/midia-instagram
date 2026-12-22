@@ -37,7 +37,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0
 @keyframes float{0%,100%{transform:translateY(-3%) rotate(-2deg)}50%{transform:translateY(3%) rotate(1.5deg)}}
 @keyframes shadow{0%,100%{transform:scaleX(.82);opacity:.6}50%{transform:scaleX(1);opacity:1}}
 @keyframes pzin{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
-.tabs{position:sticky;top:30px;z-index:20;background:rgba(255,247,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:32px;z-index:20;background:rgba(255,247,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .tabs .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;position:relative}
 .tabs .w::-webkit-scrollbar{display:none}
 .tabs a{flex:none;border:1.5px solid var(--char);border-radius:30px;padding:9px 18px;font-weight:700;font-size:14px;transition:all .25s var(--ease)}
@@ -74,9 +74,10 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 .toast{position:fixed;left:50%;top:44px;z-index:70;transform:translate(-50%,-30px);opacity:0;background:var(--char);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:30px;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.on{transform:translate(-50%,0);opacity:1}
 /* sheets */
+html:has(.sheet.on){overflow:hidden}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(30,26,23,.5);display:grid;align-items:end;opacity:0;pointer-events:none;transition:opacity .25s}
 .sheet.on{opacity:1;pointer-events:auto}
-.box{background:var(--flour);border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;transform:translateY(40px);transition:transform .35s var(--ease);width:min(560px,100%);justify-self:center}
+.box{background:var(--flour);border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;overscroll-behavior:contain;transform:translateY(40px);transition:transform .35s var(--ease);width:min(560px,100%);justify-self:center}
 .sheet.on .box{transform:none}
 .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
 .box h2{font-size:28px}
@@ -193,7 +194,10 @@ document.getElementById('menuRoot').innerHTML=M.map((c,ci)=>`<section class="cat
 function badges(){document.querySelectorAll('.add').forEach(b=>{const it=M[b.dataset.c].items[b.dataset.i];const q=cart.filter(x=>x.n===it.n).reduce((s,x)=>s+x.q,0);let e=b.querySelector('b');if(q){if(!e){e=document.createElement('b');b.appendChild(e)}e.textContent=q}else if(e)e.remove()})}
 // scroll spy
 const tabs=[...document.querySelectorAll('#tabs a')];
-const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=+e.target.id.slice(3);tabs.forEach((t,j)=>t.classList.toggle('on',i===j));tabs[i].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}})},{rootMargin:'-40% 0px -55% 0px'});
+// centraliza a aba rolando só a barra; scrollIntoView rolaria a página junto e travaria a rolagem
+const tabBar=document.getElementById('tabs');
+const centerTab=t=>tabBar.scrollTo({left:tabBar.scrollLeft+t.getBoundingClientRect().left-tabBar.getBoundingClientRect().left-(tabBar.clientWidth-t.offsetWidth)/2,behavior:'smooth'});
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=+e.target.id.slice(3);tabs.forEach((t,j)=>t.classList.toggle('on',i===j));centerTab(tabs[i])}})},{rootMargin:'-20% 0px -79% 0px'});
 document.querySelectorAll('.cat').forEach(s=>spy.observe(s));
 // sheets
 const open=id=>{const s=document.getElementById(id);s.classList.add('on');setTimeout(()=>s.querySelector('button,input,textarea')?.focus(),300)};
