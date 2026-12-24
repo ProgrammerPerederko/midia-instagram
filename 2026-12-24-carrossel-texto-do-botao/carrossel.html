@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{
+  --navy:#0A1830; --ink:#050C19; --gold:#C9A45C; --gold-l:#EBD3A0; --gold-d:#8E6E34;
+  --text:#ECEFF5; --soft:#AEB9CC; --mute:#7C89A1; --hair:rgba(201,164,92,.35);
+  --sans:'Inter Display','Inter',sans-serif; --serif:'Crimson Text',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--sans);color:var(--text)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;
+  background:radial-gradient(1100px 800px at var(--gx,20%) var(--gy,10%),rgba(36,74,135,.55),transparent 65%),linear-gradient(180deg,var(--navy),var(--ink))}
+body.reel,html:has(body.reel){background:transparent!important}body.reel .s{background:none!important;margin:0}
+body.reel .grain,body.reel .foot{display:none}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.g{background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold) 50%,var(--gold-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .08em 0;margin-right:-.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.kicker{left:100px;top:100px;font:500 20px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:20px}
+.kicker i{width:40px;height:1px;background:var(--gold)}
+.idx{right:100px;top:70px;font:italic 400 120px/1 var(--serif)}
+.h{left:100px;font:600 88px/1.02 var(--sans);letter-spacing:-.042em}
+.h .it{font-size:1.12em;letter-spacing:-.015em}
+.p{left:100px;font:400 30px/1.45 var(--sans);color:var(--soft)}
+.foot{left:100px;right:100px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font:500 18px/1 var(--sans);letter-spacing:.06em;color:var(--mute)}
+.foot b{color:var(--text);font-weight:600}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:var(--gold);width:34px}
+.sol{left:100px;right:100px;bottom:160px;padding-top:30px;border-top:1px solid var(--hair);display:flex;gap:26px;align-items:flex-start}
+.sol small{flex:none;font:600 16px/1.9 var(--sans);letter-spacing:.28em;color:var(--gold);width:190px}
+.sol span{font:500 30px/1.35 var(--sans);letter-spacing:-.012em;color:var(--text)}
+.card{border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paper{background:#F5F2EC;color:#18202E}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.phone{background:#04070D;border-radius:60px;padding:13px;box-shadow:0 0 0 1.5px rgba(201,164,92,.45),0 50px 100px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;position:relative}
+.phone .isl{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:5}
+.hid{visibility:hidden}
+</style></head><body>
+<style>
+.pgn{font:500 18px/1 var(--sans);letter-spacing:.16em;color:var(--mute)} .pgn b{color:var(--gold);font-weight:600}
+.s.lt{background:#F5F2EC;color:#18202E}
+.s.lt .h{color:#0A1830} .s.lt .kicker{color:#8A8272} .s.lt .p{color:#4B5568}
+.foot.lt{color:#8A8272}.foot.lt b{color:#0A1830}.foot.lt .dots i{background:rgba(10,24,48,.15)}.foot.lt .dots i.on{background:var(--gold-d)}
+.gd{color:var(--gold-d);font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:600 38px/1 var(--sans);letter-spacing:-.01em;padding:34px 54px}
+.btn.bad{background:transparent;border:2px solid rgba(255,255,255,.22);color:var(--mute)}
+.btn.good{background:linear-gradient(140deg,var(--gold-l),var(--gold));color:#0A1628;box-shadow:0 24px 60px rgba(201,164,92,.28)}
+.tag{font:600 16px/1 var(--sans);letter-spacing:.28em;display:block;margin-bottom:26px}
+.x{color:#C77A6B}.ok{color:var(--gold)}
+.pair{left:100px;right:100px;display:flex;flex-direction:column;gap:60px}
+.rule{left:100px;right:100px;bottom:170px;padding-top:30px;border-top:1px solid var(--hair);font:500 30px/1.4 var(--sans);color:var(--soft)}
+.rule b{color:var(--text);font-weight:600}
+.s.lt .rule{border-color:rgba(142,110,52,.35);color:#4B5568}.s.lt .rule b{color:#0A1830}
+.ex{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:10px;padding:30px 0;border-bottom:1px solid rgba(10,24,48,.1);font:500 30px/1.2 var(--sans)}
+.ex .o{color:#857B69;text-decoration:line-through;text-decoration-color:rgba(199,122,107,.7)}
+.ex .n{color:#0A1830;font-weight:600}
+.ex svg{justify-self:center}
+.phone{background:#04070D}
+</style><section class="s" style="--gx:20%;--gy:5%"><div class="grain"></div><div class="a kicker"><i></i>Texto do botão</div>
+<div class="a h" style="top:220px;font-size:120px;line-height:.98;width:900px">O botão do<br>seu site diz<br><span class="it g">“Saiba mais”?</span></div>
+<div class="a" style="left:100px;top:760px"><span class="btn bad">Saiba mais</span></div>
+<div class="a p" style="top:940px;width:860px;font-size:33px">Ninguém clica para “saber mais”. O cliente clica para <b style="color:var(--text)">resolver alguma coisa.</b> Veja 3 regras.</div>
+<div class="a" style="right:100px;bottom:170px;display:flex;gap:16px;align-items:center;font:600 18px/1 var(--sans);letter-spacing:.28em;color:var(--text)">ARRASTE<span style="width:70px;height:70px;border-radius:50%;background:linear-gradient(140deg,var(--gold-l),var(--gold));display:grid;place-items:center"><svg width="30" height="16" viewBox="0 0 40 20"><path d="M0 10h36M28 2l8 8-8 8" fill="none" stroke="#0A1628" stroke-width="3"/></svg></span></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>01</b> / 06</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:85%;--gy:15%"><div class="grain"></div><div class="a kicker"><i></i>Regra 01</div><div class="a idx g">01</div>
+<div class="a h" style="top:240px;width:760px;font-size:80px">Verbo + o que <span class="it g">o cliente ganha.</span></div>
+<div class="a pair" style="top:560px">
+<div><span class="tag x">GENÉRICO</span><span class="btn bad">Clique aqui</span></div>
+<div><span class="tag ok">ESPECÍFICO</span><span class="btn good">Agendar meu horário</span></div></div>
+<div class="a rule">O texto diz <b>o que acontece depois do clique.</b> Sem surpresa, mais gente clica com confiança.</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>02</b> / 06</span><span class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s lt"><div class="a kicker"><i></i>Troque assim</div>
+<div class="a h" style="top:220px;width:880px;font-size:80px">De vago <span class="gd">para claro.</span></div>
+<div class="a" style="left:100px;right:100px;top:450px">
+<div class="ex"><span class="o">Saiba mais</span><svg width="34" height="14" viewBox="0 0 40 14"><path d="M0 7h36M30 1l6 6-6 6" fill="none" stroke="#8E6E34" stroke-width="2"/></svg><span class="n">Ver cardápio</span></div>
+<div class="ex"><span class="o">Clique aqui</span><svg width="34" height="14" viewBox="0 0 40 14"><path d="M0 7h36M30 1l6 6-6 6" fill="none" stroke="#8E6E34" stroke-width="2"/></svg><span class="n">Agendar horário</span></div>
+<div class="ex"><span class="o">Enviar</span><svg width="34" height="14" viewBox="0 0 40 14"><path d="M0 7h36M30 1l6 6-6 6" fill="none" stroke="#8E6E34" stroke-width="2"/></svg><span class="n">Pedir orçamento</span></div>
+<div class="ex"><span class="o">Contato</span><svg width="34" height="14" viewBox="0 0 40 14"><path d="M0 7h36M30 1l6 6-6 6" fill="none" stroke="#8E6E34" stroke-width="2"/></svg><span class="n">Chamar no WhatsApp</span></div>
+<div class="ex" style="border:none"><span class="o">Ok</span><svg width="34" height="14" viewBox="0 0 40 14"><path d="M0 7h36M30 1l6 6-6 6" fill="none" stroke="#8E6E34" stroke-width="2"/></svg><span class="n">Ver como chegar</span></div></div>
+<div class="a rule">Leia o botão sozinho, fora da página. <b>Ainda faz sentido?</b></div>
+<div class="a foot lt"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>03</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:10%;--gy:35%"><div class="grain"></div><div class="a kicker"><i></i>Regra 02</div><div class="a idx g">02</div>
+<div class="a h" style="top:240px;width:760px;font-size:80px">Um botão <span class="it g">principal</span> por tela.</div>
+<div class="a" style="left:100px;right:100px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
+<div class="card glass" style="box-shadow:none;padding:34px 30px;height:420px"><span class="tag x">5 BOTÕES IGUAIS</span>
+<div style="display:flex;flex-direction:column;gap:14px"><div style="border:1.5px solid rgba(255,255,255,.2);border-radius:40px;padding:16px 0;text-align:center;font:500 22px/1 var(--sans);color:var(--mute)">Serviços</div><div style="border:1.5px solid rgba(255,255,255,.2);border-radius:40px;padding:16px 0;text-align:center;font:500 22px/1 var(--sans);color:var(--mute)">Sobre</div><div style="border:1.5px solid rgba(255,255,255,.2);border-radius:40px;padding:16px 0;text-align:center;font:500 22px/1 var(--sans);color:var(--mute)">Fotos</div><div style="border:1.5px solid rgba(255,255,255,.2);border-radius:40px;padding:16px 0;text-align:center;font:500 22px/1 var(--sans);color:var(--mute)">Contato</div><div style="border:1.5px solid rgba(255,255,255,.2);border-radius:40px;padding:16px 0;text-align:center;font:500 22px/1 var(--sans);color:var(--mute)">Agendar</div></div></div>
+<div class="card" style="box-shadow:none;padding:34px 30px;height:420px;border:1px solid rgba(201,164,92,.55);background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(201,164,92,.02))"><span class="tag ok">UM DESTAQUE</span>
+<div style="background:linear-gradient(140deg,var(--gold-l),var(--gold));color:#0A1628;border-radius:40px;padding:24px 0;text-align:center;font:600 26px/1 var(--sans)">Agendar horário</div>
+<div style="margin-top:22px;text-align:center;font:500 22px/1 var(--sans);color:var(--soft);text-decoration:underline;text-underline-offset:6px">ver serviços</div></div></div>
+<div class="a rule">Quando tudo chama atenção, nada chama. <b>Os outros links ficam discretos.</b></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>04</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:90%;--gy:10%"><div class="grain"></div><div class="a kicker"><i></i>Regra 03</div><div class="a idx g">03</div>
+<div class="a h" style="top:240px;width:760px;font-size:80px">Fácil de achar <span class="it g">e de tocar.</span></div>
+<div class="a" style="left:100px;right:100px;top:560px;display:flex;flex-direction:column;gap:34px">
+<div style="display:flex;gap:26px;align-items:flex-start"><span style="font:italic 400 56px/1 var(--serif);color:var(--gold-l);width:60px;flex:none">a</span><p style="font:400 31px/1.4 var(--sans);color:var(--soft)"><b style="color:var(--text);font-weight:600">Aparece sem rolar.</b> O botão principal já está na primeira tela do celular.</p></div>
+<div style="display:flex;gap:26px;align-items:flex-start"><span style="font:italic 400 56px/1 var(--serif);color:var(--gold-l);width:60px;flex:none">b</span><p style="font:400 31px/1.4 var(--sans);color:var(--soft)"><b style="color:var(--text);font-weight:600">Tamanho de dedo.</b> A Apple recomenda área de toque de pelo menos 44 × 44 pontos.</p></div>
+<div style="display:flex;gap:26px;align-items:flex-start"><span style="font:italic 400 56px/1 var(--serif);color:var(--gold-l);width:60px;flex:none">c</span><p style="font:400 31px/1.4 var(--sans);color:var(--soft)"><b style="color:var(--text);font-weight:600">Cor que contrasta.</b> Se o botão some no fundo, ninguém clica nele.</p></div></div>
+<div class="a rule">Teste: abra o site no celular e conte <b>quanto tempo leva para achar o botão.</b></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>05</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:50%;--gy:95%"><div class="grain"></div><div class="a kicker"><i></i>Quer uma segunda opinião?</div>
+<div class="a h" style="top:220px;width:880px;font-size:92px">E o botão <span class="it g">do seu site?</span></div>
+<div class="a p" style="top:470px;width:860px;font-size:33px">Comente a palavra abaixo que eu olho o seu site e te mando no Direct um texto melhor para o botão principal.</div>
+<div class="a" style="left:100px;right:100px;top:740px;display:flex;align-items:center;gap:22px">
+<div style="width:70px;height:70px;border-radius:50%;flex:none;background:linear-gradient(140deg,#2a3a5c,#1a2338);box-shadow:0 0 0 2px var(--gold)"></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-radius:50px;border:1.5px solid var(--gold);background:rgba(10,22,40,.85)">
+<span class="g" style="font:600 68px/1 var(--sans);letter-spacing:.14em">BOTÃO</span><span style="font:600 22px/1 var(--sans);color:var(--gold)">Publicar</span></div></div>
+<div class="a p" style="top:940px;width:860px;font-size:27px;color:var(--mute)">Salve para revisar o seu site e mande para quem está montando o dele.</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>06</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></span></div></section>
+</body></html>
