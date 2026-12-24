@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{
+  --navy:#0A1830; --ink:#050C19; --gold:#C9A45C; --gold-l:#EBD3A0; --gold-d:#8E6E34;
+  --text:#ECEFF5; --soft:#AEB9CC; --mute:#7C89A1; --hair:rgba(201,164,92,.35);
+  --sans:'Inter Display','Inter',sans-serif; --serif:'Crimson Text',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--sans);color:var(--text)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;
+  background:radial-gradient(1100px 800px at var(--gx,20%) var(--gy,10%),rgba(36,74,135,.55),transparent 65%),linear-gradient(180deg,var(--navy),var(--ink))}
+body.reel,html:has(body.reel){background:transparent!important}body.reel .s{background:none!important;margin:0}
+body.reel .grain,body.reel .foot{display:none}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.g{background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold) 50%,var(--gold-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .08em 0;margin-right:-.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.kicker{left:100px;top:100px;font:500 20px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:20px}
+.kicker i{width:40px;height:1px;background:var(--gold)}
+.idx{right:100px;top:70px;font:italic 400 120px/1 var(--serif)}
+.h{left:100px;font:600 88px/1.02 var(--sans);letter-spacing:-.042em}
+.h .it{font-size:1.12em;letter-spacing:-.015em}
+.p{left:100px;font:400 30px/1.45 var(--sans);color:var(--soft)}
+.foot{left:100px;right:100px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font:500 18px/1 var(--sans);letter-spacing:.06em;color:var(--mute)}
+.foot b{color:var(--text);font-weight:600}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:var(--gold);width:34px}
+.sol{left:100px;right:100px;bottom:160px;padding-top:30px;border-top:1px solid var(--hair);display:flex;gap:26px;align-items:flex-start}
+.sol small{flex:none;font:600 16px/1.9 var(--sans);letter-spacing:.28em;color:var(--gold);width:190px}
+.sol span{font:500 30px/1.35 var(--sans);letter-spacing:-.012em;color:var(--text)}
+.card{border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paper{background:#F5F2EC;color:#18202E}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.phone{background:#04070D;border-radius:60px;padding:13px;box-shadow:0 0 0 1.5px rgba(201,164,92,.45),0 50px 100px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;position:relative}
+.phone .isl{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:5}
+.hid{visibility:hidden}
+</style></head><body>
+<style>
+.pgn{font:500 18px/1 var(--sans);letter-spacing:.16em;color:var(--mute)} .pgn b{color:var(--gold);font-weight:600}
+.s.lt{background:#F5F2EC;color:#18202E}
+.s.lt .h{color:#0A1830} .s.lt .kicker{color:#8A8272} .s.lt .p{color:#4B5568}
+.foot.lt{color:#8A8272}.foot.lt b{color:#0A1830}.foot.lt .dots i{background:rgba(10,24,48,.15)}.foot.lt .dots i.on{background:var(--gold-d)}
+.gd{color:var(--gold-d);font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em}
+.bar{display:flex;align-items:center;gap:18px;padding:26px 32px;border-radius:60px;font:500 34px/1 var(--sans)}
+.warn{color:#E0A458}
+.step{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:32px 0;border-bottom:1px solid rgba(10,24,48,.1)}
+.step .n{font:italic 400 64px/1 var(--serif);color:var(--gold-d)}
+.step b{display:block;font:600 34px/1.2 var(--sans);letter-spacing:-.02em;color:#0A1830}
+.step span{display:block;font:400 27px/1.42 var(--sans);color:#4B5568;margin-top:8px}
+.cmp{left:100px;right:100px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp>div{border-radius:26px;padding:36px 32px;height:430px;position:relative}
+.cmp small{font:600 15px/1 var(--sans);letter-spacing:.26em}
+.cmp code{display:block;font:600 40px/1 var(--sans);letter-spacing:-.02em;margin-top:26px}
+.cmp p{font:400 27px/1.42 var(--sans);margin-top:22px}
+.why{left:100px;right:100px;top:500px}
+.why div{display:flex;gap:28px;align-items:flex-start;padding:36px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.why i{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:italic 400 30px/1 var(--serif);color:var(--gold-l)}
+.why b{display:block;font:600 36px/1.2 var(--sans);letter-spacing:-.02em}
+.why span{display:block;font:400 27px/1.42 var(--sans);color:var(--soft);margin-top:8px}
+</style><section class="s" style="--gx:20%;--gy:5%"><div class="grain"></div><div class="a kicker"><i></i>Segurança do site</div>
+<div class="a h" style="top:220px;font-size:118px;line-height:.98;width:900px">Seu site está<br>escrito <span class="it g">“Não seguro”?</span></div>
+<div class="a" style="left:100px;right:100px;top:640px">
+<div class="bar" style="background:#F5F2EC;color:#18202E;box-shadow:0 40px 90px rgba(0,0,0,.5)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E0A458" stroke-width="2.2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span style="color:#B5651D;font-weight:600">Não seguro</span><span style="width:1.5px;height:38px;background:#D8D0C0"></span><span style="color:#5B6372">seunegocio.com.br</span></div>
+<div style="font:italic 400 32px/1.3 var(--serif);color:var(--gold-l);margin-top:30px;padding-left:32px">é isso que o cliente vê antes do seu trabalho.</div></div>
+<div class="a p" style="top:980px;width:860px;font-size:32px">O que esse aviso significa, como conferir o seu e como resolver.</div>
+<div class="a" style="right:100px;bottom:170px;display:flex;gap:16px;align-items:center;font:600 18px/1 var(--sans);letter-spacing:.28em;color:var(--text)">ARRASTE<span style="width:70px;height:70px;border-radius:50%;background:linear-gradient(140deg,var(--gold-l),var(--gold));display:grid;place-items:center"><svg width="30" height="16" viewBox="0 0 40 20"><path d="M0 10h36M28 2l8 8-8 8" fill="none" stroke="#0A1628" stroke-width="3"/></svg></span></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>01</b> / 06</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:85%;--gy:20%"><div class="grain"></div><div class="a kicker"><i></i>O que significa</div>
+<div class="a h" style="top:220px;width:880px;font-size:80px">O site não tem <span class="it g">HTTPS.</span></div>
+<div class="a p" style="top:420px;width:860px;font-size:31px">O <b style="color:var(--text)">S</b> é de seguro: a conexão entre o celular do cliente e o site vai protegida.</div>
+<div class="a cmp" style="top:620px">
+<div class="glass"><small style="color:var(--mute)">SEM CERTIFICADO</small><code style="color:#E0A458">http://</code><p style="color:var(--soft)">O que o cliente digita num formulário trafega aberto. O navegador avisa: “Não seguro”.</p></div>
+<div style="border:1px solid rgba(201,164,92,.55);background:linear-gradient(160deg,rgba(201,164,92,.16),rgba(201,164,92,.02))"><small style="color:var(--gold)">COM CERTIFICADO</small><code class="g">https://</code><p style="color:var(--text)">Os dados vão criptografados e o navegador mostra o endereço sem alerta.</p></div></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>02</b> / 06</span><span class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:10%;--gy:30%"><div class="grain"></div><div class="a kicker"><i></i>Por que importa</div>
+<div class="a h" style="top:220px;width:880px;font-size:80px">O aviso trabalha <span class="it g">contra você.</span></div>
+<div class="a why">
+<div><i>1</i><p><b>Passa insegurança</b><span>O cliente vê um alerta antes de ver seu serviço, seu preço ou seu endereço.</span></p></div>
+<div><i>2</i><p><b>Assusta quem ia preencher</b><span>Ninguém quer deixar nome e telefone numa página marcada como não segura.</span></p></div>
+<div style="border:none"><i>3</i><p><b>O Google leva em conta</b><span>O próprio Google diz que usa HTTPS como um dos sinais na busca.</span></p></div></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>03</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s lt"><div class="a kicker"><i></i>Como conferir</div>
+<div class="a h" style="top:220px;width:880px;font-size:80px">Faça o teste <span class="gd">agora.</span></div>
+<div class="a" style="left:100px;right:100px;top:440px">
+<div class="step"><div class="n">1</div><div><b>Abra seu site no celular</b><span>Pelo Chrome ou pelo Safari, como um cliente faria.</span></div></div>
+<div class="step"><div class="n">2</div><div><b>Olhe à esquerda do endereço</b><span>Toque no ícone que aparece antes do nome do site.</span></div></div>
+<div class="step" style="border:none"><div class="n">3</div><div><b>Leia o que ele diz</b><span>“A conexão é segura”: tudo certo. “Não seguro”: precisa de certificado.</span></div></div></div>
+<div class="a" style="left:100px;right:100px;bottom:170px;display:flex;gap:18px;align-items:center;font:500 28px/1.3 var(--sans);color:#4B5568"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="#8E6E34" stroke-width="2"><path d="M3 2h18v24l-9-7-9 7z"/></svg>Salve para testar com calma.</div>
+<div class="a foot lt"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>04</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s lt"><div class="a kicker"><i></i>Como resolver</div>
+<div class="a h" style="top:220px;width:880px;font-size:80px">Ativar o <span class="gd">certificado.</span></div>
+<div class="a" style="left:100px;right:100px;top:440px">
+<div class="step"><div class="n">1</div><div><b>Veja na sua hospedagem</b><span>Muitas oferecem certificado SSL grátis (como o Let’s Encrypt). Às vezes é só ativar no painel.</span></div></div>
+<div class="step"><div class="n">2</div><div><b>Mande tudo para o https</b><span>Configure para quem digitar http:// cair direto na versão segura.</span></div></div>
+<div class="step" style="border:none"><div class="n">3</div><div><b>Teste de novo</b><span>Abra no celular e confira se o aviso sumiu em todas as páginas.</span></div></div></div>
+<div class="a" style="left:100px;right:100px;bottom:170px;font:500 28px/1.35 var(--sans);color:#4B5568">Não sabe mexer? Peça para quem cuida do seu site.</div>
+<div class="a foot lt"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>05</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:50%;--gy:95%"><div class="grain"></div><div class="a kicker"><i></i>Quer que eu confira?</div>
+<div class="a h" style="top:220px;width:880px;font-size:92px">Seu site passou <span class="it g">no teste?</span></div>
+<div class="a p" style="top:470px;width:860px;font-size:33px">Comente a palavra abaixo com o endereço do seu site que eu confiro e te digo no Direct se está tudo certo.</div>
+<div class="a" style="left:100px;right:100px;top:740px;display:flex;align-items:center;gap:22px">
+<div style="width:70px;height:70px;border-radius:50%;flex:none;background:linear-gradient(140deg,#2a3a5c,#1a2338);box-shadow:0 0 0 2px var(--gold);display:grid;place-items:center"><svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="#C9A45C" stroke-width="2.4"><rect x="3" y="12" width="18" height="13" rx="3"/><path d="M7 12V8a5 5 0 0110 0v4"/></svg></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-radius:50px;border:1.5px solid var(--gold);background:rgba(10,22,40,.85)">
+<span class="g" style="font:600 64px/1 var(--sans);letter-spacing:.12em">CADEADO</span><span style="font:600 22px/1 var(--sans);color:var(--gold)">Publicar</span></div></div>
+<div class="a p" style="top:940px;width:860px;font-size:27px;color:var(--mute)">Manda para um amigo que tem site e nunca reparou no aviso.</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>06</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></span></div></section>
+</body></html>

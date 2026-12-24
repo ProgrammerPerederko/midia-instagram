@@ -1,0 +1,14 @@
+Site "Não seguro" espanta cliente antes de ele ver o seu trabalho. Esse aviso aparece no navegador quando o site não tem HTTPS.
+
+O que significa: sem certificado, o que o cliente digita no site trafega aberto. Com certificado (https://), os dados vão criptografados e o aviso some.
+
+Como conferir agora:
+1. Abra seu site no celular
+2. Toque no ícone à esquerda do endereço
+3. "A conexão é segura" está certo. "Não seguro" precisa de certificado.
+
+Como resolver: muitas hospedagens oferecem certificado SSL grátis, às vezes é só ativar no painel e mandar o http para o https.
+
+Quer que eu confira o seu? Comente CADEADO com o endereço do seu site que eu te digo no Direct se está tudo certo.
+
+#segurancadigital #https #criacaodesites #pequenosnegocios #sitesprofissionais
