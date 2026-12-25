@@ -1,0 +1,14 @@
+Link do site sem prévia no WhatsApp passa menos confiança. Quando você manda o endereço e aparece só o texto azul, sem foto e sem título, o cliente pensa duas vezes antes de clicar.
+
+A prévia vem de 3 linhas no código do site, as tags Open Graph:
+→ og:title: nome + o que você faz
+→ og:description: uma frase com o benefício (e o bairro, se atende numa região)
+→ og:image: imagem horizontal de 1200 × 630 px
+
+Teste: mande o link do seu site para você mesmo no WhatsApp e veja se aparecem imagem, título e descrição.
+
+Quer que eu confira o seu? Comente PRÉVIA que eu testo o link e te mando no Direct o que falta.
+
+Exemplo com marca fictícia.
+
+#webdesign #criacaodesites #whatsappbusiness #pequenosnegocios #sitesprofissionais

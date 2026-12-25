@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{
+  --navy:#0A1830; --ink:#050C19; --gold:#C9A45C; --gold-l:#EBD3A0; --gold-d:#8E6E34;
+  --text:#ECEFF5; --soft:#AEB9CC; --mute:#7C89A1; --hair:rgba(201,164,92,.35);
+  --sans:'Inter Display','Inter',sans-serif; --serif:'Crimson Text',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--sans);color:var(--text)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;
+  background:radial-gradient(1100px 800px at var(--gx,20%) var(--gy,10%),rgba(36,74,135,.55),transparent 65%),linear-gradient(180deg,var(--navy),var(--ink))}
+body.reel,html:has(body.reel){background:transparent!important}body.reel .s{background:none!important;margin:0}
+body.reel .grain,body.reel .foot{display:none}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.g{background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold) 50%,var(--gold-l) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .08em 0;margin-right:-.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.kicker{left:100px;top:100px;font:500 20px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:20px}
+.kicker i{width:40px;height:1px;background:var(--gold)}
+.idx{right:100px;top:70px;font:italic 400 120px/1 var(--serif)}
+.h{left:100px;font:600 88px/1.02 var(--sans);letter-spacing:-.042em}
+.h .it{font-size:1.12em;letter-spacing:-.015em}
+.p{left:100px;font:400 30px/1.45 var(--sans);color:var(--soft)}
+.foot{left:100px;right:100px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font:500 18px/1 var(--sans);letter-spacing:.06em;color:var(--mute)}
+.foot b{color:var(--text);font-weight:600}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}.dots i.on{background:var(--gold);width:34px}
+.sol{left:100px;right:100px;bottom:160px;padding-top:30px;border-top:1px solid var(--hair);display:flex;gap:26px;align-items:flex-start}
+.sol small{flex:none;font:600 16px/1.9 var(--sans);letter-spacing:.28em;color:var(--gold);width:190px}
+.sol span{font:500 30px/1.35 var(--sans);letter-spacing:-.012em;color:var(--text)}
+.card{border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paper{background:#F5F2EC;color:#18202E}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.phone{background:#04070D;border-radius:60px;padding:13px;box-shadow:0 0 0 1.5px rgba(201,164,92,.45),0 50px 100px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;position:relative}
+.phone .isl{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:5}
+.hid{visibility:hidden}
+</style></head><body>
+<style>
+.pgn{font:500 18px/1 var(--sans);letter-spacing:.16em;color:var(--mute)} .pgn b{color:var(--gold);font-weight:600}
+.s.lt{background:#F5F2EC;color:#18202E}
+.s.lt .h{color:#0A1830} .s.lt .kicker{color:#8A8272} .s.lt .p{color:#4B5568}
+.foot.lt{color:#8A8272}.foot.lt b{color:#0A1830}.foot.lt .dots i{background:rgba(10,24,48,.15)}.foot.lt .dots i.on{background:var(--gold-d)}
+.gd{color:var(--gold-d);font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em}
+.chat{border-radius:34px;background:#0B141A;padding:34px}
+.bub{background:#005C4B;color:#E9EDEF;border-radius:22px 6px 22px 22px;padding:12px;margin-left:auto;font:400 27px/1.35 var(--sans)}
+.bub .t{padding:10px 12px 4px;color:#53BDEB}
+.bub .tm{display:block;text-align:right;font-size:17px;color:rgba(233,237,239,.6);padding:0 10px 4px}
+.pv{background:#025144;border-radius:14px;overflow:hidden}
+.pv .img{height:250px;background:radial-gradient(circle at 75% 70%,rgba(235,211,160,.85),transparent 40%),linear-gradient(150deg,#3a1a0e,#7a3416 55%,#C9A45C 140%);display:flex;align-items:flex-end;padding:26px}
+.pv .img span{font:italic 400 52px/1 var(--serif);color:#FBEFD9}
+.pv .tx{padding:18px 20px}
+.pv b{display:block;font:600 27px/1.25 var(--sans);color:#E9EDEF}
+.pv small{display:block;font:400 22px/1.35 var(--sans);color:rgba(233,237,239,.72);margin-top:6px}
+.pv em{display:block;font:400 19px/1 var(--sans);font-style:normal;color:rgba(233,237,239,.5);margin-top:10px}
+.lab{font:600 15px/1 var(--sans);letter-spacing:.26em;display:block;margin-bottom:22px}
+.code{left:100px;right:100px;border-radius:24px;background:#0A1830;padding:40px 42px;font:500 25px/1.75 'DejaVu Sans Mono',monospace;color:#AEB9CC}
+.code .k{color:#EBD3A0}.code .v{color:#9FD3B5}.code .c{color:#5E6B84}
+.step{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid rgba(10,24,48,.1)}
+.step .n{font:italic 400 64px/1 var(--serif);color:var(--gold-d)}
+.step b{display:block;font:600 34px/1.2 var(--sans);letter-spacing:-.02em;color:#0A1830}
+.step span{display:block;font:400 27px/1.42 var(--sans);color:#4B5568;margin-top:8px}
+.why{left:100px;right:100px}
+.why div{display:flex;gap:28px;align-items:flex-start;padding:32px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.why i{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:italic 400 30px/1 var(--serif);color:var(--gold-l)}
+.why b{display:block;font:600 34px/1.2 var(--sans);letter-spacing:-.02em}
+.why span{display:block;font:400 27px/1.42 var(--sans);color:var(--soft);margin-top:8px}
+.fic{font:500 16px/1 var(--sans);letter-spacing:.24em;color:var(--mute)}
+</style><section class="s" style="--gx:20%;--gy:5%"><div class="grain"></div><div class="a kicker"><i></i>Prévia do link</div>
+<div class="a h" style="top:200px;font-size:100px;line-height:1;width:900px">Você manda o link<br>do seu site e aparece <span class="it g">só isso?</span></div>
+<div class="a chat" style="left:100px;right:100px;top:600px"><div class="bub" style="width:560px"><div class="t">fornovivo.com.br</div><span class="tm">19:42 ✓✓</span></div></div>
+<div class="a p" style="top:860px;width:860px;font-size:32px">Link sem imagem e sem título passa menos confiança antes mesmo do clique. <b style="color:var(--text)">E tem conserto.</b></div>
+<div class="a fic" style="left:100px;top:1060px">FORNO VIVO · MARCA FICTÍCIA</div>
+<div class="a" style="right:100px;bottom:170px;display:flex;gap:16px;align-items:center;font:600 18px/1 var(--sans);letter-spacing:.28em;color:var(--text)">ARRASTE<span style="width:70px;height:70px;border-radius:50%;background:linear-gradient(140deg,var(--gold-l),var(--gold));display:grid;place-items:center"><svg width="30" height="16" viewBox="0 0 40 20"><path d="M0 10h36M28 2l8 8-8 8" fill="none" stroke="#0A1628" stroke-width="3"/></svg></span></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>01</b> / 06</span><span class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:85%;--gy:20%"><div class="grain"></div><div class="a kicker"><i></i>O mesmo link</div>
+<div class="a h" style="top:200px;width:880px;font-size:80px">Agora <span class="it g">com prévia.</span></div>
+<div class="a chat" style="left:100px;right:100px;top:400px"><div class="bub" style="width:640px"><div class="pv"><div class="img"><span>Forno Vivo</span></div><div class="tx"><b>Forno Vivo · Pizzaria artesanal</b><small>Cardápio completo e pedido direto pelo WhatsApp.</small><em>fornovivo.com.br</em></div></div><div class="t">fornovivo.com.br</div><span class="tm">19:42 ✓✓</span></div></div>
+<div class="a" style="left:100px;right:100px;top:1010px;font:500 29px/1.4 var(--sans);color:var(--soft)">Foto, nome, o que você faz e o endereço do site. <b style="color:var(--text)">Antes de clicar, o cliente já sabe onde vai cair.</b></div>
+<div class="a fic" style="left:100px;top:1140px">FORNO VIVO · MARCA FICTÍCIA</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>02</b> / 06</span><span class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s lt"><div class="a kicker"><i></i>De onde vem</div>
+<div class="a h" style="top:200px;width:880px;font-size:80px">3 linhas <span class="gd">no código.</span></div>
+<div class="a p" style="top:410px;width:860px;font-size:30px">São as tags <b style="color:#0A1830">Open Graph</b>. WhatsApp, Instagram, Facebook e LinkedIn leem essas linhas para montar a prévia.</div>
+<div class="a code" style="top:610px"><span class="c">&lt;!-- no &lt;head&gt; do site --&gt;</span><br>&lt;meta <span class="k">property</span>=<span class="v">"og:title"</span><br>&nbsp;&nbsp;<span class="k">content</span>=<span class="v">"Forno Vivo · Pizzaria"</span>&gt;<br>&lt;meta <span class="k">property</span>=<span class="v">"og:description"</span><br>&nbsp;&nbsp;<span class="k">content</span>=<span class="v">"Peça direto pelo WhatsApp"</span>&gt;<br>&lt;meta <span class="k">property</span>=<span class="v">"og:image"</span><br>&nbsp;&nbsp;<span class="k">content</span>=<span class="v">"…/previa.jpg"</span>&gt;</div>
+<div class="a foot lt"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>03</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:10%;--gy:30%"><div class="grain"></div><div class="a kicker"><i></i>Como acertar</div>
+<div class="a h" style="top:200px;width:880px;font-size:80px">O que colocar <span class="it g">em cada uma.</span></div>
+<div class="a why" style="top:440px">
+<div><i>1</i><p><b>Título: nome + o que faz</b><span>“Forno Vivo · Pizzaria artesanal” diz mais que só “Home” ou “Início”.</span></p></div>
+<div><i>2</i><p><b>Descrição: uma frase</b><span>O benefício principal. Se atende numa região, cite o bairro ou a cidade.</span></p></div>
+<div style="border:none"><i>3</i><p><b>Imagem: 1200 × 630 px</b><span>Formato horizontal, com o assunto no centro. Texto pequeno some no celular.</span></p></div></div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>04</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span></div></section>
+<section class="s lt"><div class="a kicker"><i></i>Como testar</div>
+<div class="a h" style="top:200px;width:880px;font-size:80px">Confira <span class="gd">antes de divulgar.</span></div>
+<div class="a" style="left:100px;right:100px;top:430px">
+<div class="step"><div class="n">1</div><div><b>Mande o link para você mesmo</b><span>No WhatsApp, abra a conversa com o seu número e cole o endereço.</span></div></div>
+<div class="step"><div class="n">2</div><div><b>Veja se aparecem os 3 itens</b><span>Imagem, título e descrição. Se faltar algum, a tag está faltando ou errada.</span></div></div>
+<div class="step" style="border:none"><div class="n">3</div><div><b>Trocou e não mudou?</b><span>Os apps guardam a prévia antiga por um tempo. O Depurador de Compartilhamento da Meta força a atualização no Facebook.</span></div></div></div>
+<div class="a foot lt"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>05</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></span></div></section>
+<section class="s" style="--gx:50%;--gy:95%"><div class="grain"></div><div class="a kicker"><i></i>Quer que eu confira?</div>
+<div class="a h" style="top:200px;width:880px;font-size:92px">Como aparece <span class="it g">o seu link?</span></div>
+<div class="a p" style="top:450px;width:860px;font-size:33px">Comente a palavra abaixo que eu testo o link do seu site e te mando no Direct o que falta na prévia.</div>
+<div class="a" style="left:100px;right:100px;top:720px;display:flex;align-items:center;gap:22px">
+<div style="width:70px;height:70px;border-radius:50%;flex:none;background:linear-gradient(140deg,#2a3a5c,#1a2338);box-shadow:0 0 0 2px var(--gold)"></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-radius:50px;border:1.5px solid var(--gold);background:rgba(10,22,40,.85)">
+<span class="g" style="font:600 68px/1 var(--sans);letter-spacing:.14em">PRÉVIA</span><span style="font:600 22px/1 var(--sans);color:var(--gold)">Publicar</span></div></div>
+<div class="a p" style="top:920px;width:860px;font-size:27px;color:var(--mute)">Salve para fazer o teste e mande para quem vive divulgando o link do site.</div>
+<div class="a foot"><span>@<b>sitesprofissionaispnegocios</b></span><span style="display:flex;gap:22px;align-items:center"><span class="pgn"><b>06</b> / 06</span><span class="dots"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></span></div></section>
+</body></html>
